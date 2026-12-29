@@ -1,0 +1,120 @@
+{
+  "tickets": 8,
+  "same_raw_observations": true,
+  "changed_fields": {
+    "R08": [
+      "delivery"
+    ]
+  },
+  "models": {
+    "glm-4.7-flashx": {
+      "round1": {
+        "trials": 8,
+        "matched": 0,
+        "passed": 0,
+        "reads": 40,
+        "attempts": 24,
+        "responses": 24,
+        "prompt_tokens": 16769,
+        "completion_tokens": 718,
+        "median_seconds": 59.919,
+        "valid_cause": 0
+      },
+      "round2": {
+        "valid_cause": 8,
+        "matched": 3,
+        "passed": 3,
+        "reads": 31,
+        "attempts": 18,
+        "responses": 18,
+        "prompt_tokens": 13898,
+        "completion_tokens": 273
+      },
+      "round3": {
+        "valid_cause": 8,
+        "matched": 7,
+        "passed": 7,
+        "reads": 33,
+        "responses": 24,
+        "attempts": 24,
+        "prompt_tokens": 16667,
+        "completion_tokens": 523
+      },
+      "round4": {
+        "valid_cause": 8,
+        "matched": 6,
+        "passed": 6,
+        "initial_passed": 2,
+        "reviews": 7,
+        "reads": 34,
+        "attempts": 24,
+        "responses": 23,
+        "prompt_tokens": 16513,
+        "completion_tokens": 476,
+        "failures": [
+          "R03",
+          "R06"
+        ]
+      },
+      "changes": {
+        "previous_round": 3,
+        "recovered": [
+          "R08"
+        ],
+        "regressed": [
+          "R03",
+          "R06"
+        ],
+        "abstained": [
+          "R03",
+          "R05",
+          "R08"
+        ],
+        "unsupported_abstentions": [
+          "R03"
+        ]
+      }
+    },
+    "deepseek-flash": {
+      "round1": {
+        "trials": 8,
+        "matched": 7,
+        "passed": 7,
+        "reads": 29,
+        "attempts": 22,
+        "responses": 22,
+        "prompt_tokens": 18340,
+        "completion_tokens": 629,
+        "median_seconds": 6.174,
+        "valid_cause": 8
+      },
+      "round2": null,
+      "round3": null,
+      "round4": {
+        "valid_cause": 8,
+        "matched": 8,
+        "passed": 8,
+        "initial_passed": 8,
+        "reviews": 0,
+        "reads": 29,
+        "attempts": 22,
+        "responses": 22,
+        "prompt_tokens": 21499,
+        "completion_tokens": 625,
+        "failures": []
+      },
+      "changes": {
+        "previous_round": 1,
+        "recovered": [
+          "R08"
+        ],
+        "regressed": [],
+        "abstained": [
+          "R05",
+          "R08"
+        ],
+        "unsupported_abstentions": []
+      }
+    }
+  }
+}

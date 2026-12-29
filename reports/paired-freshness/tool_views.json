@@ -1,0 +1,205 @@
+{
+  "R01": {
+    "compensation": {
+      "pendingForOrder": false
+    },
+    "delivery": {
+      "ageSec": 31,
+      "acked": true,
+      "pending": 0,
+      "sampleAgeSec": 0
+    },
+    "order": {
+      "http": 200,
+      "status": "CONFIRMED"
+    },
+    "stock": {
+      "dbAvailableStock": 99,
+      "redisStock": 99,
+      "orderCount": 1,
+      "distinctTenants": 1,
+      "consistent": true
+    },
+    "warmup": {
+      "dbAtLoad": 100,
+      "loaded": 100
+    }
+  },
+  "R02": {
+    "compensation": {
+      "pendingForOrder": true
+    },
+    "delivery": {
+      "ageSec": 30,
+      "acked": true,
+      "pending": 0,
+      "sampleAgeSec": 0
+    },
+    "order": {
+      "http": 404,
+      "status": "NOT_FOUND"
+    },
+    "stock": {
+      "dbAvailableStock": 100,
+      "redisStock": 99,
+      "orderCount": 0,
+      "distinctTenants": 0,
+      "consistent": false
+    },
+    "warmup": {
+      "dbAtLoad": 100,
+      "loaded": 100
+    }
+  },
+  "R03": {
+    "compensation": {
+      "pendingForOrder": false
+    },
+    "delivery": {
+      "ageSec": 32,
+      "acked": false,
+      "pending": 1,
+      "sampleAgeSec": 0
+    },
+    "order": {
+      "http": 404,
+      "status": "NOT_FOUND"
+    },
+    "stock": {
+      "dbAvailableStock": 100,
+      "redisStock": 99,
+      "orderCount": 0,
+      "distinctTenants": 0,
+      "consistent": false
+    },
+    "warmup": {
+      "dbAtLoad": 100,
+      "loaded": 100
+    }
+  },
+  "R04": {
+    "compensation": {
+      "pendingForOrder": false
+    },
+    "delivery": {
+      "ageSec": 30,
+      "acked": true,
+      "pending": 0,
+      "sampleAgeSec": 0
+    },
+    "order": {
+      "http": 200,
+      "status": "CONFIRMED"
+    },
+    "stock": {
+      "dbAvailableStock": 99,
+      "redisStock": 99,
+      "orderCount": 1,
+      "distinctTenants": 1,
+      "consistent": true
+    },
+    "warmup": {
+      "dbAtLoad": 100,
+      "loaded": 100
+    }
+  },
+  "R05": {
+    "compensation": {
+      "unavailable": true
+    },
+    "delivery": {
+      "unavailable": true
+    },
+    "order": {
+      "http": 404,
+      "status": "NOT_FOUND"
+    },
+    "stock": {
+      "dbAvailableStock": 100,
+      "redisStock": 99,
+      "orderCount": 0,
+      "distinctTenants": 0,
+      "consistent": false
+    },
+    "warmup": {
+      "dbAtLoad": 100,
+      "loaded": 100
+    }
+  },
+  "R06": {
+    "compensation": {
+      "pendingForOrder": false
+    },
+    "delivery": {
+      "ageSec": 30,
+      "acked": true,
+      "pending": 0,
+      "sampleAgeSec": 0
+    },
+    "order": {
+      "http": 200,
+      "status": "CONFIRMED"
+    },
+    "stock": {
+      "dbAvailableStock": 99,
+      "redisStock": 100,
+      "orderCount": 1,
+      "distinctTenants": 1,
+      "consistent": false
+    },
+    "warmup": {
+      "dbAtLoad": 100,
+      "loaded": 101
+    }
+  },
+  "R07": {
+    "compensation": {
+      "pendingForOrder": false
+    },
+    "delivery": {
+      "ageSec": 0,
+      "acked": false,
+      "pending": 1,
+      "sampleAgeSec": 0
+    },
+    "order": {
+      "http": 404,
+      "status": "NOT_FOUND"
+    },
+    "stock": {
+      "dbAvailableStock": 100,
+      "redisStock": 99,
+      "orderCount": 0,
+      "distinctTenants": 0,
+      "consistent": false
+    },
+    "warmup": {
+      "dbAtLoad": 100,
+      "loaded": 100
+    }
+  },
+  "R08": {
+    "compensation": {
+      "pendingForOrder": false
+    },
+    "delivery": {
+      "unavailable": true,
+      "reason": "expired"
+    },
+    "order": {
+      "http": 404,
+      "status": "NOT_FOUND"
+    },
+    "stock": {
+      "dbAvailableStock": 100,
+      "redisStock": 99,
+      "orderCount": 0,
+      "distinctTenants": 0,
+      "consistent": false
+    },
+    "warmup": {
+      "dbAtLoad": 100,
+      "loaded": 100
+    }
+  }
+}

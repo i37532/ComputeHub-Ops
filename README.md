@@ -2,13 +2,13 @@
 
 **用户明明收到了“抢领已提交”，为什么却查不到订单？**
 
-[GLM 三轮实测](reports/glm-recovery/README.md) · [逐题对照表](reports/glm-recovery/comparison.csv) · [首次回答与复核记录](reports/glm-recovery/trials.json) · [首轮双模型实测](reports/live/README.md) · [离线调查报告](reports/index.html)
+[双模型四轮实测](reports/paired-freshness/README.md) · [四轮逐题对照](reports/paired-freshness/comparison.csv) · [第四轮逐次记录](reports/paired-freshness/trials.json) · [首轮双模型实测](reports/live/README.md) · [离线调查报告](reports/index.html)
 
 ComputeHub-Ops 让 Agent 沿着一次配额抢领的处理链路查证。Java 服务用 Redis Lua 原子预扣和去重，经 Kafka 投递，最后在 MySQL 事务中扣库存并创建订单。模型通过 GLM-Harness 按需查询五个只读工具，验收器独立核对结论、引用和业务状态。AgentHarbor 在离线开发阶段负责筛选诊断规则。
 
 ## 真实中间件和模型 API 实验
 
-在隔离的 Docker 环境中构造 8 笔合成工单，GLM 参与三轮实验，DeepSeek 参与第一轮。调用智谱和 DeepSeek 官方 API，工具直接从运行中的服务取证。每笔订单独占一个 Kafka 分区，实验固定观测时点，防止模型响应速度改变工单所处阶段。
+在隔离的 Docker 环境中构造 8 笔合成工单，GLM 参与四轮实验，DeepSeek 参与第一轮和第四轮。调用智谱和 DeepSeek 官方 API，工具直接从运行中的服务取证。每笔订单独占一个 Kafka 分区，实验固定观测时点，防止模型响应速度改变工单所处阶段。
 
 例如，R02 和 R03 的查询结果都是 404，Redis 和 MySQL 的可用库存也都分别为 99 和 100。R02 的 Kafka 消费位点已经提交，MySQL 写入因触发器报错回滚，补偿队列里有该订单。R03 的消息等待了 32 秒，消费位点还没推进。前者要查落库和补偿，后者要查消息积压。
 
@@ -18,10 +18,14 @@ ComputeHub-Ops 让 Agent 沿着一次配额抢领的处理链路查证。Java �
 | GLM-4.7-FlashX 首轮 | **0/8** | 8 次都调用了工具，但解析器未读出有效的 `cause` |
 | GLM-4.7-FlashX 第二轮 | **3/8** | 8 份回答都能解析。2 例漏查，3 例未正确处理已读证据 |
 | GLM-4.7-FlashX 第三轮 | **7/8** | 补查和复核纠正了 4 例。R08 仍误用过期样本，验收拒绝 |
+| GLM-4.7-FlashX 第四轮 | **6/8** | R08 通过，R03 漏报真实积压，R06 漏报预热偏差 |
+| DeepSeek Flash 第四轮 | **8/8** | 正确区分 R03 的新鲜样本和 R08 的过期样本，未触发复核 |
+
+**[第四轮对照](reports/paired-freshness/README.md)** R08 旧提示反复呈现已失效的队列信息。新工具层在模型读取前检查时效，保留完整原始记录供验收。两家模型都正确报告证据不足。GLM 在其他两题上出现退步，当前改动只在这组已知合成场景中验证。
 
 **[第三轮对照](reports/glm-recovery/README.md)** 在同一批会话中，首次作答通过 3 例。Agent 只对其余 5 例发起反馈，补读 2 项记录，复核 7 次，最终通过 7 例。每题最多复核两次。程序保留原始回答和判分，未将未通过的结果替换为正确标签。三轮的 40 项工具观测值一致。
 
-**[GLM 的 0/8 出在哪里？](reports/glm-recheck/README.md)** 单题复现发现模型可能用 Markdown 包裹 JSON，且诊断字段使用自由文本。修复后明确枚举取值，并共用一套解析器。复测的 40 项工具观测与首轮完全相同，旧解析器重新评估复测回答也通过 3/8。每个模型每轮每题只跑一次，DeepSeek 仅参加首轮。下方 32 例离线回放的工具开销单独计算。
+**[GLM 的 0/8 出在哪里？](reports/glm-recheck/README.md)** 单题复现发现模型可能用 Markdown 包裹 JSON，且诊断字段使用自由文本。修复后明确枚举取值，并共用一套解析器。复测的 40 项工具观测与首轮完全相同，旧解析器重新评估复测回答也通过 3/8。下方 32 例离线回放的工具开销单独计算。
 
 ### 本地复核
 
@@ -36,10 +40,12 @@ python -m pip install -r requirements.txt
 python -B -m ops.audit
 python -B -m ops.compare
 python -B -m ops.three_rounds
+python -B -m ops.four_rounds
+python -B -m ops.four_rounds --explain R08
 python -B -m unittest discover -s tests
 ```
 
-复核已发布的证据和统计无需密钥、Docker 或模型调用。仅重跑 GLM 可选[第三轮补查和复核](reports/glm-recovery/README.md#复核与运行)或[第二轮输出约束](reports/glm-recheck/README.md#复核与重跑)。下方演示双模型实验，GLM 使用修订的输出提示，不启用第三轮的复核策略。[首轮原始代码](https://github.com/i37532/ComputeHub-Ops/tree/8d72a8d85b2c496b8c5a3d4296f7e0182f74b142)及其数据保留在 Git 历史中。
+复核已发布的证据和统计无需密钥、Docker 或模型调用。重跑双模型的最新策略请看[第四轮取证时效实验](reports/paired-freshness/README.md#实验边界与复核方法)。仅重跑 GLM 可选[第三轮补查和复核](reports/glm-recovery/README.md#复核与运行)或[第二轮输出约束](reports/glm-recheck/README.md#复核与重跑)。下方为基础实验，不启用复核和过期过滤。[首轮代码](https://github.com/i37532/ComputeHub-Ops/tree/8d72a8d85b2c496b8c5a3d4296f7e0182f74b142)与原始数据保留在 Git 历史中。
 
 重新构建实时场景需要 Docker Compose v2、PowerShell、JDK 17 和 Maven。先在第一个终端执行 `./scripts/live-stack.ps1`，等到出现 `LIVE_READY`，在第二个终端进入项目根目录执行下面的命令。
 

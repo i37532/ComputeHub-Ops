@@ -46,6 +46,11 @@ def record(code, client, ticket, history, ref, seconds):
     """Only after the agent has stopped do we access labels, references or scores."""
     require(not ticket.errors and all(event["data"]==ref[code][event["tool"]] for event in ticket.events),
             "Observation changed")
+    return dict(protocol=version(ref),model=MODEL,ticket=code,expected=CASES[code][1],
+                attempts=graded_attempts(code,client,history,ref),usage=client.usage,seconds=seconds,utc=now())
+
+
+def graded_attempts(code,client,history,ref):
     trials = []
     for i,step in enumerate(history):
         text = step["text"]
@@ -53,8 +58,7 @@ def record(code, client, ticket, history, ref, seconds):
         trials.append(dict(answer=safe_answer(text), tools=step["tools"], status=step["status"],
                            requests=step["requests"], errors=step["errors"], grade=marked,
                            feedback_sha256=client.reviews[i-1] if i else None))
-    return dict(protocol=version(ref),model=MODEL,ticket=code,expected=CASES[code][1],
-                attempts=trials,usage=client.usage,seconds=seconds,utc=now())
+    return trials
 
 
 async def collect(stored):

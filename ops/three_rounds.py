@@ -22,17 +22,23 @@ MEASURED_INPUTS = "81630cadb4f24d03a7e45050b8e1fccda4b43843249d5f9dbf9b8b989448b
 
 
 def check_row(row, ref):
+    archived = row["protocol"] == MEASURED_POLICY and protocol_id(ref) == MEASURED_INPUTS
+    require(row["model"] == MODEL and (archived or row["protocol"] == version(ref)), "Protocol mismatch")
+    validate_trace(row,ref,archived=archived)
+
+
+def validate_trace(row,ref,*,archived=False,view=None,transform=None):
+    """Reconstruct visible probes for review but always score against original reference data."""
     code = row["ticket"]
+    visible = ref[code] if view is None else view(ref[code])
     require(set(row) == {"protocol","model","ticket","expected","attempts","usage","seconds","utc"},
             "Unexpected row fields")
-    archived = row["protocol"] == MEASURED_POLICY and protocol_id(ref) == MEASURED_INPUTS
-    require(row["model"] == MODEL and (archived or row["protocol"] == version(ref)) and
-            row["expected"] == CASES[code][1], "Protocol or label mismatch")
+    require(row["expected"] == CASES[code][1], "Label mismatch")
     require(datetime.fromisoformat(row["utc"]).isoformat(timespec="seconds") == row["utc"] and
             math.isfinite(row["seconds"]) and row["seconds"] >= 0, "Bad timing")
     require(1 <= len(row["usage"]) <= MAX_REQUESTS, "Invalid request count")
     for use in row["usage"]:
-        require(set(use)=={"model","input","output"} and use["model"]==MODEL and
+        require(set(use)=={"model","input","output"} and use["model"]==row["model"] and
                 all(type(use[k]) is int and use[k]>=0 for k in ("input","output")), "Usage mismatch")
     history = row["attempts"]
     require(1 <= len(history) <= MAX_REVIEWS+1, "Retry limit")
@@ -42,7 +48,7 @@ def check_row(row, ref):
         require(a["status"] == "COMPLETED" and set(a["tools"]) <= set(TOOLS), "Unexpected tool or status")
         text = a["answer"]
         require(isinstance(text,str) and safe_answer(text)==text, "Free text withheld. Review before export.")
-        obs = {name:ref[code][name] for name in a["tools"]}
+        obs = {name:visible[name] for name in a["tools"]}
         require(a["errors"] == problems(text,obs,archived=archived), "Inconsistent feedback")
         grade = score(text,code,a["tools"],a["status"],ref,legacy=False)
         require(grade == a["grade"], "Score mismatch")
@@ -52,7 +58,7 @@ def check_row(row, ref):
         else:
             last = history[i-1]
             require(last["errors"] and a["requests"]==last["requests"]+1, "Spurious retry")
-            before = {k:ref[code][k] for k in last["tools"]}
+            before = {k:visible[k] for k in last["tools"]}
             planned = dict(before)
             expected_reads = list(last["tools"])
             while True:
@@ -60,9 +66,11 @@ def check_row(row, ref):
                 if not probe:
                     break
                 expected_reads.append(probe)
-                planned[probe] = ref[code][probe]
+                planned[probe] = visible[probe]
             require(expected_reads == a["tools"], "Unexpected or repeated supplemental read")
             prompt = messages(last["answer"],before,obs,i,archived=archived)
+            if transform is not None:
+                prompt = transform(prompt)
             require(digest(prompt) == a["feedback_sha256"], "Review message mismatch")
     last = history[-1]
     require(last["requests"] == len(row["usage"]), "Missing usage")

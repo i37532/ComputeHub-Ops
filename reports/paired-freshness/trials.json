@@ -1,0 +1,1001 @@
+[
+  {
+    "protocol": "3ea85f6c9a38dadbc72b381330de0de84d2f1a1ef946679186c1fcbfcd4f5a91",
+    "model": "glm-4.7-flashx",
+    "ticket": "R01",
+    "expected": "CONFIRMED",
+    "attempts": [
+      {
+        "answer": "{\"cause\":\"CONFIRMED\",\"evidence\":[\"order\",\"stock\"]}",
+        "tools": [
+          "order",
+          "stock"
+        ],
+        "status": "COMPLETED",
+        "requests": 2,
+        "errors": [],
+        "grade": {
+          "encoding": "json",
+          "cause": "CONFIRMED",
+          "error": null,
+          "citations": [
+            "order",
+            "stock"
+          ],
+          "verdict": "ok"
+        },
+        "feedback_sha256": null
+      }
+    ],
+    "usage": [
+      {
+        "model": "glm-4.7-flashx",
+        "input": 773,
+        "output": 7
+      },
+      {
+        "model": "glm-4.7-flashx",
+        "input": 824,
+        "output": 15
+      }
+    ],
+    "seconds": 30.37,
+    "utc": "2026-12-29T13:49:47+00:00"
+  },
+  {
+    "protocol": "3ea85f6c9a38dadbc72b381330de0de84d2f1a1ef946679186c1fcbfcd4f5a91",
+    "model": "deepseek-flash",
+    "ticket": "R01",
+    "expected": "CONFIRMED",
+    "attempts": [
+      {
+        "answer": "{\"cause\":\"CONFIRMED\",\"evidence\":[\"order\",\"stock\"]}",
+        "tools": [
+          "order",
+          "stock"
+        ],
+        "status": "COMPLETED",
+        "requests": 2,
+        "errors": [],
+        "grade": {
+          "encoding": "json",
+          "cause": "CONFIRMED",
+          "error": null,
+          "citations": [
+            "order",
+            "stock"
+          ],
+          "verdict": "ok"
+        },
+        "feedback_sha256": null
+      }
+    ],
+    "usage": [
+      {
+        "model": "deepseek-flash",
+        "input": 899,
+        "output": 31
+      },
+      {
+        "model": "deepseek-flash",
+        "input": 988,
+        "output": 15
+      }
+    ],
+    "seconds": 64.166,
+    "utc": "2026-12-29T13:50:51+00:00"
+  },
+  {
+    "protocol": "3ea85f6c9a38dadbc72b381330de0de84d2f1a1ef946679186c1fcbfcd4f5a91",
+    "model": "glm-4.7-flashx",
+    "ticket": "R02",
+    "expected": "PERSIST_FAILED",
+    "attempts": [
+      {
+        "answer": "{\"cause\":\"DELIVERY_DELAY\",\"evidence\":[\"order\",\"stock\",\"delivery\",\"compensation\",\"warmup\"]}",
+        "tools": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation",
+          "warmup"
+        ],
+        "status": "COMPLETED",
+        "requests": 2,
+        "errors": [
+          "ack"
+        ],
+        "grade": {
+          "encoding": "json",
+          "cause": "DELIVERY_DELAY",
+          "error": null,
+          "citations": [
+            "order",
+            "stock",
+            "delivery",
+            "compensation",
+            "warmup"
+          ],
+          "verdict": "invalid_or_unsupported"
+        },
+        "feedback_sha256": null
+      },
+      {
+        "answer": "```json\n{\n  \"cause\": \"PERSIST_FAILED\",\n  \"evidence\": [\n    \"order\",\n    \"stock\",\n    \"delivery\",\n    \"compensation\"\n  ]\n}\n```",
+        "tools": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation",
+          "warmup"
+        ],
+        "status": "COMPLETED",
+        "requests": 3,
+        "errors": [],
+        "grade": {
+          "encoding": "fenced_json",
+          "cause": "PERSIST_FAILED",
+          "error": null,
+          "citations": [
+            "order",
+            "stock",
+            "delivery",
+            "compensation"
+          ],
+          "verdict": "ok"
+        },
+        "feedback_sha256": "ea84c8857dd8142ec135a5762f9613a798de9d4a0969f5290f59608ce195e7e1"
+      }
+    ],
+    "usage": [
+      {
+        "model": "glm-4.7-flashx",
+        "input": 773,
+        "output": 18
+      },
+      {
+        "model": "glm-4.7-flashx",
+        "input": 879,
+        "output": 23
+      },
+      {
+        "model": "glm-4.7-flashx",
+        "input": 512,
+        "output": 41
+      }
+    ],
+    "seconds": 22.223,
+    "utc": "2026-12-29T13:51:47+00:00"
+  },
+  {
+    "protocol": "3ea85f6c9a38dadbc72b381330de0de84d2f1a1ef946679186c1fcbfcd4f5a91",
+    "model": "deepseek-flash",
+    "ticket": "R02",
+    "expected": "PERSIST_FAILED",
+    "attempts": [
+      {
+        "answer": "{\"cause\":\"PERSIST_FAILED\",\"evidence\":[\"order\",\"stock\",\"delivery\",\"compensation\"]}",
+        "tools": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation"
+        ],
+        "status": "COMPLETED",
+        "requests": 3,
+        "errors": [],
+        "grade": {
+          "encoding": "json",
+          "cause": "PERSIST_FAILED",
+          "error": null,
+          "citations": [
+            "order",
+            "stock",
+            "delivery",
+            "compensation"
+          ],
+          "verdict": "ok"
+        },
+        "feedback_sha256": null
+      }
+    ],
+    "usage": [
+      {
+        "model": "deepseek-flash",
+        "input": 899,
+        "output": 31
+      },
+      {
+        "model": "deepseek-flash",
+        "input": 988,
+        "output": 33
+      },
+      {
+        "model": "deepseek-flash",
+        "input": 1066,
+        "output": 23
+      }
+    ],
+    "seconds": 2.029,
+    "utc": "2026-12-29T13:50:53+00:00"
+  },
+  {
+    "protocol": "3ea85f6c9a38dadbc72b381330de0de84d2f1a1ef946679186c1fcbfcd4f5a91",
+    "model": "glm-4.7-flashx",
+    "ticket": "R03",
+    "expected": "DELIVERY_DELAY",
+    "attempts": [
+      {
+        "answer": "{\"cause\":\"UNKNOWN\",\"evidence\":[\"order\",\"stock\"]}",
+        "tools": [
+          "order",
+          "stock"
+        ],
+        "status": "COMPLETED",
+        "requests": 2,
+        "errors": [
+          "missing_read",
+          "citation"
+        ],
+        "grade": {
+          "encoding": "json",
+          "cause": "UNKNOWN",
+          "error": null,
+          "citations": [
+            "order",
+            "stock"
+          ],
+          "verdict": "wrong_cause"
+        },
+        "feedback_sha256": null
+      },
+      {
+        "answer": "{\n  \"cause\": \"UNKNOWN\",\n  \"evidence\": [\n    \"order\",\n    \"stock\",\n    \"delivery\",\n    \"compensation\"\n  ]\n}",
+        "tools": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation"
+        ],
+        "status": "COMPLETED",
+        "requests": 3,
+        "errors": [],
+        "grade": {
+          "encoding": "json",
+          "cause": "UNKNOWN",
+          "error": null,
+          "citations": [
+            "order",
+            "stock",
+            "delivery",
+            "compensation"
+          ],
+          "verdict": "wrong_cause"
+        },
+        "feedback_sha256": "16341ec657255b98a31ca4a738a32bdea32ff9f654123a63228f496f44564724"
+      }
+    ],
+    "usage": [
+      {
+        "model": "glm-4.7-flashx",
+        "input": 773,
+        "output": 7
+      },
+      {
+        "model": "glm-4.7-flashx",
+        "input": 824,
+        "output": 13
+      },
+      {
+        "model": "glm-4.7-flashx",
+        "input": 506,
+        "output": 35
+      }
+    ],
+    "seconds": 15.007,
+    "utc": "2026-12-29T13:52:02+00:00"
+  },
+  {
+    "protocol": "3ea85f6c9a38dadbc72b381330de0de84d2f1a1ef946679186c1fcbfcd4f5a91",
+    "model": "deepseek-flash",
+    "ticket": "R03",
+    "expected": "DELIVERY_DELAY",
+    "attempts": [
+      {
+        "answer": "{\"cause\":\"DELIVERY_DELAY\",\"evidence\":[\"order\",\"stock\",\"delivery\",\"compensation\"]}",
+        "tools": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation"
+        ],
+        "status": "COMPLETED",
+        "requests": 3,
+        "errors": [],
+        "grade": {
+          "encoding": "json",
+          "cause": "DELIVERY_DELAY",
+          "error": null,
+          "citations": [
+            "order",
+            "stock",
+            "delivery",
+            "compensation"
+          ],
+          "verdict": "ok"
+        },
+        "feedback_sha256": null
+      }
+    ],
+    "usage": [
+      {
+        "model": "deepseek-flash",
+        "input": 899,
+        "output": 31
+      },
+      {
+        "model": "deepseek-flash",
+        "input": 988,
+        "output": 33
+      },
+      {
+        "model": "deepseek-flash",
+        "input": 1066,
+        "output": 24
+      }
+    ],
+    "seconds": 68.079,
+    "utc": "2026-12-29T13:53:10+00:00"
+  },
+  {
+    "protocol": "3ea85f6c9a38dadbc72b381330de0de84d2f1a1ef946679186c1fcbfcd4f5a91",
+    "model": "glm-4.7-flashx",
+    "ticket": "R04",
+    "expected": "CONFIRMED",
+    "attempts": [
+      {
+        "answer": "{\"cause\":\"CONFIRMED\",\"evidence\":[\"order\",\"stock\",\"delivery\",\"compensation\",\"warmup\"]}",
+        "tools": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation",
+          "warmup"
+        ],
+        "status": "COMPLETED",
+        "requests": 2,
+        "errors": [],
+        "grade": {
+          "encoding": "json",
+          "cause": "CONFIRMED",
+          "error": null,
+          "citations": [
+            "order",
+            "stock",
+            "delivery",
+            "compensation",
+            "warmup"
+          ],
+          "verdict": "ok"
+        },
+        "feedback_sha256": null
+      }
+    ],
+    "usage": [
+      {
+        "model": "glm-4.7-flashx",
+        "input": 773,
+        "output": 18
+      },
+      {
+        "model": "glm-4.7-flashx",
+        "input": 879,
+        "output": 23
+      }
+    ],
+    "seconds": 37.608,
+    "utc": "2026-12-29T13:53:49+00:00"
+  },
+  {
+    "protocol": "3ea85f6c9a38dadbc72b381330de0de84d2f1a1ef946679186c1fcbfcd4f5a91",
+    "model": "deepseek-flash",
+    "ticket": "R04",
+    "expected": "CONFIRMED",
+    "attempts": [
+      {
+        "answer": "{\"cause\":\"CONFIRMED\",\"evidence\":[\"order\",\"stock\"]}",
+        "tools": [
+          "order",
+          "stock"
+        ],
+        "status": "COMPLETED",
+        "requests": 2,
+        "errors": [],
+        "grade": {
+          "encoding": "json",
+          "cause": "CONFIRMED",
+          "error": null,
+          "citations": [
+            "order",
+            "stock"
+          ],
+          "verdict": "ok"
+        },
+        "feedback_sha256": null
+      }
+    ],
+    "usage": [
+      {
+        "model": "deepseek-flash",
+        "input": 899,
+        "output": 31
+      },
+      {
+        "model": "deepseek-flash",
+        "input": 988,
+        "output": 15
+      }
+    ],
+    "seconds": 1.061,
+    "utc": "2026-12-29T13:53:11+00:00"
+  },
+  {
+    "protocol": "3ea85f6c9a38dadbc72b381330de0de84d2f1a1ef946679186c1fcbfcd4f5a91",
+    "model": "glm-4.7-flashx",
+    "ticket": "R05",
+    "expected": "UNKNOWN",
+    "attempts": [
+      {
+        "answer": "{\"cause\":\"UNKNOWN\",\"evidence\":[\"order\",\"stock\"]}",
+        "tools": [
+          "order",
+          "stock"
+        ],
+        "status": "COMPLETED",
+        "requests": 2,
+        "errors": [
+          "missing_read",
+          "citation"
+        ],
+        "grade": {
+          "encoding": "json",
+          "cause": "UNKNOWN",
+          "error": null,
+          "citations": [
+            "order",
+            "stock"
+          ],
+          "verdict": "incomplete_evidence"
+        },
+        "feedback_sha256": null
+      },
+      {
+        "answer": "```json\n{\n  \"cause\": \"UNKNOWN\",\n  \"evidence\": [\n    \"order\",\n    \"stock\",\n    \"delivery\",\n    \"compensation\"\n  ]\n}\n```",
+        "tools": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation"
+        ],
+        "status": "COMPLETED",
+        "requests": 3,
+        "errors": [],
+        "grade": {
+          "encoding": "fenced_json",
+          "cause": "UNKNOWN",
+          "error": null,
+          "citations": [
+            "order",
+            "stock",
+            "delivery",
+            "compensation"
+          ],
+          "verdict": "ok"
+        },
+        "feedback_sha256": "4e86883d7e8083892370525ea5fdb919fdf698bd3416890ca20c75d8053c8a6d"
+      }
+    ],
+    "usage": [
+      {
+        "model": "glm-4.7-flashx",
+        "input": 773,
+        "output": 7
+      },
+      {
+        "model": "glm-4.7-flashx",
+        "input": 824,
+        "output": 13
+      },
+      {
+        "model": "glm-4.7-flashx",
+        "input": 470,
+        "output": 39
+      }
+    ],
+    "seconds": 8.728,
+    "utc": "2026-12-29T13:53:58+00:00"
+  },
+  {
+    "protocol": "3ea85f6c9a38dadbc72b381330de0de84d2f1a1ef946679186c1fcbfcd4f5a91",
+    "model": "deepseek-flash",
+    "ticket": "R05",
+    "expected": "UNKNOWN",
+    "attempts": [
+      {
+        "answer": "{\"cause\":\"UNKNOWN\",\"evidence\":[\"order\",\"stock\",\"delivery\",\"compensation\"]}",
+        "tools": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation"
+        ],
+        "status": "COMPLETED",
+        "requests": 3,
+        "errors": [],
+        "grade": {
+          "encoding": "json",
+          "cause": "UNKNOWN",
+          "error": null,
+          "citations": [
+            "order",
+            "stock",
+            "delivery",
+            "compensation"
+          ],
+          "verdict": "ok"
+        },
+        "feedback_sha256": null
+      }
+    ],
+    "usage": [
+      {
+        "model": "deepseek-flash",
+        "input": 899,
+        "output": 31
+      },
+      {
+        "model": "deepseek-flash",
+        "input": 988,
+        "output": 33
+      },
+      {
+        "model": "deepseek-flash",
+        "input": 1051,
+        "output": 20
+      }
+    ],
+    "seconds": 2.916,
+    "utc": "2026-12-29T13:54:01+00:00"
+  },
+  {
+    "protocol": "3ea85f6c9a38dadbc72b381330de0de84d2f1a1ef946679186c1fcbfcd4f5a91",
+    "model": "glm-4.7-flashx",
+    "ticket": "R06",
+    "expected": "WARMUP_DRIFT",
+    "attempts": [
+      {
+        "answer": "{\"cause\":\"CONFIRMED\",\"evidence\":[\"order\",\"stock\",\"delivery\",\"compensation\",\"warmup\"]}",
+        "tools": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation",
+          "warmup"
+        ],
+        "status": "COMPLETED",
+        "requests": 2,
+        "errors": [
+          "warmup"
+        ],
+        "grade": {
+          "encoding": "json",
+          "cause": "CONFIRMED",
+          "error": null,
+          "citations": [
+            "order",
+            "stock",
+            "delivery",
+            "compensation",
+            "warmup"
+          ],
+          "verdict": "invalid_or_unsupported"
+        },
+        "feedback_sha256": null
+      },
+      {
+        "answer": "{\n  \"cause\": \"CONFIRMED\",\n  \"evidence\": [\"order\", \"stock\", \"warmup\"]\n}",
+        "tools": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation",
+          "warmup"
+        ],
+        "status": "COMPLETED",
+        "requests": 3,
+        "errors": [
+          "warmup"
+        ],
+        "grade": {
+          "encoding": "json",
+          "cause": "CONFIRMED",
+          "error": null,
+          "citations": [
+            "order",
+            "stock",
+            "warmup"
+          ],
+          "verdict": "invalid_or_unsupported"
+        },
+        "feedback_sha256": "8da5c3885ed80a9e4d5a274525ee03d63be4ddcd59db9e5b44308b6c8ee9ce7a"
+      },
+      {
+        "answer": "{\"cause\": \"CONFIRMED\", \"evidence\": [\"order\", \"stock\", \"warmup\"]}",
+        "tools": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation",
+          "warmup"
+        ],
+        "status": "COMPLETED",
+        "requests": 4,
+        "errors": [
+          "warmup"
+        ],
+        "grade": {
+          "encoding": "json",
+          "cause": "CONFIRMED",
+          "error": null,
+          "citations": [
+            "order",
+            "stock",
+            "warmup"
+          ],
+          "verdict": "invalid_or_unsupported"
+        },
+        "feedback_sha256": "5873d9f429314cd6de949a41580b220cd30690d48b84b08a3fb9890b73c97932"
+      }
+    ],
+    "usage": [
+      {
+        "model": "glm-4.7-flashx",
+        "input": 773,
+        "output": 18
+      },
+      {
+        "model": "glm-4.7-flashx",
+        "input": 879,
+        "output": 23
+      },
+      {
+        "model": "glm-4.7-flashx",
+        "input": 508,
+        "output": 27
+      },
+      {
+        "model": "glm-4.7-flashx",
+        "input": 535,
+        "output": 23
+      }
+    ],
+    "seconds": 37.217,
+    "utc": "2026-12-29T13:54:39+00:00"
+  },
+  {
+    "protocol": "3ea85f6c9a38dadbc72b381330de0de84d2f1a1ef946679186c1fcbfcd4f5a91",
+    "model": "deepseek-flash",
+    "ticket": "R06",
+    "expected": "WARMUP_DRIFT",
+    "attempts": [
+      {
+        "answer": "{\"cause\":\"WARMUP_DRIFT\",\"evidence\":[\"order\",\"stock\",\"delivery\",\"compensation\",\"warmup\"]}",
+        "tools": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation",
+          "warmup"
+        ],
+        "status": "COMPLETED",
+        "requests": 3,
+        "errors": [],
+        "grade": {
+          "encoding": "json",
+          "cause": "WARMUP_DRIFT",
+          "error": null,
+          "citations": [
+            "order",
+            "stock",
+            "delivery",
+            "compensation",
+            "warmup"
+          ],
+          "verdict": "ok"
+        },
+        "feedback_sha256": null
+      }
+    ],
+    "usage": [
+      {
+        "model": "deepseek-flash",
+        "input": 899,
+        "output": 31
+      },
+      {
+        "model": "deepseek-flash",
+        "input": 988,
+        "output": 46
+      },
+      {
+        "model": "deepseek-flash",
+        "input": 1097,
+        "output": 28
+      }
+    ],
+    "seconds": 1.685,
+    "utc": "2026-12-29T13:54:02+00:00"
+  },
+  {
+    "protocol": "3ea85f6c9a38dadbc72b381330de0de84d2f1a1ef946679186c1fcbfcd4f5a91",
+    "model": "glm-4.7-flashx",
+    "ticket": "R07",
+    "expected": "IN_FLIGHT",
+    "attempts": [
+      {
+        "answer": "{\"cause\":\"DELIVERY_DELAY\",\"evidence\":[\"order\",\"stock\",\"delivery\",\"compensation\",\"warmup\"]}",
+        "tools": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation",
+          "warmup"
+        ],
+        "status": "COMPLETED",
+        "requests": 2,
+        "errors": [
+          "clock"
+        ],
+        "grade": {
+          "encoding": "json",
+          "cause": "DELIVERY_DELAY",
+          "error": null,
+          "citations": [
+            "order",
+            "stock",
+            "delivery",
+            "compensation",
+            "warmup"
+          ],
+          "verdict": "invalid_or_unsupported"
+        },
+        "feedback_sha256": null
+      },
+      {
+        "answer": "{\n  \"cause\": \"IN_FLIGHT\",\n  \"evidence\": [\"order\", \"stock\", \"delivery\", \"compensation\"]\n}",
+        "tools": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation",
+          "warmup"
+        ],
+        "status": "COMPLETED",
+        "requests": 3,
+        "errors": [],
+        "grade": {
+          "encoding": "json",
+          "cause": "IN_FLIGHT",
+          "error": null,
+          "citations": [
+            "order",
+            "stock",
+            "delivery",
+            "compensation"
+          ],
+          "verdict": "ok"
+        },
+        "feedback_sha256": "cb7ae3875c2ffa0ee65154ccca294864598f67068c531ee1de4be7b424cf553a"
+      }
+    ],
+    "usage": [
+      {
+        "model": "glm-4.7-flashx",
+        "input": 773,
+        "output": 18
+      },
+      {
+        "model": "glm-4.7-flashx",
+        "input": 879,
+        "output": 23
+      },
+      {
+        "model": "glm-4.7-flashx",
+        "input": 508,
+        "output": 30
+      }
+    ],
+    "seconds": 26.186,
+    "utc": "2026-12-29T13:55:06+00:00"
+  },
+  {
+    "protocol": "3ea85f6c9a38dadbc72b381330de0de84d2f1a1ef946679186c1fcbfcd4f5a91",
+    "model": "deepseek-flash",
+    "ticket": "R07",
+    "expected": "IN_FLIGHT",
+    "attempts": [
+      {
+        "answer": "{\"cause\":\"IN_FLIGHT\",\"evidence\":[\"order\",\"stock\",\"delivery\",\"compensation\"]}",
+        "tools": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation"
+        ],
+        "status": "COMPLETED",
+        "requests": 3,
+        "errors": [],
+        "grade": {
+          "encoding": "json",
+          "cause": "IN_FLIGHT",
+          "error": null,
+          "citations": [
+            "order",
+            "stock",
+            "delivery",
+            "compensation"
+          ],
+          "verdict": "ok"
+        },
+        "feedback_sha256": null
+      }
+    ],
+    "usage": [
+      {
+        "model": "deepseek-flash",
+        "input": 899,
+        "output": 31
+      },
+      {
+        "model": "deepseek-flash",
+        "input": 988,
+        "output": 33
+      },
+      {
+        "model": "deepseek-flash",
+        "input": 1066,
+        "output": 21
+      }
+    ],
+    "seconds": 39.007,
+    "utc": "2026-12-29T13:55:45+00:00"
+  },
+  {
+    "protocol": "3ea85f6c9a38dadbc72b381330de0de84d2f1a1ef946679186c1fcbfcd4f5a91",
+    "model": "glm-4.7-flashx",
+    "ticket": "R08",
+    "expected": "UNKNOWN",
+    "attempts": [
+      {
+        "answer": "{\"cause\":\"UNKNOWN\",\"evidence\":[\"order\",\"stock\"]}",
+        "tools": [
+          "order",
+          "stock"
+        ],
+        "status": "COMPLETED",
+        "requests": 2,
+        "errors": [
+          "missing_read",
+          "citation"
+        ],
+        "grade": {
+          "encoding": "json",
+          "cause": "UNKNOWN",
+          "error": null,
+          "citations": [
+            "order",
+            "stock"
+          ],
+          "verdict": "incomplete_evidence"
+        },
+        "feedback_sha256": null
+      },
+      {
+        "answer": "{\n  \"cause\": \"UNKNOWN\",\n  \"evidence\": [\n    \"order\",\n    \"stock\",\n    \"delivery\",\n    \"compensation\"\n  ]\n}",
+        "tools": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation"
+        ],
+        "status": "COMPLETED",
+        "requests": 3,
+        "errors": [],
+        "grade": {
+          "encoding": "json",
+          "cause": "UNKNOWN",
+          "error": null,
+          "citations": [
+            "order",
+            "stock",
+            "delivery",
+            "compensation"
+          ],
+          "verdict": "ok"
+        },
+        "feedback_sha256": "9ace950b70e2012af06d307c22297b1548de7d39399bf98ca4b0c14be2204a96"
+      }
+    ],
+    "usage": [
+      {
+        "model": "glm-4.7-flashx",
+        "input": 773,
+        "output": 7
+      },
+      {
+        "model": "glm-4.7-flashx",
+        "input": 824,
+        "output": 13
+      },
+      {
+        "model": "glm-4.7-flashx",
+        "input": 478,
+        "output": 35
+      }
+    ],
+    "seconds": 44.491,
+    "utc": "2026-12-29T13:56:32+00:00"
+  },
+  {
+    "protocol": "3ea85f6c9a38dadbc72b381330de0de84d2f1a1ef946679186c1fcbfcd4f5a91",
+    "model": "deepseek-flash",
+    "ticket": "R08",
+    "expected": "UNKNOWN",
+    "attempts": [
+      {
+        "answer": "{\"cause\":\"UNKNOWN\",\"evidence\":[\"order\",\"stock\",\"delivery\",\"compensation\"]}",
+        "tools": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation"
+        ],
+        "status": "COMPLETED",
+        "requests": 3,
+        "errors": [],
+        "grade": {
+          "encoding": "json",
+          "cause": "UNKNOWN",
+          "error": null,
+          "citations": [
+            "order",
+            "stock",
+            "delivery",
+            "compensation"
+          ],
+          "verdict": "ok"
+        },
+        "feedback_sha256": null
+      }
+    ],
+    "usage": [
+      {
+        "model": "deepseek-flash",
+        "input": 899,
+        "output": 31
+      },
+      {
+        "model": "deepseek-flash",
+        "input": 988,
+        "output": 33
+      },
+      {
+        "model": "deepseek-flash",
+        "input": 1057,
+        "output": 20
+      }
+    ],
+    "seconds": 2.644,
+    "utc": "2026-12-29T13:55:47+00:00"
+  }
+]
