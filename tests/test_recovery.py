@@ -46,6 +46,23 @@ class FeedbackTests(unittest.TestCase):
         self.assertTrue(t.observed["delivery"]["unavailable"])
         self.assertEqual(len(t.events),4)
 
+    def test_confirmed_but_high_cache_prioritizes_warmup_not_ack(self):
+        text = ROWS[5]["attempts"][0]["answer"]
+        self.assertEqual(problems(text,REF["R06"],archived=True),["ack"])
+        self.assertEqual(problems(text,REF["R06"]),["warmup"])
+        self.assertEqual(problems(ROWS[1]["attempts"][0]["answer"],REF["R02"]),["ack"])
+
+    def test_replay_all_initial_answers_after_priority_fix(self):
+        changed = []
+        for row in ROWS:
+            a = row["attempts"][0]
+            obs = {k:REF[row["ticket"]][k] for k in a["tools"]}
+            new = problems(a["answer"],obs)
+            self.assertEqual(bool(new),bool(a["errors"]))
+            if new != a["errors"]:
+                changed.append(row["ticket"])
+        self.assertEqual(changed,["R06"])
+
     def test_rejected_input_cannot_inject_new_instructions(self):
         t = bind("R07",["order","stock"])
         before = dict(t.observed)

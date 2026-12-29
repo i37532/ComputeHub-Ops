@@ -57,7 +57,7 @@ def complete(ticket):
         extra.append(name)
 
 
-def problems(text, obs):
+def problems(text, obs, *, archived=False):
     """Diagnose proof defects independently of the target label."""
     parsed = parse_answer(text)
     errors = []
@@ -77,6 +77,9 @@ def problems(text, obs):
             errors.append("unavailable")
         elif "missing" in f and q.get("sampleAgeSec", -1) > 10:
             errors.append("stale")
+        elif not archived and {"matched","higher"} <= f:
+            # The order is already persisted. ACK is expected and cannot explain excess cache.
+            errors.append("warmup")
         elif "ack" in f:
             errors.append("ack")
         elif "pending" in f:
@@ -108,10 +111,10 @@ def observations(obs):
     return "".join(lines)
 
 
-def messages(text, before, after, round_no):
+def messages(text, before, after, round_no, *, archived=False):
     if not 1 <= round_no <= MAX_REVIEWS or not before.items() <= after.items():
         raise ValueError("Invalid evidence transition")
-    errors = problems(text, before)
+    errors = problems(text, before, archived=archived)
     if not errors or not set(required(after)) <= set(after):
         raise ValueError("Feedback requires a rejected proposal and complete probes")
     lines = ["前次提交的诊断代码：" + (parse_answer(text).cause or "格式无效")]

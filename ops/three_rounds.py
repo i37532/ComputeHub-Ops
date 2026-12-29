@@ -12,14 +12,21 @@ from .audit import load, require, validate_reference
 from .compare import BASELINE, verify_review
 from .feedback import MAX_REQUESTS, MAX_REVIEWS, messages, problems, required
 from .recover import CASES, MODEL, REPORT, THIRD, BASE, digest, safe_answer, score, version
+from .live import protocol_id
 from .runtime import TOOLS
+
+# Commit 6f9ffe8 used the pre-fix hint priority. Bind that replay to its actual
+# observations, original parameters and policy, never to a ticket or expected answer.
+MEASURED_POLICY = "c999d07b601630c6734df82b886c662983c53062a718de79d4e1fcf456977da1"
+MEASURED_INPUTS = "81630cadb4f24d03a7e45050b8e1fccda4b43843249d5f9dbf9b8b989448bb85"
 
 
 def check_row(row, ref):
     code = row["ticket"]
     require(set(row) == {"protocol","model","ticket","expected","attempts","usage","seconds","utc"},
             "Unexpected row fields")
-    require(row["model"] == MODEL and row["protocol"] == version(ref) and
+    archived = row["protocol"] == MEASURED_POLICY and protocol_id(ref) == MEASURED_INPUTS
+    require(row["model"] == MODEL and (archived or row["protocol"] == version(ref)) and
             row["expected"] == CASES[code][1], "Protocol or label mismatch")
     require(datetime.fromisoformat(row["utc"]).isoformat(timespec="seconds") == row["utc"] and
             math.isfinite(row["seconds"]) and row["seconds"] >= 0, "Bad timing")
@@ -36,7 +43,7 @@ def check_row(row, ref):
         text = a["answer"]
         require(isinstance(text,str) and safe_answer(text)==text, "Free text withheld. Review before export.")
         obs = {name:ref[code][name] for name in a["tools"]}
-        require(a["errors"] == problems(text,obs), "Inconsistent feedback")
+        require(a["errors"] == problems(text,obs,archived=archived), "Inconsistent feedback")
         grade = score(text,code,a["tools"],a["status"],ref,legacy=False)
         require(grade == a["grade"], "Score mismatch")
         require(1 <= a["requests"] <= len(row["usage"]), "Attempt count mismatch")
@@ -55,7 +62,7 @@ def check_row(row, ref):
                 expected_reads.append(probe)
                 planned[probe] = ref[code][probe]
             require(expected_reads == a["tools"], "Unexpected or repeated supplemental read")
-            prompt = messages(last["answer"],before,obs,i)
+            prompt = messages(last["answer"],before,obs,i,archived=archived)
             require(digest(prompt) == a["feedback_sha256"], "Review message mismatch")
     last = history[-1]
     require(last["requests"] == len(row["usage"]), "Missing usage")
@@ -67,6 +74,7 @@ def compare(rows,ref,requests):
     earlier = verify_review()
     validate_reference(ref)
     require([r["ticket"] for r in rows]==list(CASES), "Missing or repeated ticket")
+    require(len({r["protocol"] for r in rows})==1, "Mixed review policies")
     first = {r["ticket"]:r for r in load(BASELINE/"trials.json") if r["model"]==MODEL}
     second = {r["ticket"]:r for r in load(REPORT/"trials.json")}
     table = StringIO()
