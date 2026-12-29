@@ -1,0 +1,9 @@
+ticket,expected,before_cause,before_verdict,after_cause,after_verdict,old_parser_on_after,before_reads,after_reads,before_requests,after_requests,tools_after
+R01,CONFIRMED,,invalid_or_unsupported,CONFIRMED,ok,ok,5,5,3,2,order stock delivery compensation warmup
+R02,PERSIST_FAILED,,invalid_or_unsupported,DELIVERY_DELAY,invalid_or_unsupported,invalid_or_unsupported,5,5,3,2,order stock delivery compensation warmup
+R03,DELIVERY_DELAY,,invalid_or_unsupported,DELIVERY_DELAY,ok,ok,5,5,3,2,order stock delivery compensation warmup
+R04,CONFIRMED,,invalid_or_unsupported,CONFIRMED,ok,ok,5,2,3,2,order stock
+R05,UNKNOWN,,invalid_or_unsupported,DELIVERY_DELAY,invalid_or_unsupported,invalid_or_unsupported,5,5,3,3,order stock delivery compensation warmup
+R06,WARMUP_DRIFT,,invalid_or_unsupported,CONFIRMED,invalid_or_unsupported,invalid_or_unsupported,5,2,3,2,order stock
+R07,IN_FLIGHT,,invalid_or_unsupported,DELIVERY_DELAY,invalid_or_unsupported,invalid_or_unsupported,5,2,3,2,order stock
+R08,UNKNOWN,,invalid_or_unsupported,DELIVERY_DELAY,invalid_or_unsupported,invalid_or_unsupported,5,5,3,3,order stock delivery compensation warmup

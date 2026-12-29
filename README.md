@@ -2,7 +2,7 @@
 
 **用户明明收到了“抢领已提交”，为什么却查不到订单？**
 
-[双模型实测报告](reports/live/README.md) · [逐题结果](reports/live/trials.csv) · [工具观测](reports/live/observations.json) · [离线调查报告](reports/index.html)
+[GLM 修复前后对照](reports/glm-recheck/README.md) · [首轮双模型实测](reports/live/README.md) · [逐题对照表](reports/glm-recheck/comparison.csv) · [离线调查报告](reports/index.html)
 
 ComputeHub-Ops 让 Agent 沿着一次配额抢领的处理链路查证。Java 服务用 Redis Lua 原子预扣和去重，经 Kafka 投递，最后在 MySQL 事务中扣库存并创建订单。模型通过 GLM-Harness 按需查询五个只读工具，验收器独立核对结论、引用和业务状态。AgentHarbor 在离线开发阶段负责筛选诊断规则。
 
@@ -12,12 +12,13 @@ ComputeHub-Ops 让 Agent 沿着一次配额抢领的处理链路查证。Java �
 
 例如，R02 和 R03 的查询结果都是 404，Redis 和 MySQL 的可用库存也都分别为 99 和 100。R02 的 Kafka 消费位点已经提交，MySQL 写入因触发器报错回滚，补偿队列里有该订单。R03 的消息等待了 32 秒，消费位点还没推进。前者要查落库和补偿，后者要查消息积压。
 
-| 官方 API | 完整验收 | 本轮的失败情况 |
+| 官方 API | 完整验收 | 观测结果 |
 | --- | ---: | --- |
-| DeepSeek Flash | **7/8** | R08 将过期采样判为积压，验收器拦截 |
-| GLM-4.7-FlashX | **0/8** | 8 次都完成取证，但严格解析器未读出有效的 `cause` |
+| DeepSeek Flash 首轮 | **7/8** | R08 将过期采样判为积压，验收器拦截 |
+| GLM-4.7-FlashX 首轮 | **0/8** | 8 次都调用了工具，但解析器未读出有效的 `cause` |
+| GLM-4.7-FlashX 修复后 | **3/8** | 8 份回答都能解析。2 例漏查，3 例未正确处理已读证据 |
 
-**[逐题结果与验收方法](reports/live/README.md)**。GLM 的格式失败无法直接说明其业务推理能力。两组各只跑了一轮。下方 32 例离线回放的工具开销单独计算。
+**[GLM 的 0/8 出在哪里？](reports/glm-recheck/README.md)** 单题复现发现模型可能用 Markdown 包裹 JSON，且诊断字段使用自由文本。修复后明确枚举取值，并共用一套解析器。复测的 40 项工具观测与首轮完全相同，旧解析器重新评估复测回答也通过 3/8。每个模型每轮每题只跑一次，DeepSeek 仅参加首轮。下方 32 例离线回放的工具开销单独计算。
 
 ### 本地复核
 
@@ -30,10 +31,13 @@ git clone https://github.com/i37532/AgentHarbor.git ../AgentHarbor
 git -C ../AgentHarbor checkout f4f4349fb70801f38ddb902da0676cbf1d9c3c4a
 python -m pip install -r requirements.txt
 python -B -m ops.audit
+python -B -m ops.compare
 python -B -m unittest discover -s tests
 ```
 
-复核已发布的证据和统计无需密钥、Docker 或模型调用。重新构建实时场景需要 Docker Compose v2、PowerShell、JDK 17 和 Maven。先在第一个终端执行 `./scripts/live-stack.ps1`，等到出现 `LIVE_READY`，在第二个终端进入项目根目录执行下面的命令。
+复核已发布的证据和统计无需密钥、Docker 或模型调用。仅重跑 GLM 请看[单模型步骤](reports/glm-recheck/README.md#复核与重跑)。下方演示当前版本下的双模型实验，GLM 使用修订的输出提示。[首轮原始代码](https://github.com/i37532/ComputeHub-Ops/tree/8d72a8d85b2c496b8c5a3d4296f7e0182f74b142)及其数据保留在 Git 历史中。
+
+重新构建实时场景需要 Docker Compose v2、PowerShell、JDK 17 和 Maven。先在第一个终端执行 `./scripts/live-stack.ps1`，等到出现 `LIVE_READY`，在第二个终端进入项目根目录执行下面的命令。
 
 ```powershell
 python -B -m ops.live

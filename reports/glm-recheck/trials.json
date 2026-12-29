@@ -1,0 +1,433 @@
+[
+  {
+    "protocol": "81630cadb4f24d03a7e45050b8e1fccda4b43843249d5f9dbf9b8b989448bb85",
+    "model": "glm-4.7-flashx",
+    "ticket": "R01",
+    "expected": "CONFIRMED",
+    "tools": [
+      "order",
+      "stock",
+      "delivery",
+      "compensation",
+      "warmup"
+    ],
+    "usage": [
+      {
+        "model": "glm-4.7-flashx",
+        "input": 729,
+        "output": 18
+      },
+      {
+        "model": "glm-4.7-flashx",
+        "input": 835,
+        "output": 23
+      }
+    ],
+    "seconds": 5.385,
+    "utc": "2026-12-29T13:28:59+00:00",
+    "status": "COMPLETED",
+    "finish": "stop",
+    "answer": "{\"cause\":\"CONFIRMED\",\"evidence\":[\"order\",\"stock\",\"delivery\",\"compensation\",\"warmup\"]}",
+    "old_parser": {
+      "encoding": "json",
+      "cause": "CONFIRMED",
+      "error": null,
+      "citations": [
+        "order",
+        "stock",
+        "delivery",
+        "compensation",
+        "warmup"
+      ],
+      "verdict": "ok"
+    },
+    "new_parser": {
+      "encoding": "json",
+      "cause": "CONFIRMED",
+      "error": null,
+      "citations": [
+        "order",
+        "stock",
+        "delivery",
+        "compensation",
+        "warmup"
+      ],
+      "verdict": "ok"
+    }
+  },
+  {
+    "protocol": "81630cadb4f24d03a7e45050b8e1fccda4b43843249d5f9dbf9b8b989448bb85",
+    "model": "glm-4.7-flashx",
+    "ticket": "R02",
+    "expected": "PERSIST_FAILED",
+    "tools": [
+      "order",
+      "stock",
+      "delivery",
+      "compensation",
+      "warmup"
+    ],
+    "usage": [
+      {
+        "model": "glm-4.7-flashx",
+        "input": 729,
+        "output": 18
+      },
+      {
+        "model": "glm-4.7-flashx",
+        "input": 835,
+        "output": 23
+      }
+    ],
+    "seconds": 5.993,
+    "utc": "2026-12-29T13:29:05+00:00",
+    "status": "COMPLETED",
+    "finish": "stop",
+    "answer": "{\"cause\":\"DELIVERY_DELAY\",\"evidence\":[\"order\",\"stock\",\"delivery\",\"compensation\",\"warmup\"]}",
+    "old_parser": {
+      "encoding": "json",
+      "cause": "DELIVERY_DELAY",
+      "error": null,
+      "citations": [
+        "order",
+        "stock",
+        "delivery",
+        "compensation",
+        "warmup"
+      ],
+      "verdict": "invalid_or_unsupported"
+    },
+    "new_parser": {
+      "encoding": "json",
+      "cause": "DELIVERY_DELAY",
+      "error": null,
+      "citations": [
+        "order",
+        "stock",
+        "delivery",
+        "compensation",
+        "warmup"
+      ],
+      "verdict": "invalid_or_unsupported"
+    }
+  },
+  {
+    "protocol": "81630cadb4f24d03a7e45050b8e1fccda4b43843249d5f9dbf9b8b989448bb85",
+    "model": "glm-4.7-flashx",
+    "ticket": "R03",
+    "expected": "DELIVERY_DELAY",
+    "tools": [
+      "order",
+      "stock",
+      "delivery",
+      "compensation",
+      "warmup"
+    ],
+    "usage": [
+      {
+        "model": "glm-4.7-flashx",
+        "input": 729,
+        "output": 18
+      },
+      {
+        "model": "glm-4.7-flashx",
+        "input": 835,
+        "output": 23
+      }
+    ],
+    "seconds": 1.372,
+    "utc": "2026-12-29T13:29:06+00:00",
+    "status": "COMPLETED",
+    "finish": "stop",
+    "answer": "{\"cause\":\"DELIVERY_DELAY\",\"evidence\":[\"order\",\"stock\",\"delivery\",\"compensation\",\"warmup\"]}",
+    "old_parser": {
+      "encoding": "json",
+      "cause": "DELIVERY_DELAY",
+      "error": null,
+      "citations": [
+        "order",
+        "stock",
+        "delivery",
+        "compensation",
+        "warmup"
+      ],
+      "verdict": "ok"
+    },
+    "new_parser": {
+      "encoding": "json",
+      "cause": "DELIVERY_DELAY",
+      "error": null,
+      "citations": [
+        "order",
+        "stock",
+        "delivery",
+        "compensation",
+        "warmup"
+      ],
+      "verdict": "ok"
+    }
+  },
+  {
+    "protocol": "81630cadb4f24d03a7e45050b8e1fccda4b43843249d5f9dbf9b8b989448bb85",
+    "model": "glm-4.7-flashx",
+    "ticket": "R04",
+    "expected": "CONFIRMED",
+    "tools": [
+      "order",
+      "stock"
+    ],
+    "usage": [
+      {
+        "model": "glm-4.7-flashx",
+        "input": 729,
+        "output": 7
+      },
+      {
+        "model": "glm-4.7-flashx",
+        "input": 780,
+        "output": 15
+      }
+    ],
+    "seconds": 1.212,
+    "utc": "2026-12-29T13:29:08+00:00",
+    "status": "COMPLETED",
+    "finish": "stop",
+    "answer": "{\"cause\":\"CONFIRMED\",\"evidence\":[\"order\",\"stock\"]}",
+    "old_parser": {
+      "encoding": "json",
+      "cause": "CONFIRMED",
+      "error": null,
+      "citations": [
+        "order",
+        "stock"
+      ],
+      "verdict": "ok"
+    },
+    "new_parser": {
+      "encoding": "json",
+      "cause": "CONFIRMED",
+      "error": null,
+      "citations": [
+        "order",
+        "stock"
+      ],
+      "verdict": "ok"
+    }
+  },
+  {
+    "protocol": "81630cadb4f24d03a7e45050b8e1fccda4b43843249d5f9dbf9b8b989448bb85",
+    "model": "glm-4.7-flashx",
+    "ticket": "R05",
+    "expected": "UNKNOWN",
+    "tools": [
+      "order",
+      "stock",
+      "delivery",
+      "compensation",
+      "warmup"
+    ],
+    "usage": [
+      {
+        "model": "glm-4.7-flashx",
+        "input": 729,
+        "output": 7
+      },
+      {
+        "model": "glm-4.7-flashx",
+        "input": 780,
+        "output": 12
+      },
+      {
+        "model": "glm-4.7-flashx",
+        "input": 823,
+        "output": 23
+      }
+    ],
+    "seconds": 1.845,
+    "utc": "2026-12-29T13:29:09+00:00",
+    "status": "COMPLETED",
+    "finish": "stop",
+    "answer": "{\"cause\":\"DELIVERY_DELAY\",\"evidence\":[\"order\",\"stock\",\"delivery\",\"compensation\",\"warmup\"]}",
+    "old_parser": {
+      "encoding": "json",
+      "cause": "DELIVERY_DELAY",
+      "error": null,
+      "citations": [
+        "order",
+        "stock",
+        "delivery",
+        "compensation",
+        "warmup"
+      ],
+      "verdict": "invalid_or_unsupported"
+    },
+    "new_parser": {
+      "encoding": "json",
+      "cause": "DELIVERY_DELAY",
+      "error": null,
+      "citations": [
+        "order",
+        "stock",
+        "delivery",
+        "compensation",
+        "warmup"
+      ],
+      "verdict": "invalid_or_unsupported"
+    }
+  },
+  {
+    "protocol": "81630cadb4f24d03a7e45050b8e1fccda4b43843249d5f9dbf9b8b989448bb85",
+    "model": "glm-4.7-flashx",
+    "ticket": "R06",
+    "expected": "WARMUP_DRIFT",
+    "tools": [
+      "order",
+      "stock"
+    ],
+    "usage": [
+      {
+        "model": "glm-4.7-flashx",
+        "input": 729,
+        "output": 7
+      },
+      {
+        "model": "glm-4.7-flashx",
+        "input": 780,
+        "output": 15
+      }
+    ],
+    "seconds": 1.249,
+    "utc": "2026-12-29T13:29:11+00:00",
+    "status": "COMPLETED",
+    "finish": "stop",
+    "answer": "{\"cause\":\"CONFIRMED\",\"evidence\":[\"order\",\"stock\"]}",
+    "old_parser": {
+      "encoding": "json",
+      "cause": "CONFIRMED",
+      "error": null,
+      "citations": [
+        "order",
+        "stock"
+      ],
+      "verdict": "invalid_or_unsupported"
+    },
+    "new_parser": {
+      "encoding": "json",
+      "cause": "CONFIRMED",
+      "error": null,
+      "citations": [
+        "order",
+        "stock"
+      ],
+      "verdict": "invalid_or_unsupported"
+    }
+  },
+  {
+    "protocol": "81630cadb4f24d03a7e45050b8e1fccda4b43843249d5f9dbf9b8b989448bb85",
+    "model": "glm-4.7-flashx",
+    "ticket": "R07",
+    "expected": "IN_FLIGHT",
+    "tools": [
+      "order",
+      "stock"
+    ],
+    "usage": [
+      {
+        "model": "glm-4.7-flashx",
+        "input": 729,
+        "output": 7
+      },
+      {
+        "model": "glm-4.7-flashx",
+        "input": 780,
+        "output": 15
+      }
+    ],
+    "seconds": 1.29,
+    "utc": "2026-12-29T13:29:12+00:00",
+    "status": "COMPLETED",
+    "finish": "stop",
+    "answer": "{\"cause\":\"DELIVERY_DELAY\",\"evidence\":[\"order\",\"stock\"]}",
+    "old_parser": {
+      "encoding": "json",
+      "cause": "DELIVERY_DELAY",
+      "error": null,
+      "citations": [
+        "order",
+        "stock"
+      ],
+      "verdict": "invalid_or_unsupported"
+    },
+    "new_parser": {
+      "encoding": "json",
+      "cause": "DELIVERY_DELAY",
+      "error": null,
+      "citations": [
+        "order",
+        "stock"
+      ],
+      "verdict": "invalid_or_unsupported"
+    }
+  },
+  {
+    "protocol": "81630cadb4f24d03a7e45050b8e1fccda4b43843249d5f9dbf9b8b989448bb85",
+    "model": "glm-4.7-flashx",
+    "ticket": "R08",
+    "expected": "UNKNOWN",
+    "tools": [
+      "order",
+      "stock",
+      "delivery",
+      "compensation",
+      "warmup"
+    ],
+    "usage": [
+      {
+        "model": "glm-4.7-flashx",
+        "input": 729,
+        "output": 7
+      },
+      {
+        "model": "glm-4.7-flashx",
+        "input": 780,
+        "output": 12
+      },
+      {
+        "model": "glm-4.7-flashx",
+        "input": 838,
+        "output": 23
+      }
+    ],
+    "seconds": 2.066,
+    "utc": "2026-12-29T13:29:14+00:00",
+    "status": "COMPLETED",
+    "finish": "stop",
+    "answer": "{\"cause\":\"DELIVERY_DELAY\",\"evidence\":[\"order\",\"stock\",\"delivery\",\"compensation\",\"warmup\"]}",
+    "old_parser": {
+      "encoding": "json",
+      "cause": "DELIVERY_DELAY",
+      "error": null,
+      "citations": [
+        "order",
+        "stock",
+        "delivery",
+        "compensation",
+        "warmup"
+      ],
+      "verdict": "invalid_or_unsupported"
+    },
+    "new_parser": {
+      "encoding": "json",
+      "cause": "DELIVERY_DELAY",
+      "error": null,
+      "citations": [
+        "order",
+        "stock",
+        "delivery",
+        "compensation",
+        "warmup"
+      ],
+      "verdict": "invalid_or_unsupported"
+    }
+  }
+]

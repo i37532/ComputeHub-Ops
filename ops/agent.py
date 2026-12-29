@@ -3,8 +3,9 @@ import json
 import tempfile
 from pathlib import Path
 from .runtime import (Ticket, AgentHarness, HarnessConfig, LLMResponse, ScriptedScenarioProvider,
-                      ToolCallItem, encode, TITLES)
+                      ToolCallItem, encode)
 from .skills import next_probe, decide, supports
+from .answers import parse_answer
 
 INSTRUCTIONS = """[QUOTA TASK]
 调查一笔算力包抢领结果。工具只读且已绑定订单。先查 order 和 stock，不把 QUEUED、404 或包级库存差当成单笔结论。
@@ -32,20 +33,15 @@ async def diagnose(ticket: Ticket, rules, *, explore=False, provider=None):
         cfg = HarnessConfig(workspace_root=Path(wd), model=model.model,
                             provider="mock" if provider is None else "openai_compat", api_key="",
                             max_steps=7, token_budget=12000, read_only=True, enable_memory=False,
-                            guide_py_outline=False, skill_text=INSTRUCTIONS + "\n" + encode(rules))
+                            guide_py_outline=False, skill_text=INSTRUCTIONS + "\n" + encode(rules)
+                            + getattr(model, "response_contract", ""))
         run = await AgentHarness(cfg, provider=model, registry=ticket.registry()).run(
             "页面提示抢领已提交，请核实这笔订单和库存是否一致。")
-    cause, cites, valid = "UNKNOWN", [], False
-    try:
-        answer = json.loads(run.final_answer)
-        raw = answer["cause"]
-        cites = answer["evidence"]
-        if (run.status == "COMPLETED" and isinstance(raw, str) and raw in TITLES
-                and isinstance(cites, list) and all(isinstance(k,str) for k in cites)
-                and supports(raw,ticket.observed,cites)):
-            valid, cause = True, raw
-    except (ValueError,TypeError,KeyError):
-        pass
+    answer = parse_answer(run.final_answer)
+    cites = list(answer.evidence)
+    valid = (run.status == "COMPLETED" and answer.error is None
+             and supports(answer.cause, ticket.observed, cites))
+    cause = answer.cause if valid else "UNKNOWN"
     return {"cause":cause,"verified":valid,"evidence":cites if valid else [],
             "status":run.status,"events":ticket.events,"steps":run.steps_used,"policy":model.model,
             "tokens":run.prompt_tokens + run.completion_tokens if provider else None}

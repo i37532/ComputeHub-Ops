@@ -1,0 +1,35 @@
+{
+  "model": "glm-4.7-flashx",
+  "ticket": "R01",
+  "utc": "2026-12-29T13:27:08+00:00",
+  "usage": [
+    {
+      "model": "glm-4.7-flashx",
+      "input": 635,
+      "output": 7
+    },
+    {
+      "model": "glm-4.7-flashx",
+      "input": 686,
+      "output": 43
+    }
+  ],
+  "format": "invalid",
+  "tools": [
+    "order",
+    "stock"
+  ],
+  "status": "COMPLETED",
+  "finish": "stop",
+  "source": "baseline_R01_snapshot",
+  "included_in_evaluation": false,
+  "observed_shape": {
+    "wrapper": "markdown_json_fence",
+    "cause": "non_enum_string",
+    "evidence": [
+      "order",
+      "stock"
+    ]
+  },
+  "raw_answer_retained": false
+}

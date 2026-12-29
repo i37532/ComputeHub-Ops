@@ -1,0 +1,31 @@
+{
+  "model": "glm-4.7-flashx",
+  "tickets": 8,
+  "same_observations": true,
+  "before_protocol": "7cabd2f44f31ce070693f0330e8e1a33770151bbb01562ff0f4e1acd00e1f920",
+  "after_protocol": "81630cadb4f24d03a7e45050b8e1fccda4b43843249d5f9dbf9b8b989448bb85",
+  "before": {
+    "valid_cause": 0,
+    "matched": 0,
+    "passed": 0,
+    "reads": 40,
+    "attempts": 24,
+    "responses": 24,
+    "prompt_tokens": 16769,
+    "completion_tokens": 718
+  },
+  "after": {
+    "valid_cause": 8,
+    "matched": 3,
+    "passed": 3,
+    "reads": 31,
+    "attempts": 18,
+    "responses": 18,
+    "prompt_tokens": 13898,
+    "completion_tokens": 273
+  },
+  "after_with_old_parser": {
+    "valid_cause": 8,
+    "passed": 3
+  }
+}

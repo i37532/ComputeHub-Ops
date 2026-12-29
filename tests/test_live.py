@@ -82,7 +82,7 @@ class LabGuards(unittest.TestCase):
             tools = [{"function":{"name":name}} for name in TOOLS]
             with patch.object(provider,"request") as net:
                 with self.assertRaisesRegex(RuntimeError,"Request cap"):
-                    asyncio.run(provider.generate([{"content":"test"}], tools))
+                    asyncio.run(provider.generate([{"content":provider.response_contract}], tools))
                 net.assert_not_called()
 
 

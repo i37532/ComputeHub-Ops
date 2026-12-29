@@ -4,14 +4,13 @@ from __future__ import annotations
 import argparse
 import csv
 from datetime import datetime
-import hashlib
 import json
 import math
 from pathlib import Path
 from statistics import median
 
-from .live import CASES, ENDPOINTS, PARAMS, RULES, INSTRUCTIONS, check
-from .runtime import BASE, TOOLS, TITLES, encode
+from .live import CASES, ENDPOINTS, check, protocol_id
+from .runtime import BASE, TOOLS, TITLES
 from .skills import supports
 
 SCHEMA = {
@@ -53,7 +52,8 @@ def validate_reference(ref):
 def validate(rows, ref, attempts):
     """Check saved observations, recorded verdicts and token accounting, never model text."""
     validate_reference(ref)
-    protocol = hashlib.sha256(encode([PARAMS,INSTRUCTIONS,RULES,TOOLS,ref]).encode()).hexdigest()
+    protocol = rows[0]["protocol"] if rows else None
+    require(protocol in (protocol_id(ref),protocol_id(ref, legacy=True)), "Unrecognized protocol")
     remaining = {(model,code) for code in CASES for model in ENDPOINTS}
     for r in rows:
         require(set(r) == {"protocol","model","ticket","expected","returned","format","verdict",
@@ -63,8 +63,8 @@ def validate(rows, ref, attempts):
         remaining.remove((model,code))
         require(r["protocol"] == protocol and r["expected"] == CASES[code][1], "Changed protocol or label")
         require(r["returned"] in TITLES or r["returned"] is None, "Unrecognized result")
-        require(r["format"] in {"json","invalid","none"} and
-                (r["format"] == "json") == (r["returned"] is not None), "Format mismatch")
+        require(r["format"] in {"json","fenced_json","invalid","none"} and
+                (r["format"] in {"json","fenced_json"}) == (r["returned"] is not None), "Format mismatch")
         require(r["verdict"] in {"ok","state_changed","not_completed","invalid_or_unsupported",
                                   "wrong_cause","incomplete_evidence","tool_error"}, "Bad verdict")
         require(set(r["citations"]) <= set(r["tools"]) <= set(TOOLS), "Unobserved citation")

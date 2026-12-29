@@ -2,6 +2,7 @@
 from __future__ import annotations
 import argparse
 import asyncio
+from contextlib import contextmanager
 from datetime import datetime, timezone
 import getpass
 import hashlib
@@ -12,7 +13,8 @@ import re
 import time
 
 from .agent import diagnose, INSTRUCTIONS
-from .runtime import BASE, Ticket, LLMResponse, ToolCallItem, TITLES, TOOLS, encode
+from .answers import CONTRACT, parse_answer
+from .runtime import BASE, Ticket, LLMResponse, ToolCallItem, TOOLS, encode
 
 ENDPOINTS = {
     "glm-4.7-flashx": ("open.bigmodel.cn", "/api/paas/v4/chat/completions"),
@@ -28,6 +30,13 @@ CASES = {
 PARAMS = dict(temperature=0, max_tokens=512, thinking={"type":"disabled"},
               stream=False, tool_choice="auto")
 RULES = json.loads((BASE/"reports"/"skills.json").read_text(encoding="utf8"))
+
+
+def protocol_id(ref, *, legacy=False):
+    fields = [PARAMS, INSTRUCTIONS, RULES, TOOLS, ref]
+    if not legacy:
+        fields.append({"glm-4.7-flashx": CONTRACT, "parser": 2})
+    return hashlib.sha256(encode(fields).encode()).hexdigest()
 
 def now():
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
@@ -85,14 +94,34 @@ class OfficialClient:
         self.model=model
         self._key=key
         self.folder=folder
+        self._connection = None
+        self.response_contract = CONTRACT if model == "glm-4.7-flashx" else ""
+        self.reset()
+
+    def reset(self):
+        """Clear per-ticket accounting. Only the HTTP transport can be reused."""
         self.usage=[]
         self.raw_cause=None
         self.final_format="none"
+        self.final_text = ""
+        self.finish = None
+
+    @contextmanager
+    def session(self):
+        """Keep one provider connection for serial requests. Never retry a billed POST."""
+        if self._connection is not None:
+            raise RuntimeError("Session already active")
+        self._connection = http.client.HTTPSConnection(ENDPOINTS[self.model][0], timeout=70)
+        try:
+            yield self
+        finally:
+            self._connection.close()
+            self._connection = None
 
     def request(self, body):
         # Exact origin, no redirects, no ambient proxy or automatic retry.
         host, path = ENDPOINTS[self.model]
-        connection=http.client.HTTPSConnection(host,timeout=70)
+        connection=self._connection or http.client.HTTPSConnection(host,timeout=70)
         try:
             connection.request("POST",path,body=encode(body).encode("utf8"),
                                headers={"Content-Type":"application/json","Authorization":"Bearer "+self._key})
@@ -104,11 +133,14 @@ class OfficialClient:
                 raise RuntimeError("Rejected provider reply")
             return json.loads(raw)
         finally:
-            connection.close()
+            if self._connection is None:
+                connection.close()
 
     async def generate(self,messages,tools,step_idx=1):
         outgoing=[dict(m) for m in messages]
         outgoing[0]["content"]=outgoing[0]["content"].split("[QUOTA TASK]")[-1]
+        if self.response_contract and self.response_contract not in outgoing[0]["content"]:
+            raise ValueError("Missing response contract")
         if {t["function"]["name"] for t in tools} != set(TOOLS):
             raise ValueError("Unexpected tool set")
         payload=dict(model=self.model,messages=outgoing,tools=tools,**PARAMS)
@@ -135,14 +167,11 @@ class OfficialClient:
                                       args if isinstance(args,str) else encode(args)))
         answer=msg.get("content") or ""
         if not calls:
-            self.final_format="invalid"
-            try:
-                raw=json.loads(answer).get("cause")
-                if raw in TITLES:
-                    self.raw_cause=raw
-                    self.final_format="json"
-            except (ValueError,AttributeError,TypeError):
-                pass
+            self.final_text = answer
+            self.finish = res["choices"][0].get("finish_reason")
+            parsed = parse_answer(answer)
+            self.raw_cause = parsed.cause
+            self.final_format = parsed.encoding if parsed.cause else "invalid"
         return LLMResponse(answer,calls,self.usage[-1]["input"],self.usage[-1]["output"],name)
 
 
@@ -182,7 +211,7 @@ def active():
 
 async def run_all(args):
     folder,ref=active()
-    protocol=hashlib.sha256(encode([PARAMS,INSTRUCTIONS,RULES,TOOLS,ref]).encode()).hexdigest()
+    protocol=protocol_id(ref)
     print("All 40 live probes agree with the initial snapshot.",flush=True)
     if not args.run:
         return
