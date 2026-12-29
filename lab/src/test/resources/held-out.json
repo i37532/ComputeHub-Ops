@@ -1,0 +1,14 @@
+[
+  {"id":"H01","capacity":24,"surplus":0,"prior":2,"mode":"queued","tail":1,"age":30,"sample":10,"hideRepair":false},
+  {"id":"H02","capacity":37,"surplus":0,"prior":3,"mode":"duplicate","tail":0,"age":15,"sample":2,"hideRepair":false},
+  {"id":"H03","capacity":76,"surplus":7,"prior":4,"mode":"normal","tail":0,"age":20,"sample":3,"hideRepair":false},
+  {"id":"H04","capacity":52,"surplus":0,"prior":2,"mode":"queued","tail":2,"age":44,"sample":11,"hideRepair":false},
+  {"id":"H05","capacity":63,"surplus":0,"prior":3,"mode":"queued","tail":2,"age":31,"sample":10,"hideRepair":false},
+  {"id":"H06","capacity":120,"surplus":0,"prior":1,"mode":"rollback","tail":1,"age":25,"sample":5,"hideRepair":false},
+  {"id":"H07","capacity":91,"surplus":0,"prior":2,"mode":"rollback","tail":0,"age":33,"sample":6,"hideRepair":true},
+  {"id":"H08","capacity":19,"surplus":0,"prior":1,"mode":"queued","tail":3,"age":9,"sample":2,"hideRepair":false},
+  {"id":"H09","capacity":48,"surplus":0,"prior":3,"mode":"normal","tail":2,"age":17,"sample":0,"hideRepair":false},
+  {"id":"H10","capacity":236,"surplus":4,"prior":2,"mode":"duplicate","tail":1,"age":14,"sample":1,"hideRepair":false},
+  {"id":"H11","capacity":13,"surplus":0,"prior":4,"mode":"queued","tail":0,"age":45,"sample":7,"hideRepair":false},
+  {"id":"H12","capacity":88,"surplus":0,"prior":3,"mode":"rollback","tail":0,"age":18,"sample":4,"hideRepair":false}
+]

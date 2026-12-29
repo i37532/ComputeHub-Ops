@@ -32,6 +32,8 @@ class LiveQuotaIT {
     private static final String BROKER="127.0.0.1:29094";
     private static final String TOPIC="ops-claims", GROUP="ops-ledger";
     private final Map<String,Incident> incidents=new LinkedHashMap<>();
+    private final boolean expanded = "fifth".equals(System.getenv("OPS_LAB_SUITE"));
+    private final Set<String> hiddenRepair = new HashSet<>();
     private final AtomicInteger calls = new AtomicInteger();
     private JdbcTemplate db;
     private StringRedisTemplate redis;
@@ -83,7 +85,8 @@ class LiveQuotaIT {
 
     private void consume(TopicPartition tp,int count,String orderNo) throws Exception {
         consumer.assign(List.of(tp));
-        consumer.seek(tp,0L);
+        // Earlier tenants on a held-out partition were consumed in their own transactions.
+        consumer.seek(tp,latest.offset());
         int processed=0;
         long deadline=System.nanoTime()+TimeUnit.SECONDS.toNanos(20);
         while(processed<count && System.nanoTime()<deadline) {
@@ -104,20 +107,31 @@ class LiveQuotaIT {
 
     private void create(String id,int partition,boolean delayed,boolean fail,boolean repeat,
                         boolean preloadError,boolean blind,boolean expired) throws Exception {
+        create(id,partition,delayed,fail,repeat,blind,expired,100,preloadError?1:0,0,0);
+    }
+
+    private void create(String id,int partition,boolean delayed,boolean fail,boolean repeat,
+                        boolean blind,boolean expired,int capacity,int surplus,int background,int tail)
+            throws Exception {
         long pkg=5000L+partition;
         db.update("INSERT INTO quota_package(id,code,name,resource_type,region,total_stock,available_stock,unit_price) "+
-                  "VALUES(?,?,?,'GPU','lab',100,100,0)",pkg,"LAB-"+pkg,"Synthetic");
+                  "VALUES(?,?,?,'GPU','lab',?,?,0)",pkg,"LAB-"+pkg,"Synthetic",capacity,capacity);
         int before=Objects.requireNonNull(db.queryForObject("SELECT available_stock FROM quota_package WHERE id=?",
                              Integer.class,pkg));
-        int loaded=before+(preloadError?1:0);
+        int loaded=before+surplus;
         claims.warmUp(pkg,loaded);
         redis.opsForValue().set("ops:warm:"+pkg,JSON.writeValueAsString(Map.of("loaded",loaded,"dbAtLoad",before)));
+        var tp=new TopicPartition(TOPIC,partition);
+        for(int j=0;j<background;j++){
+            var prior=claims.claim(pkg,"prior-"+j);
+            assertEquals("QUEUED",prior.getCode());
+            consume(tp,1,prior.getOrderNo());
+        }
         String tenant=fail?"lab-reject":"test";
         var reply=claims.claim(pkg,tenant);
         assertEquals("QUEUED",reply.getCode());
         assertEquals("DUPLICATE_CLAIM",claims.claim(pkg,tenant).getCode());
         String orderNo=reply.getOrderNo();
-        var tp=new TopicPartition(TOPIC,partition);
         var first=latest;
         if(repeat) {
             var duplicate = QuotaClaimEvent.builder().packageId(pkg).orderNo(orderNo)
@@ -126,13 +140,42 @@ class LiveQuotaIT {
                 JSON.writeValueAsString(duplicate))).get(10,TimeUnit.SECONDS);
         }
         if(!delayed) consume(tp,repeat?2:1,orderNo);
+        for(int j=0;j<tail;j++) assertEquals("QUEUED",claims.claim(pkg,"tail-"+j).getCode());
         var check=claims.reconcileStock(pkg);
-        assertEquals(loaded-1,check.get("redisStock"));
-        assertEquals((delayed || fail)?100:99,check.get("dbAvailableStock"));
-        assertEquals((delayed || fail)?0:1,check.get("orderCount"));
+        int persisted = background+((delayed || fail)?0:1);
+        assertEquals(loaded-background-1-tail,check.get("redisStock"));
+        assertEquals(capacity-persisted,check.get("dbAvailableStock"));
+        assertEquals(persisted,check.get("orderCount"));
         assertEquals(fail,repairPending(orderNo));
         incidents.put(id,new Incident(pkg,orderNo,tp,first.offset(),first.timestamp(),System.currentTimeMillis(),
                                       expired?-1:0,blind));
+    }
+
+    private record CaseSpec(String id, int capacity, int surplus, int prior, String mode,
+                            int tail, int age, int sample, boolean hideRepair) {}
+
+    private void heldOut() throws Exception {
+        // These records were defined after policy freeze. They do not contain expected answers.
+        CaseSpec[] specs=JSON.readValue(new ClassPathResource("held-out.json").getInputStream(),CaseSpec[].class);
+        assertEquals(12,specs.length);
+        int partition=8;
+        long latestCut=0;
+        for(var s:specs) {
+            assertTrue(s.id().matches("H(0[1-9]|1[0-2])") && !incidents.containsKey(s.id()));
+            assertTrue(Set.of("queued","normal","duplicate","rollback").contains(s.mode()));
+            create(s.id(),partition++,s.mode().equals("queued"),s.mode().equals("rollback"),
+                   s.mode().equals("duplicate"),false,false,s.capacity(),s.surplus(),s.prior(),s.tail());
+            Incident e=incidents.get(s.id());
+            if(s.hideRepair()) hiddenRepair.add(e.order());
+            // Cases have independent reference instants. Wait until all cutoffs are real.
+            long cut=e.atMs()+s.age()*1000L;
+            assertTrue(e.cutMs()<=cut && s.sample()<=s.age());
+            incidents.put(s.id(),new Incident(e.pkg(),e.order(),e.partition(),e.offset(),e.atMs(),
+                                              cut,s.sample(),false));
+            latestCut=Math.max(latestCut,cut);
+        }
+        long wait=latestCut-System.currentTimeMillis();
+        if(wait>0) Thread.sleep(wait);
     }
 
     private boolean repairPending(String orderNo) {
@@ -164,7 +207,8 @@ class LiveQuotaIT {
                 yield facts;
             }
             case "warmup" -> JSON.readTree(redis.opsForValue().get("ops:warm:"+e.pkg()));
-            case "compensation" -> e.blind()?Map.of("unavailable",true):Map.of("pendingForOrder",repairPending(e.order()));
+            case "compensation" -> e.blind() || hiddenRepair.contains(e.order())?
+                    Map.of("unavailable",true):Map.of("pendingForOrder",repairPending(e.order()));
             case "delivery" -> {
                 if(e.blind()) yield Map.of("unavailable",true);
                 var tp=e.partition();
@@ -195,7 +239,7 @@ class LiveQuotaIT {
                      "enable.auto.commit",false,"auto.offset.reset","earliest"),new StringDeserializer(),new StringDeserializer())) {
             admin=a; producer=p; consumer=c;
             connect(Objects.requireNonNull(System.getenv("OPS_LAB_PASSWORD")),factory);
-            a.createTopics(List.of(new NewTopic(TOPIC,8,(short)1))).all().get(20,TimeUnit.SECONDS);
+            a.createTopics(List.of(new NewTopic(TOPIC,expanded?20:8,(short)1))).all().get(20,TimeUnit.SECONDS);
             create("R03",2,true,false,false,false,false,false);
             create("R08",7,true,false,false,false,false,true);
             create("R01",0,false,false,true,false,false,false);
@@ -204,6 +248,7 @@ class LiveQuotaIT {
             create("R05",4,true,false,false,false,true,false);
             create("R06",5,false,false,false,true,false,false);
             freeze();
+            if(expanded) heldOut();
             var reference=new TreeMap<String,Object>();
             for(var item:incidents.entrySet()){
                 var row=new TreeMap<String,Object>();
@@ -216,10 +261,11 @@ class LiveQuotaIT {
                 try(x) {
                     String path=x.getRequestURI().getPath();
                     if (!"GET".equals(x.getRequestMethod()) ||
-                        !path.matches("/probe/R0[1-8]/(order|stock|delivery|compensation|warmup)")) {
+                        !path.matches("/probe/(R0[1-8]|H0[1-9]|H1[0-2])/(order|stock|delivery|compensation|warmup)")) {
                         x.sendResponseHeaders(404,-1);return;
                     }
                     var parts=path.split("/");
+                    if(!incidents.containsKey(parts[2])) {x.sendResponseHeaders(404,-1);return;}
                     byte[] result;
                     try { result=JSON.writeValueAsBytes(read(incidents.get(parts[2]),parts[3])); }
                     catch(Exception ex){x.sendResponseHeaders(503,-1);return;}
@@ -231,7 +277,7 @@ class LiveQuotaIT {
             });
             server.start();
             JSON.writeValue(runs.resolve("active.json").toFile(),Map.of("session",session));
-            System.out.println("LIVE_READY: eight tickets on 127.0.0.1:18975");
+            System.out.println("LIVE_READY: "+incidents.size()+" tickets on 127.0.0.1:18975");
             long until=System.nanoTime()+TimeUnit.MINUTES.toNanos(45);
             while(!Files.exists(ctl.resolve("finish")) && System.nanoTime()<until) Thread.sleep(500);
             System.out.println("Verified probe responses: "+calls.get());
