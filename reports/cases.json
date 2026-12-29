@@ -1,0 +1,166 @@
+[
+  {
+    "ref": "C01",
+    "cause": "CONFIRMED",
+    "features": [
+      "ack",
+      "clean",
+      "matched",
+      "old"
+    ]
+  },
+  {
+    "ref": "C02",
+    "cause": "IN_FLIGHT",
+    "features": [
+      "clean",
+      "lower",
+      "missing",
+      "pending",
+      "recent"
+    ]
+  },
+  {
+    "ref": "C03",
+    "cause": "UNKNOWN",
+    "features": [
+      "clean",
+      "lower",
+      "missing"
+    ]
+  },
+  {
+    "ref": "C04",
+    "cause": "CONFIRMED",
+    "features": [
+      "ack",
+      "clean",
+      "matched",
+      "old"
+    ]
+  },
+  {
+    "ref": "C05",
+    "cause": "DELIVERY_DELAY",
+    "features": [
+      "clean",
+      "lower",
+      "missing",
+      "old",
+      "pending"
+    ]
+  },
+  {
+    "ref": "C06",
+    "cause": "WARMUP_DRIFT",
+    "features": [
+      "ack",
+      "clean",
+      "higher",
+      "load_gap",
+      "matched",
+      "old"
+    ]
+  },
+  {
+    "ref": "C07",
+    "cause": "PERSIST_FAILED",
+    "features": [
+      "ack",
+      "compensating",
+      "lower",
+      "missing",
+      "old"
+    ]
+  },
+  {
+    "ref": "C08",
+    "cause": "UNKNOWN",
+    "features": [
+      "lower",
+      "missing"
+    ]
+  },
+  {
+    "ref": "C09",
+    "cause": "UNKNOWN",
+    "features": [
+      "lower",
+      "missing"
+    ]
+  },
+  {
+    "ref": "C10",
+    "cause": "PERSIST_FAILED",
+    "features": [
+      "ack",
+      "compensating",
+      "lower",
+      "missing",
+      "old"
+    ]
+  },
+  {
+    "ref": "C11",
+    "cause": "CONFIRMED",
+    "features": [
+      "ack",
+      "clean",
+      "matched",
+      "old"
+    ]
+  },
+  {
+    "ref": "C12",
+    "cause": "DELIVERY_DELAY",
+    "features": [
+      "clean",
+      "lower",
+      "missing",
+      "old",
+      "pending"
+    ]
+  },
+  {
+    "ref": "C13",
+    "cause": "CONFIRMED",
+    "features": [
+      "ack",
+      "clean",
+      "matched",
+      "old"
+    ]
+  },
+  {
+    "ref": "C14",
+    "cause": "IN_FLIGHT",
+    "features": [
+      "clean",
+      "lower",
+      "missing",
+      "pending",
+      "recent"
+    ]
+  },
+  {
+    "ref": "C15",
+    "cause": "UNKNOWN",
+    "features": [
+      "clean",
+      "lower",
+      "missing"
+    ]
+  },
+  {
+    "ref": "C16",
+    "cause": "WARMUP_DRIFT",
+    "features": [
+      "ack",
+      "clean",
+      "higher",
+      "load_gap",
+      "matched",
+      "old"
+    ]
+  }
+]

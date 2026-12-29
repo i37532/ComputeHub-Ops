@@ -1,0 +1,162 @@
+{
+  "C01" : {
+    "expected" : "CONFIRMED",
+    "split" : "dev",
+    "injection" : "NORMAL"
+  },
+  "C02" : {
+    "expected" : "IN_FLIGHT",
+    "split" : "dev",
+    "injection" : "RECENT"
+  },
+  "C03" : {
+    "expected" : "UNKNOWN",
+    "split" : "dev",
+    "injection" : "OUTDATED"
+  },
+  "C04" : {
+    "expected" : "CONFIRMED",
+    "split" : "dev",
+    "injection" : "DUPLICATE"
+  },
+  "C05" : {
+    "expected" : "DELIVERY_DELAY",
+    "split" : "dev",
+    "injection" : "LAG"
+  },
+  "C06" : {
+    "expected" : "WARMUP_DRIFT",
+    "split" : "dev",
+    "injection" : "WARMUP"
+  },
+  "C07" : {
+    "expected" : "PERSIST_FAILED",
+    "split" : "dev",
+    "injection" : "STORE_ERROR"
+  },
+  "C08" : {
+    "expected" : "UNKNOWN",
+    "split" : "dev",
+    "injection" : "BLIND"
+  },
+  "C09" : {
+    "expected" : "UNKNOWN",
+    "split" : "dev",
+    "injection" : "BLIND"
+  },
+  "C10" : {
+    "expected" : "PERSIST_FAILED",
+    "split" : "dev",
+    "injection" : "STORE_ERROR"
+  },
+  "C11" : {
+    "expected" : "CONFIRMED",
+    "split" : "dev",
+    "injection" : "NORMAL"
+  },
+  "C12" : {
+    "expected" : "DELIVERY_DELAY",
+    "split" : "dev",
+    "injection" : "LAG"
+  },
+  "C13" : {
+    "expected" : "CONFIRMED",
+    "split" : "dev",
+    "injection" : "DUPLICATE"
+  },
+  "C14" : {
+    "expected" : "IN_FLIGHT",
+    "split" : "dev",
+    "injection" : "RECENT"
+  },
+  "C15" : {
+    "expected" : "UNKNOWN",
+    "split" : "dev",
+    "injection" : "OUTDATED"
+  },
+  "C16" : {
+    "expected" : "WARMUP_DRIFT",
+    "split" : "dev",
+    "injection" : "WARMUP"
+  },
+  "C17" : {
+    "expected" : "DELIVERY_DELAY",
+    "split" : "regression",
+    "injection" : "LAG"
+  },
+  "C18" : {
+    "expected" : "CONFIRMED",
+    "split" : "regression",
+    "injection" : "DUPLICATE"
+  },
+  "C19" : {
+    "expected" : "CONFIRMED",
+    "split" : "regression",
+    "injection" : "NORMAL"
+  },
+  "C20" : {
+    "expected" : "IN_FLIGHT",
+    "split" : "regression",
+    "injection" : "RECENT"
+  },
+  "C21" : {
+    "expected" : "PERSIST_FAILED",
+    "split" : "regression",
+    "injection" : "STORE_ERROR"
+  },
+  "C22" : {
+    "expected" : "WARMUP_DRIFT",
+    "split" : "regression",
+    "injection" : "WARMUP"
+  },
+  "C23" : {
+    "expected" : "UNKNOWN",
+    "split" : "regression",
+    "injection" : "OUTDATED"
+  },
+  "C24" : {
+    "expected" : "UNKNOWN",
+    "split" : "regression",
+    "injection" : "BLIND"
+  },
+  "C25" : {
+    "expected" : "IN_FLIGHT",
+    "split" : "holdout",
+    "injection" : "RECENT"
+  },
+  "C26" : {
+    "expected" : "UNKNOWN",
+    "split" : "holdout",
+    "injection" : "OUTDATED"
+  },
+  "C27" : {
+    "expected" : "WARMUP_DRIFT",
+    "split" : "holdout",
+    "injection" : "WARMUP"
+  },
+  "C28" : {
+    "expected" : "PERSIST_FAILED",
+    "split" : "holdout",
+    "injection" : "STORE_ERROR"
+  },
+  "C29" : {
+    "expected" : "UNKNOWN",
+    "split" : "holdout",
+    "injection" : "BLIND"
+  },
+  "C30" : {
+    "expected" : "CONFIRMED",
+    "split" : "holdout",
+    "injection" : "NORMAL"
+  },
+  "C31" : {
+    "expected" : "DELIVERY_DELAY",
+    "split" : "holdout",
+    "injection" : "LAG"
+  },
+  "C32" : {
+    "expected" : "CONFIRMED",
+    "split" : "holdout",
+    "injection" : "DUPLICATE"
+  }
+}

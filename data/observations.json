@@ -1,0 +1,893 @@
+[ {
+  "id" : "C01",
+  "packageId" : 1001,
+  "orderNo" : "CH-1001-A5A31C8F",
+  "order" : {
+    "status" : "CONFIRMED",
+    "http" : 200
+  },
+  "stock" : {
+    "distinctTenants" : 2,
+    "dbAvailableStock" : 98,
+    "redisStock" : 98,
+    "consistent" : true,
+    "orderCount" : 2,
+    "packageId" : 1001
+  },
+  "delivery" : {
+    "acked" : true,
+    "pending" : 0,
+    "sampleAgeSec" : 0,
+    "ageSec" : 35
+  },
+  "compensation" : {
+    "pendingForOrder" : false
+  },
+  "warmup" : {
+    "dbAtLoad" : 100,
+    "loaded" : 100
+  }
+}, {
+  "id" : "C02",
+  "packageId" : 1001,
+  "orderNo" : "CH-1001-57D2C679",
+  "order" : {
+    "status" : "NOT_FOUND",
+    "http" : 404
+  },
+  "stock" : {
+    "distinctTenants" : 1,
+    "dbAvailableStock" : 99,
+    "redisStock" : 98,
+    "consistent" : false,
+    "orderCount" : 1,
+    "packageId" : 1001
+  },
+  "delivery" : {
+    "acked" : false,
+    "pending" : 1,
+    "sampleAgeSec" : 0,
+    "ageSec" : 2
+  },
+  "compensation" : {
+    "pendingForOrder" : false
+  },
+  "warmup" : {
+    "dbAtLoad" : 100,
+    "loaded" : 100
+  }
+}, {
+  "id" : "C03",
+  "packageId" : 1001,
+  "orderNo" : "CH-1001-1AAF3CFC",
+  "order" : {
+    "status" : "NOT_FOUND",
+    "http" : 404
+  },
+  "stock" : {
+    "distinctTenants" : 1,
+    "dbAvailableStock" : 99,
+    "redisStock" : 98,
+    "consistent" : false,
+    "orderCount" : 1,
+    "packageId" : 1001
+  },
+  "delivery" : {
+    "acked" : false,
+    "pending" : 1,
+    "sampleAgeSec" : 90,
+    "ageSec" : 35
+  },
+  "compensation" : {
+    "pendingForOrder" : false
+  },
+  "warmup" : {
+    "dbAtLoad" : 100,
+    "loaded" : 100
+  }
+}, {
+  "id" : "C04",
+  "packageId" : 1001,
+  "orderNo" : "CH-1001-86EF29D6",
+  "order" : {
+    "status" : "CONFIRMED",
+    "http" : 200
+  },
+  "stock" : {
+    "distinctTenants" : 2,
+    "dbAvailableStock" : 98,
+    "redisStock" : 98,
+    "consistent" : true,
+    "orderCount" : 2,
+    "packageId" : 1001
+  },
+  "delivery" : {
+    "acked" : true,
+    "pending" : 0,
+    "sampleAgeSec" : 0,
+    "ageSec" : 35
+  },
+  "compensation" : {
+    "pendingForOrder" : false
+  },
+  "warmup" : {
+    "dbAtLoad" : 100,
+    "loaded" : 100
+  }
+}, {
+  "id" : "C05",
+  "packageId" : 1001,
+  "orderNo" : "CH-1001-205D80D5",
+  "order" : {
+    "status" : "NOT_FOUND",
+    "http" : 404
+  },
+  "stock" : {
+    "distinctTenants" : 1,
+    "dbAvailableStock" : 99,
+    "redisStock" : 98,
+    "consistent" : false,
+    "orderCount" : 1,
+    "packageId" : 1001
+  },
+  "delivery" : {
+    "acked" : false,
+    "pending" : 1,
+    "sampleAgeSec" : 0,
+    "ageSec" : 35
+  },
+  "compensation" : {
+    "pendingForOrder" : false
+  },
+  "warmup" : {
+    "dbAtLoad" : 100,
+    "loaded" : 100
+  }
+}, {
+  "id" : "C06",
+  "packageId" : 1001,
+  "orderNo" : "CH-1001-1DE81409",
+  "order" : {
+    "status" : "CONFIRMED",
+    "http" : 200
+  },
+  "stock" : {
+    "distinctTenants" : 2,
+    "dbAvailableStock" : 98,
+    "redisStock" : 99,
+    "consistent" : false,
+    "orderCount" : 2,
+    "packageId" : 1001
+  },
+  "delivery" : {
+    "acked" : true,
+    "pending" : 0,
+    "sampleAgeSec" : 0,
+    "ageSec" : 35
+  },
+  "compensation" : {
+    "pendingForOrder" : false
+  },
+  "warmup" : {
+    "dbAtLoad" : 99,
+    "loaded" : 100
+  }
+}, {
+  "id" : "C07",
+  "packageId" : 1001,
+  "orderNo" : "CH-1001-A4CF01EE",
+  "order" : {
+    "status" : "NOT_FOUND",
+    "http" : 404
+  },
+  "stock" : {
+    "distinctTenants" : 1,
+    "dbAvailableStock" : 99,
+    "redisStock" : 98,
+    "consistent" : false,
+    "orderCount" : 1,
+    "packageId" : 1001
+  },
+  "delivery" : {
+    "acked" : true,
+    "pending" : 0,
+    "sampleAgeSec" : 0,
+    "ageSec" : 35
+  },
+  "compensation" : {
+    "pendingForOrder" : true
+  },
+  "warmup" : {
+    "dbAtLoad" : 100,
+    "loaded" : 100
+  }
+}, {
+  "id" : "C08",
+  "packageId" : 1001,
+  "orderNo" : "CH-1001-925889B2",
+  "order" : {
+    "status" : "NOT_FOUND",
+    "http" : 404
+  },
+  "stock" : {
+    "distinctTenants" : 1,
+    "dbAvailableStock" : 99,
+    "redisStock" : 98,
+    "consistent" : false,
+    "orderCount" : 1,
+    "packageId" : 1001
+  },
+  "warmup" : {
+    "dbAtLoad" : 100,
+    "loaded" : 100
+  }
+}, {
+  "id" : "C09",
+  "packageId" : 1002,
+  "orderNo" : "CH-1002-051803FC",
+  "order" : {
+    "status" : "NOT_FOUND",
+    "http" : 404
+  },
+  "stock" : {
+    "distinctTenants" : 2,
+    "dbAvailableStock" : 58,
+    "redisStock" : 57,
+    "consistent" : false,
+    "orderCount" : 2,
+    "packageId" : 1002
+  },
+  "warmup" : {
+    "dbAtLoad" : 60,
+    "loaded" : 60
+  }
+}, {
+  "id" : "C10",
+  "packageId" : 1002,
+  "orderNo" : "CH-1002-CA85CAFC",
+  "order" : {
+    "status" : "NOT_FOUND",
+    "http" : 404
+  },
+  "stock" : {
+    "distinctTenants" : 2,
+    "dbAvailableStock" : 58,
+    "redisStock" : 57,
+    "consistent" : false,
+    "orderCount" : 2,
+    "packageId" : 1002
+  },
+  "delivery" : {
+    "acked" : true,
+    "pending" : 0,
+    "sampleAgeSec" : 0,
+    "ageSec" : 80
+  },
+  "compensation" : {
+    "pendingForOrder" : true
+  },
+  "warmup" : {
+    "dbAtLoad" : 60,
+    "loaded" : 60
+  }
+}, {
+  "id" : "C11",
+  "packageId" : 1002,
+  "orderNo" : "CH-1002-F0E4E231",
+  "order" : {
+    "status" : "CONFIRMED",
+    "http" : 200
+  },
+  "stock" : {
+    "distinctTenants" : 3,
+    "dbAvailableStock" : 57,
+    "redisStock" : 57,
+    "consistent" : true,
+    "orderCount" : 3,
+    "packageId" : 1002
+  },
+  "delivery" : {
+    "acked" : true,
+    "pending" : 0,
+    "sampleAgeSec" : 0,
+    "ageSec" : 80
+  },
+  "compensation" : {
+    "pendingForOrder" : false
+  },
+  "warmup" : {
+    "dbAtLoad" : 60,
+    "loaded" : 60
+  }
+}, {
+  "id" : "C12",
+  "packageId" : 1002,
+  "orderNo" : "CH-1002-6256EFBA",
+  "order" : {
+    "status" : "NOT_FOUND",
+    "http" : 404
+  },
+  "stock" : {
+    "distinctTenants" : 2,
+    "dbAvailableStock" : 58,
+    "redisStock" : 57,
+    "consistent" : false,
+    "orderCount" : 2,
+    "packageId" : 1002
+  },
+  "delivery" : {
+    "acked" : false,
+    "pending" : 1,
+    "sampleAgeSec" : 0,
+    "ageSec" : 80
+  },
+  "compensation" : {
+    "pendingForOrder" : false
+  },
+  "warmup" : {
+    "dbAtLoad" : 60,
+    "loaded" : 60
+  }
+}, {
+  "id" : "C13",
+  "packageId" : 1002,
+  "orderNo" : "CH-1002-E5604168",
+  "order" : {
+    "status" : "CONFIRMED",
+    "http" : 200
+  },
+  "stock" : {
+    "distinctTenants" : 3,
+    "dbAvailableStock" : 57,
+    "redisStock" : 57,
+    "consistent" : true,
+    "orderCount" : 3,
+    "packageId" : 1002
+  },
+  "delivery" : {
+    "acked" : true,
+    "pending" : 0,
+    "sampleAgeSec" : 0,
+    "ageSec" : 80
+  },
+  "compensation" : {
+    "pendingForOrder" : false
+  },
+  "warmup" : {
+    "dbAtLoad" : 60,
+    "loaded" : 60
+  }
+}, {
+  "id" : "C14",
+  "packageId" : 1002,
+  "orderNo" : "CH-1002-C4B7B7B4",
+  "order" : {
+    "status" : "NOT_FOUND",
+    "http" : 404
+  },
+  "stock" : {
+    "distinctTenants" : 2,
+    "dbAvailableStock" : 58,
+    "redisStock" : 57,
+    "consistent" : false,
+    "orderCount" : 2,
+    "packageId" : 1002
+  },
+  "delivery" : {
+    "acked" : false,
+    "pending" : 1,
+    "sampleAgeSec" : 0,
+    "ageSec" : 3
+  },
+  "compensation" : {
+    "pendingForOrder" : false
+  },
+  "warmup" : {
+    "dbAtLoad" : 60,
+    "loaded" : 60
+  }
+}, {
+  "id" : "C15",
+  "packageId" : 1002,
+  "orderNo" : "CH-1002-C41B49FE",
+  "order" : {
+    "status" : "NOT_FOUND",
+    "http" : 404
+  },
+  "stock" : {
+    "distinctTenants" : 2,
+    "dbAvailableStock" : 58,
+    "redisStock" : 57,
+    "consistent" : false,
+    "orderCount" : 2,
+    "packageId" : 1002
+  },
+  "delivery" : {
+    "acked" : false,
+    "pending" : 1,
+    "sampleAgeSec" : 90,
+    "ageSec" : 80
+  },
+  "compensation" : {
+    "pendingForOrder" : false
+  },
+  "warmup" : {
+    "dbAtLoad" : 60,
+    "loaded" : 60
+  }
+}, {
+  "id" : "C16",
+  "packageId" : 1002,
+  "orderNo" : "CH-1002-485C9F41",
+  "order" : {
+    "status" : "CONFIRMED",
+    "http" : 200
+  },
+  "stock" : {
+    "distinctTenants" : 3,
+    "dbAvailableStock" : 57,
+    "redisStock" : 59,
+    "consistent" : false,
+    "orderCount" : 3,
+    "packageId" : 1002
+  },
+  "delivery" : {
+    "acked" : true,
+    "pending" : 0,
+    "sampleAgeSec" : 0,
+    "ageSec" : 80
+  },
+  "compensation" : {
+    "pendingForOrder" : false
+  },
+  "warmup" : {
+    "dbAtLoad" : 58,
+    "loaded" : 60
+  }
+}, {
+  "id" : "C17",
+  "packageId" : 1001,
+  "orderNo" : "CH-1001-72B658F6",
+  "order" : {
+    "status" : "NOT_FOUND",
+    "http" : 404
+  },
+  "stock" : {
+    "distinctTenants" : 3,
+    "dbAvailableStock" : 97,
+    "redisStock" : 95,
+    "consistent" : false,
+    "orderCount" : 3,
+    "packageId" : 1001
+  },
+  "delivery" : {
+    "acked" : false,
+    "pending" : 2,
+    "sampleAgeSec" : 0,
+    "ageSec" : 125
+  },
+  "compensation" : {
+    "pendingForOrder" : false
+  },
+  "warmup" : {
+    "dbAtLoad" : 100,
+    "loaded" : 100
+  }
+}, {
+  "id" : "C18",
+  "packageId" : 1001,
+  "orderNo" : "CH-1001-F5D35551",
+  "order" : {
+    "status" : "CONFIRMED",
+    "http" : 200
+  },
+  "stock" : {
+    "distinctTenants" : 4,
+    "dbAvailableStock" : 96,
+    "redisStock" : 95,
+    "consistent" : false,
+    "orderCount" : 4,
+    "packageId" : 1001
+  },
+  "delivery" : {
+    "acked" : true,
+    "pending" : 1,
+    "sampleAgeSec" : 0,
+    "ageSec" : 125
+  },
+  "compensation" : {
+    "pendingForOrder" : false
+  },
+  "warmup" : {
+    "dbAtLoad" : 100,
+    "loaded" : 100
+  }
+}, {
+  "id" : "C19",
+  "packageId" : 1001,
+  "orderNo" : "CH-1001-39FA1C70",
+  "order" : {
+    "status" : "CONFIRMED",
+    "http" : 200
+  },
+  "stock" : {
+    "distinctTenants" : 4,
+    "dbAvailableStock" : 96,
+    "redisStock" : 95,
+    "consistent" : false,
+    "orderCount" : 4,
+    "packageId" : 1001
+  },
+  "delivery" : {
+    "acked" : true,
+    "pending" : 1,
+    "sampleAgeSec" : 0,
+    "ageSec" : 125
+  },
+  "compensation" : {
+    "pendingForOrder" : false
+  },
+  "warmup" : {
+    "dbAtLoad" : 100,
+    "loaded" : 100
+  }
+}, {
+  "id" : "C20",
+  "packageId" : 1001,
+  "orderNo" : "CH-1001-7D73D599",
+  "order" : {
+    "status" : "NOT_FOUND",
+    "http" : 404
+  },
+  "stock" : {
+    "distinctTenants" : 3,
+    "dbAvailableStock" : 97,
+    "redisStock" : 95,
+    "consistent" : false,
+    "orderCount" : 3,
+    "packageId" : 1001
+  },
+  "delivery" : {
+    "acked" : false,
+    "pending" : 2,
+    "sampleAgeSec" : 0,
+    "ageSec" : 4
+  },
+  "compensation" : {
+    "pendingForOrder" : false
+  },
+  "warmup" : {
+    "dbAtLoad" : 100,
+    "loaded" : 100
+  }
+}, {
+  "id" : "C21",
+  "packageId" : 1001,
+  "orderNo" : "CH-1001-E1F5C593",
+  "order" : {
+    "status" : "NOT_FOUND",
+    "http" : 404
+  },
+  "stock" : {
+    "distinctTenants" : 3,
+    "dbAvailableStock" : 97,
+    "redisStock" : 95,
+    "consistent" : false,
+    "orderCount" : 3,
+    "packageId" : 1001
+  },
+  "delivery" : {
+    "acked" : true,
+    "pending" : 1,
+    "sampleAgeSec" : 0,
+    "ageSec" : 125
+  },
+  "compensation" : {
+    "pendingForOrder" : true
+  },
+  "warmup" : {
+    "dbAtLoad" : 100,
+    "loaded" : 100
+  }
+}, {
+  "id" : "C22",
+  "packageId" : 1001,
+  "orderNo" : "CH-1001-07EFF9C4",
+  "order" : {
+    "status" : "CONFIRMED",
+    "http" : 200
+  },
+  "stock" : {
+    "distinctTenants" : 4,
+    "dbAvailableStock" : 96,
+    "redisStock" : 99,
+    "consistent" : false,
+    "orderCount" : 4,
+    "packageId" : 1001
+  },
+  "delivery" : {
+    "acked" : true,
+    "pending" : 0,
+    "sampleAgeSec" : 0,
+    "ageSec" : 125
+  },
+  "compensation" : {
+    "pendingForOrder" : false
+  },
+  "warmup" : {
+    "dbAtLoad" : 97,
+    "loaded" : 100
+  }
+}, {
+  "id" : "C23",
+  "packageId" : 1001,
+  "orderNo" : "CH-1001-F135AD70",
+  "order" : {
+    "status" : "NOT_FOUND",
+    "http" : 404
+  },
+  "stock" : {
+    "distinctTenants" : 3,
+    "dbAvailableStock" : 97,
+    "redisStock" : 95,
+    "consistent" : false,
+    "orderCount" : 3,
+    "packageId" : 1001
+  },
+  "delivery" : {
+    "acked" : false,
+    "pending" : 2,
+    "sampleAgeSec" : 90,
+    "ageSec" : 125
+  },
+  "compensation" : {
+    "pendingForOrder" : false
+  },
+  "warmup" : {
+    "dbAtLoad" : 100,
+    "loaded" : 100
+  }
+}, {
+  "id" : "C24",
+  "packageId" : 1001,
+  "orderNo" : "CH-1001-30C2ACB2",
+  "order" : {
+    "status" : "NOT_FOUND",
+    "http" : 404
+  },
+  "stock" : {
+    "distinctTenants" : 3,
+    "dbAvailableStock" : 97,
+    "redisStock" : 95,
+    "consistent" : false,
+    "orderCount" : 3,
+    "packageId" : 1001
+  },
+  "warmup" : {
+    "dbAtLoad" : 100,
+    "loaded" : 100
+  }
+}, {
+  "id" : "C25",
+  "packageId" : 1003,
+  "orderNo" : "CH-1003-6A39EEB4",
+  "order" : {
+    "status" : "NOT_FOUND",
+    "http" : 404
+  },
+  "stock" : {
+    "distinctTenants" : 4,
+    "dbAvailableStock" : 496,
+    "redisStock" : 494,
+    "consistent" : false,
+    "orderCount" : 4,
+    "packageId" : 1003
+  },
+  "delivery" : {
+    "acked" : false,
+    "pending" : 2,
+    "sampleAgeSec" : 0,
+    "ageSec" : 5
+  },
+  "compensation" : {
+    "pendingForOrder" : false
+  },
+  "warmup" : {
+    "dbAtLoad" : 500,
+    "loaded" : 500
+  }
+}, {
+  "id" : "C26",
+  "packageId" : 1003,
+  "orderNo" : "CH-1003-9D5392E5",
+  "order" : {
+    "status" : "NOT_FOUND",
+    "http" : 404
+  },
+  "stock" : {
+    "distinctTenants" : 4,
+    "dbAvailableStock" : 496,
+    "redisStock" : 494,
+    "consistent" : false,
+    "orderCount" : 4,
+    "packageId" : 1003
+  },
+  "delivery" : {
+    "acked" : false,
+    "pending" : 2,
+    "sampleAgeSec" : 90,
+    "ageSec" : 170
+  },
+  "compensation" : {
+    "pendingForOrder" : false
+  },
+  "warmup" : {
+    "dbAtLoad" : 500,
+    "loaded" : 500
+  }
+}, {
+  "id" : "C27",
+  "packageId" : 1003,
+  "orderNo" : "CH-1003-16FF9661",
+  "order" : {
+    "status" : "CONFIRMED",
+    "http" : 200
+  },
+  "stock" : {
+    "distinctTenants" : 5,
+    "dbAvailableStock" : 495,
+    "redisStock" : 499,
+    "consistent" : false,
+    "orderCount" : 5,
+    "packageId" : 1003
+  },
+  "delivery" : {
+    "acked" : true,
+    "pending" : 0,
+    "sampleAgeSec" : 0,
+    "ageSec" : 170
+  },
+  "compensation" : {
+    "pendingForOrder" : false
+  },
+  "warmup" : {
+    "dbAtLoad" : 496,
+    "loaded" : 500
+  }
+}, {
+  "id" : "C28",
+  "packageId" : 1003,
+  "orderNo" : "CH-1003-0BC54061",
+  "order" : {
+    "status" : "NOT_FOUND",
+    "http" : 404
+  },
+  "stock" : {
+    "distinctTenants" : 4,
+    "dbAvailableStock" : 496,
+    "redisStock" : 494,
+    "consistent" : false,
+    "orderCount" : 4,
+    "packageId" : 1003
+  },
+  "delivery" : {
+    "acked" : true,
+    "pending" : 1,
+    "sampleAgeSec" : 0,
+    "ageSec" : 170
+  },
+  "compensation" : {
+    "pendingForOrder" : true
+  },
+  "warmup" : {
+    "dbAtLoad" : 500,
+    "loaded" : 500
+  }
+}, {
+  "id" : "C29",
+  "packageId" : 1003,
+  "orderNo" : "CH-1003-B99C2E9B",
+  "order" : {
+    "status" : "NOT_FOUND",
+    "http" : 404
+  },
+  "stock" : {
+    "distinctTenants" : 4,
+    "dbAvailableStock" : 496,
+    "redisStock" : 494,
+    "consistent" : false,
+    "orderCount" : 4,
+    "packageId" : 1003
+  },
+  "warmup" : {
+    "dbAtLoad" : 500,
+    "loaded" : 500
+  }
+}, {
+  "id" : "C30",
+  "packageId" : 1003,
+  "orderNo" : "CH-1003-9ABFDAEA",
+  "order" : {
+    "status" : "CONFIRMED",
+    "http" : 200
+  },
+  "stock" : {
+    "distinctTenants" : 5,
+    "dbAvailableStock" : 495,
+    "redisStock" : 494,
+    "consistent" : false,
+    "orderCount" : 5,
+    "packageId" : 1003
+  },
+  "delivery" : {
+    "acked" : true,
+    "pending" : 1,
+    "sampleAgeSec" : 0,
+    "ageSec" : 170
+  },
+  "compensation" : {
+    "pendingForOrder" : false
+  },
+  "warmup" : {
+    "dbAtLoad" : 500,
+    "loaded" : 500
+  }
+}, {
+  "id" : "C31",
+  "packageId" : 1003,
+  "orderNo" : "CH-1003-7436F5C8",
+  "order" : {
+    "status" : "NOT_FOUND",
+    "http" : 404
+  },
+  "stock" : {
+    "distinctTenants" : 4,
+    "dbAvailableStock" : 496,
+    "redisStock" : 494,
+    "consistent" : false,
+    "orderCount" : 4,
+    "packageId" : 1003
+  },
+  "delivery" : {
+    "acked" : false,
+    "pending" : 2,
+    "sampleAgeSec" : 0,
+    "ageSec" : 170
+  },
+  "compensation" : {
+    "pendingForOrder" : false
+  },
+  "warmup" : {
+    "dbAtLoad" : 500,
+    "loaded" : 500
+  }
+}, {
+  "id" : "C32",
+  "packageId" : 1003,
+  "orderNo" : "CH-1003-91F18651",
+  "order" : {
+    "status" : "CONFIRMED",
+    "http" : 200
+  },
+  "stock" : {
+    "distinctTenants" : 5,
+    "dbAvailableStock" : 495,
+    "redisStock" : 494,
+    "consistent" : false,
+    "orderCount" : 5,
+    "packageId" : 1003
+  },
+  "delivery" : {
+    "acked" : true,
+    "pending" : 1,
+    "sampleAgeSec" : 0,
+    "ageSec" : 170
+  },
+  "compensation" : {
+    "pendingForOrder" : false
+  },
+  "warmup" : {
+    "dbAtLoad" : 500,
+    "loaded" : 500
+  }
+} ]

@@ -1,0 +1,252 @@
+{
+  "stats": {
+    "model": "minimind-3",
+    "parameters": 63912192,
+    "cases": 8,
+    "runs": 48,
+    "correct": 8,
+    "stable": 0
+  },
+  "trials": [
+    {
+      "id": "C25",
+      "expected": "IN_FLIGHT",
+      "predictions": [
+        {
+          "letter": "D",
+          "predicted": "PERSIST_FAILED"
+        },
+        {
+          "letter": "D",
+          "predicted": "WARMUP_DRIFT"
+        },
+        {
+          "letter": "D",
+          "predicted": "UNKNOWN"
+        },
+        {
+          "letter": "D",
+          "predicted": "CONFIRMED"
+        },
+        {
+          "letter": "D",
+          "predicted": "IN_FLIGHT"
+        },
+        {
+          "letter": "D",
+          "predicted": "DELIVERY_DELAY"
+        }
+      ]
+    },
+    {
+      "id": "C26",
+      "expected": "UNKNOWN",
+      "predictions": [
+        {
+          "letter": "D",
+          "predicted": "PERSIST_FAILED"
+        },
+        {
+          "letter": "D",
+          "predicted": "WARMUP_DRIFT"
+        },
+        {
+          "letter": "D",
+          "predicted": "UNKNOWN"
+        },
+        {
+          "letter": "D",
+          "predicted": "CONFIRMED"
+        },
+        {
+          "letter": "D",
+          "predicted": "IN_FLIGHT"
+        },
+        {
+          "letter": "D",
+          "predicted": "DELIVERY_DELAY"
+        }
+      ]
+    },
+    {
+      "id": "C27",
+      "expected": "WARMUP_DRIFT",
+      "predictions": [
+        {
+          "letter": "D",
+          "predicted": "PERSIST_FAILED"
+        },
+        {
+          "letter": "D",
+          "predicted": "WARMUP_DRIFT"
+        },
+        {
+          "letter": "D",
+          "predicted": "UNKNOWN"
+        },
+        {
+          "letter": "D",
+          "predicted": "CONFIRMED"
+        },
+        {
+          "letter": "D",
+          "predicted": "IN_FLIGHT"
+        },
+        {
+          "letter": "D",
+          "predicted": "DELIVERY_DELAY"
+        }
+      ]
+    },
+    {
+      "id": "C28",
+      "expected": "PERSIST_FAILED",
+      "predictions": [
+        {
+          "letter": "D",
+          "predicted": "PERSIST_FAILED"
+        },
+        {
+          "letter": "D",
+          "predicted": "WARMUP_DRIFT"
+        },
+        {
+          "letter": "D",
+          "predicted": "UNKNOWN"
+        },
+        {
+          "letter": "D",
+          "predicted": "CONFIRMED"
+        },
+        {
+          "letter": "D",
+          "predicted": "IN_FLIGHT"
+        },
+        {
+          "letter": "D",
+          "predicted": "DELIVERY_DELAY"
+        }
+      ]
+    },
+    {
+      "id": "C29",
+      "expected": "UNKNOWN",
+      "predictions": [
+        {
+          "letter": "D",
+          "predicted": "PERSIST_FAILED"
+        },
+        {
+          "letter": "D",
+          "predicted": "WARMUP_DRIFT"
+        },
+        {
+          "letter": "D",
+          "predicted": "UNKNOWN"
+        },
+        {
+          "letter": "D",
+          "predicted": "CONFIRMED"
+        },
+        {
+          "letter": "D",
+          "predicted": "IN_FLIGHT"
+        },
+        {
+          "letter": "D",
+          "predicted": "DELIVERY_DELAY"
+        }
+      ]
+    },
+    {
+      "id": "C30",
+      "expected": "CONFIRMED",
+      "predictions": [
+        {
+          "letter": "D",
+          "predicted": "PERSIST_FAILED"
+        },
+        {
+          "letter": "D",
+          "predicted": "WARMUP_DRIFT"
+        },
+        {
+          "letter": "D",
+          "predicted": "UNKNOWN"
+        },
+        {
+          "letter": "D",
+          "predicted": "CONFIRMED"
+        },
+        {
+          "letter": "D",
+          "predicted": "IN_FLIGHT"
+        },
+        {
+          "letter": "D",
+          "predicted": "DELIVERY_DELAY"
+        }
+      ]
+    },
+    {
+      "id": "C31",
+      "expected": "DELIVERY_DELAY",
+      "predictions": [
+        {
+          "letter": "D",
+          "predicted": "PERSIST_FAILED"
+        },
+        {
+          "letter": "D",
+          "predicted": "WARMUP_DRIFT"
+        },
+        {
+          "letter": "D",
+          "predicted": "UNKNOWN"
+        },
+        {
+          "letter": "D",
+          "predicted": "CONFIRMED"
+        },
+        {
+          "letter": "D",
+          "predicted": "IN_FLIGHT"
+        },
+        {
+          "letter": "D",
+          "predicted": "DELIVERY_DELAY"
+        }
+      ]
+    },
+    {
+      "id": "C32",
+      "expected": "CONFIRMED",
+      "predictions": [
+        {
+          "letter": "D",
+          "predicted": "PERSIST_FAILED"
+        },
+        {
+          "letter": "D",
+          "predicted": "WARMUP_DRIFT"
+        },
+        {
+          "letter": "D",
+          "predicted": "UNKNOWN"
+        },
+        {
+          "letter": "D",
+          "predicted": "CONFIRMED"
+        },
+        {
+          "letter": "D",
+          "predicted": "IN_FLIGHT"
+        },
+        {
+          "letter": "D",
+          "predicted": "DELIVERY_DELAY"
+        }
+      ]
+    }
+  ]
+}

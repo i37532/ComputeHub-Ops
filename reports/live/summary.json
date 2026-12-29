@@ -1,0 +1,24 @@
+{
+  "glm-4.7-flashx": {
+    "trials": 8,
+    "matched": 0,
+    "passed": 0,
+    "reads": 40,
+    "attempts": 24,
+    "responses": 24,
+    "prompt_tokens": 16769,
+    "completion_tokens": 718,
+    "median_seconds": 59.919
+  },
+  "deepseek-flash": {
+    "trials": 8,
+    "matched": 7,
+    "passed": 7,
+    "reads": 29,
+    "attempts": 22,
+    "responses": 22,
+    "prompt_tokens": 18340,
+    "completion_tokens": 629,
+    "median_seconds": 6.174
+  }
+}

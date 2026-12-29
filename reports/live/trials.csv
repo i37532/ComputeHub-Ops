@@ -1,0 +1,17 @@
+ticket,model,expected,returned,format,verdict,tools,citations,requests,prompt_tokens,completion_tokens,seconds,utc
+R01,glm-4.7-flashx,CONFIRMED,,invalid,invalid_or_unsupported,order stock delivery compensation warmup,,3,2101,83,101.906,2026-12-29T13:12:07+00:00
+R01,deepseek-flash,CONFIRMED,CONFIRMED,json,ok,order stock,order stock,2,1599,46,5.938,2026-12-29T13:12:12+00:00
+R02,glm-4.7-flashx,PERSIST_FAILED,,invalid,invalid_or_unsupported,order stock delivery compensation warmup,,3,2103,84,107.566,2026-12-29T13:14:33+00:00
+R02,deepseek-flash,PERSIST_FAILED,PERSIST_FAILED,json,ok,order stock delivery compensation,order stock delivery compensation,3,2521,87,32.915,2026-12-29T13:12:45+00:00
+R03,glm-4.7-flashx,DELIVERY_DELAY,,invalid,invalid_or_unsupported,order stock delivery compensation warmup,,3,2065,65,13.137,2026-12-29T13:14:46+00:00
+R03,deepseek-flash,DELIVERY_DELAY,DELIVERY_DELAY,json,ok,order stock delivery compensation,order stock delivery compensation,3,2521,88,12.71,2026-12-29T13:14:59+00:00
+R04,glm-4.7-flashx,CONFIRMED,,invalid,invalid_or_unsupported,order stock delivery compensation warmup,,3,2103,84,87.862,2026-12-29T13:16:30+00:00
+R04,deepseek-flash,CONFIRMED,CONFIRMED,json,ok,order stock,order stock,2,1599,46,3.406,2026-12-29T13:15:02+00:00
+R05,glm-4.7-flashx,UNKNOWN,,invalid,invalid_or_unsupported,order stock delivery compensation warmup,,3,2088,107,31.977,2026-12-29T13:17:02+00:00
+R05,deepseek-flash,UNKNOWN,UNKNOWN,json,ok,order stock delivery compensation,order stock delivery compensation,3,2506,84,30.158,2026-12-29T13:17:32+00:00
+R06,glm-4.7-flashx,WARMUP_DRIFT,,invalid,invalid_or_unsupported,order stock delivery compensation warmup,,3,2103,102,4.794,2026-12-29T13:17:43+00:00
+R06,deepseek-flash,WARMUP_DRIFT,WARMUP_DRIFT,json,ok,order stock delivery compensation warmup,order stock delivery compensation warmup,3,2552,105,5.5,2026-12-29T13:17:38+00:00
+R07,glm-4.7-flashx,IN_FLIGHT,,invalid,invalid_or_unsupported,order stock delivery compensation warmup,,3,2103,109,5.791,2026-12-29T13:17:48+00:00
+R07,deepseek-flash,IN_FLIGHT,IN_FLIGHT,json,ok,order stock delivery compensation,order stock delivery compensation,3,2521,85,6.41,2026-12-29T13:17:55+00:00
+R08,glm-4.7-flashx,UNKNOWN,,invalid,invalid_or_unsupported,order stock delivery compensation warmup,,3,2103,84,108.834,2026-12-29T13:19:49+00:00
+R08,deepseek-flash,UNKNOWN,DELIVERY_DELAY,json,invalid_or_unsupported,order stock delivery compensation,,3,2521,88,5.919,2026-12-29T13:18:01+00:00

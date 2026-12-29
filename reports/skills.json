@@ -1,0 +1,39 @@
+[
+  {
+    "when": [
+      "clean",
+      "lower",
+      "missing",
+      "old"
+    ],
+    "then": "DELIVERY_DELAY",
+    "support": 2
+  },
+  {
+    "when": [
+      "lower",
+      "missing",
+      "recent"
+    ],
+    "then": "IN_FLIGHT",
+    "support": 2
+  },
+  {
+    "when": [
+      "compensating",
+      "lower",
+      "missing"
+    ],
+    "then": "PERSIST_FAILED",
+    "support": 2
+  },
+  {
+    "when": [
+      "higher",
+      "load_gap",
+      "matched"
+    ],
+    "then": "WARMUP_DRIFT",
+    "support": 2
+  }
+]

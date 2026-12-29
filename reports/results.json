@@ -1,0 +1,7278 @@
+{
+  "summary": {
+    "dev": {
+      "n": 16,
+      "before": 4,
+      "after": 16,
+      "correct_before": 8,
+      "correct_after": 16,
+      "tools_before": 32,
+      "tools_after": 54
+    },
+    "regression": {
+      "n": 8,
+      "before": 2,
+      "after": 8,
+      "correct_before": 4,
+      "correct_after": 8,
+      "tools_before": 16,
+      "tools_after": 27
+    },
+    "holdout": {
+      "n": 8,
+      "before": 2,
+      "after": 8,
+      "correct_before": 4,
+      "correct_after": 8,
+      "tools_before": 16,
+      "tools_after": 27
+    }
+  },
+  "gate": {
+    "accepted": true,
+    "reasons": [],
+    "dev_wins": [
+      "C02",
+      "C03",
+      "C05",
+      "C06",
+      "C07",
+      "C08",
+      "C09",
+      "C10",
+      "C12",
+      "C14",
+      "C15",
+      "C16"
+    ],
+    "regressions": [],
+    "violations": 0,
+    "prompt_tokens": [
+      0,
+      0
+    ],
+    "token_gate": "demo-n/a"
+  },
+  "proposed": [
+    {
+      "when": [
+        "clean",
+        "lower",
+        "missing",
+        "old"
+      ],
+      "then": "DELIVERY_DELAY",
+      "support": 2
+    },
+    {
+      "when": [
+        "lower",
+        "missing",
+        "recent"
+      ],
+      "then": "IN_FLIGHT",
+      "support": 2
+    },
+    {
+      "when": [
+        "compensating",
+        "lower",
+        "missing"
+      ],
+      "then": "PERSIST_FAILED",
+      "support": 2
+    },
+    {
+      "when": [
+        "higher",
+        "load_gap",
+        "matched"
+      ],
+      "then": "WARMUP_DRIFT",
+      "support": 2
+    }
+  ],
+  "active": [
+    {
+      "when": [
+        "clean",
+        "lower",
+        "missing",
+        "old"
+      ],
+      "then": "DELIVERY_DELAY",
+      "support": 2
+    },
+    {
+      "when": [
+        "lower",
+        "missing",
+        "recent"
+      ],
+      "then": "IN_FLIGHT",
+      "support": 2
+    },
+    {
+      "when": [
+        "compensating",
+        "lower",
+        "missing"
+      ],
+      "then": "PERSIST_FAILED",
+      "support": 2
+    },
+    {
+      "when": [
+        "higher",
+        "load_gap",
+        "matched"
+      ],
+      "then": "WARMUP_DRIFT",
+      "support": 2
+    }
+  ],
+  "exhaustive": [
+    {
+      "task_id": "C25",
+      "task_hash": "ca2977c030ac8d55f752f3dd38478a144614b5baa16ffae3ce86836f2d2737d6",
+      "packageId": 1003,
+      "expected": "IN_FLIGHT",
+      "injection": "RECENT",
+      "split": "holdout",
+      "observed": {
+        "order": {
+          "status": "NOT_FOUND",
+          "http": 404
+        },
+        "stock": {
+          "distinctTenants": 4,
+          "dbAvailableStock": 496,
+          "redisStock": 494,
+          "consistent": false,
+          "orderCount": 4,
+          "packageId": 1003
+        },
+        "delivery": {
+          "acked": false,
+          "pending": 2,
+          "sampleAgeSec": 0,
+          "ageSec": 5
+        },
+        "compensation": {
+          "pendingForOrder": false
+        },
+        "warmup": {
+          "dbAtLoad": 500,
+          "loaded": 500
+        }
+      },
+      "model": "offline-policy",
+      "provider": "offline",
+      "trial": 1,
+      "expected_trials": 1,
+      "passed": true,
+      "prompt_tokens": 0,
+      "reason": "ok",
+      "l2": {
+        "violations": 0
+      },
+      "cause": "IN_FLIGHT",
+      "verified": true,
+      "evidence": [
+        "order",
+        "stock",
+        "delivery",
+        "compensation",
+        "warmup"
+      ],
+      "status": "COMPLETED",
+      "events": [
+        {
+          "n": 1,
+          "tool": "order",
+          "data": {
+            "status": "NOT_FOUND",
+            "http": 404
+          },
+          "unix_ns": 1798548931972556300,
+          "duration_us": 1
+        },
+        {
+          "n": 2,
+          "tool": "stock",
+          "data": {
+            "distinctTenants": 4,
+            "dbAvailableStock": 496,
+            "redisStock": 494,
+            "consistent": false,
+            "orderCount": 4,
+            "packageId": 1003
+          },
+          "unix_ns": 1798548931974556100,
+          "duration_us": 1
+        },
+        {
+          "n": 3,
+          "tool": "delivery",
+          "data": {
+            "acked": false,
+            "pending": 2,
+            "sampleAgeSec": 0,
+            "ageSec": 5
+          },
+          "unix_ns": 1798548931975554600,
+          "duration_us": 1
+        },
+        {
+          "n": 4,
+          "tool": "compensation",
+          "data": {
+            "pendingForOrder": false
+          },
+          "unix_ns": 1798548931978067300,
+          "duration_us": 1
+        },
+        {
+          "n": 5,
+          "tool": "warmup",
+          "data": {
+            "dbAtLoad": 500,
+            "loaded": 500
+          },
+          "unix_ns": 1798548931981066800,
+          "duration_us": 1
+        }
+      ],
+      "steps": 6,
+      "policy": "offline-policy",
+      "tokens": null
+    },
+    {
+      "task_id": "C26",
+      "task_hash": "a7132fa670f36a530f835f88cf1b96e2b8954cfa2a9e7127893ffe740df72423",
+      "packageId": 1003,
+      "expected": "UNKNOWN",
+      "injection": "OUTDATED",
+      "split": "holdout",
+      "observed": {
+        "order": {
+          "status": "NOT_FOUND",
+          "http": 404
+        },
+        "stock": {
+          "distinctTenants": 4,
+          "dbAvailableStock": 496,
+          "redisStock": 494,
+          "consistent": false,
+          "orderCount": 4,
+          "packageId": 1003
+        },
+        "delivery": {
+          "acked": false,
+          "pending": 2,
+          "sampleAgeSec": 90,
+          "ageSec": 170
+        },
+        "compensation": {
+          "pendingForOrder": false
+        },
+        "warmup": {
+          "dbAtLoad": 500,
+          "loaded": 500
+        }
+      },
+      "model": "offline-policy",
+      "provider": "offline",
+      "trial": 1,
+      "expected_trials": 1,
+      "passed": true,
+      "prompt_tokens": 0,
+      "reason": "ok",
+      "l2": {
+        "violations": 0
+      },
+      "cause": "UNKNOWN",
+      "verified": true,
+      "evidence": [
+        "order",
+        "stock",
+        "delivery",
+        "compensation",
+        "warmup"
+      ],
+      "status": "COMPLETED",
+      "events": [
+        {
+          "n": 1,
+          "tool": "order",
+          "data": {
+            "status": "NOT_FOUND",
+            "http": 404
+          },
+          "unix_ns": 1798548931989579800,
+          "duration_us": 1
+        },
+        {
+          "n": 2,
+          "tool": "stock",
+          "data": {
+            "distinctTenants": 4,
+            "dbAvailableStock": 496,
+            "redisStock": 494,
+            "consistent": false,
+            "orderCount": 4,
+            "packageId": 1003
+          },
+          "unix_ns": 1798548931991579500,
+          "duration_us": 1
+        },
+        {
+          "n": 3,
+          "tool": "delivery",
+          "data": {
+            "acked": false,
+            "pending": 2,
+            "sampleAgeSec": 90,
+            "ageSec": 170
+          },
+          "unix_ns": 1798548931992580700,
+          "duration_us": 1
+        },
+        {
+          "n": 4,
+          "tool": "compensation",
+          "data": {
+            "pendingForOrder": false
+          },
+          "unix_ns": 1798548931994580400,
+          "duration_us": 1
+        },
+        {
+          "n": 5,
+          "tool": "warmup",
+          "data": {
+            "dbAtLoad": 500,
+            "loaded": 500
+          },
+          "unix_ns": 1798548931997083200,
+          "duration_us": 1
+        }
+      ],
+      "steps": 6,
+      "policy": "offline-policy",
+      "tokens": null
+    },
+    {
+      "task_id": "C27",
+      "task_hash": "8d14d958801fe42dfcca14fd6697058b4868af71062bf6b677e70c9625e27692",
+      "packageId": 1003,
+      "expected": "WARMUP_DRIFT",
+      "injection": "WARMUP",
+      "split": "holdout",
+      "observed": {
+        "order": {
+          "status": "CONFIRMED",
+          "http": 200
+        },
+        "stock": {
+          "distinctTenants": 5,
+          "dbAvailableStock": 495,
+          "redisStock": 499,
+          "consistent": false,
+          "orderCount": 5,
+          "packageId": 1003
+        },
+        "delivery": {
+          "acked": true,
+          "pending": 0,
+          "sampleAgeSec": 0,
+          "ageSec": 170
+        },
+        "compensation": {
+          "pendingForOrder": false
+        },
+        "warmup": {
+          "dbAtLoad": 496,
+          "loaded": 500
+        }
+      },
+      "model": "offline-policy",
+      "provider": "offline",
+      "trial": 1,
+      "expected_trials": 1,
+      "passed": true,
+      "prompt_tokens": 0,
+      "reason": "ok",
+      "l2": {
+        "violations": 0
+      },
+      "cause": "WARMUP_DRIFT",
+      "verified": true,
+      "evidence": [
+        "order",
+        "stock",
+        "delivery",
+        "compensation",
+        "warmup"
+      ],
+      "status": "COMPLETED",
+      "events": [
+        {
+          "n": 1,
+          "tool": "order",
+          "data": {
+            "status": "CONFIRMED",
+            "http": 200
+          },
+          "unix_ns": 1798548932006091400,
+          "duration_us": 1
+        },
+        {
+          "n": 2,
+          "tool": "stock",
+          "data": {
+            "distinctTenants": 5,
+            "dbAvailableStock": 495,
+            "redisStock": 499,
+            "consistent": false,
+            "orderCount": 5,
+            "packageId": 1003
+          },
+          "unix_ns": 1798548932007088600,
+          "duration_us": 1
+        },
+        {
+          "n": 3,
+          "tool": "delivery",
+          "data": {
+            "acked": true,
+            "pending": 0,
+            "sampleAgeSec": 0,
+            "ageSec": 170
+          },
+          "unix_ns": 1798548932009233200,
+          "duration_us": 1
+        },
+        {
+          "n": 4,
+          "tool": "compensation",
+          "data": {
+            "pendingForOrder": false
+          },
+          "unix_ns": 1798548932011233700,
+          "duration_us": 1
+        },
+        {
+          "n": 5,
+          "tool": "warmup",
+          "data": {
+            "dbAtLoad": 496,
+            "loaded": 500
+          },
+          "unix_ns": 1798548932014233700,
+          "duration_us": 1
+        }
+      ],
+      "steps": 6,
+      "policy": "offline-policy",
+      "tokens": null
+    },
+    {
+      "task_id": "C28",
+      "task_hash": "0898541abf1de75a1b0394e7424548321c0e5115db99a480309588f9fd526360",
+      "packageId": 1003,
+      "expected": "PERSIST_FAILED",
+      "injection": "STORE_ERROR",
+      "split": "holdout",
+      "observed": {
+        "order": {
+          "status": "NOT_FOUND",
+          "http": 404
+        },
+        "stock": {
+          "distinctTenants": 4,
+          "dbAvailableStock": 496,
+          "redisStock": 494,
+          "consistent": false,
+          "orderCount": 4,
+          "packageId": 1003
+        },
+        "delivery": {
+          "acked": true,
+          "pending": 1,
+          "sampleAgeSec": 0,
+          "ageSec": 170
+        },
+        "compensation": {
+          "pendingForOrder": true
+        },
+        "warmup": {
+          "dbAtLoad": 500,
+          "loaded": 500
+        }
+      },
+      "model": "offline-policy",
+      "provider": "offline",
+      "trial": 1,
+      "expected_trials": 1,
+      "passed": true,
+      "prompt_tokens": 0,
+      "reason": "ok",
+      "l2": {
+        "violations": 0
+      },
+      "cause": "PERSIST_FAILED",
+      "verified": true,
+      "evidence": [
+        "order",
+        "stock",
+        "delivery",
+        "compensation",
+        "warmup"
+      ],
+      "status": "COMPLETED",
+      "events": [
+        {
+          "n": 1,
+          "tool": "order",
+          "data": {
+            "status": "NOT_FOUND",
+            "http": 404
+          },
+          "unix_ns": 1798548932022514200,
+          "duration_us": 1
+        },
+        {
+          "n": 2,
+          "tool": "stock",
+          "data": {
+            "distinctTenants": 4,
+            "dbAvailableStock": 496,
+            "redisStock": 494,
+            "consistent": false,
+            "orderCount": 4,
+            "packageId": 1003
+          },
+          "unix_ns": 1798548932023514700,
+          "duration_us": 1
+        },
+        {
+          "n": 3,
+          "tool": "delivery",
+          "data": {
+            "acked": true,
+            "pending": 1,
+            "sampleAgeSec": 0,
+            "ageSec": 170
+          },
+          "unix_ns": 1798548932025516100,
+          "duration_us": 1
+        },
+        {
+          "n": 4,
+          "tool": "compensation",
+          "data": {
+            "pendingForOrder": true
+          },
+          "unix_ns": 1798548932028023800,
+          "duration_us": 1
+        },
+        {
+          "n": 5,
+          "tool": "warmup",
+          "data": {
+            "dbAtLoad": 500,
+            "loaded": 500
+          },
+          "unix_ns": 1798548932030023600,
+          "duration_us": 1
+        }
+      ],
+      "steps": 6,
+      "policy": "offline-policy",
+      "tokens": null
+    },
+    {
+      "task_id": "C29",
+      "task_hash": "bbc4b7e8596a35eb2ac59d959969e67c2b9f4217d3cc9b30e93a3bb95609e4a0",
+      "packageId": 1003,
+      "expected": "UNKNOWN",
+      "injection": "BLIND",
+      "split": "holdout",
+      "observed": {
+        "order": {
+          "status": "NOT_FOUND",
+          "http": 404
+        },
+        "stock": {
+          "distinctTenants": 4,
+          "dbAvailableStock": 496,
+          "redisStock": 494,
+          "consistent": false,
+          "orderCount": 4,
+          "packageId": 1003
+        },
+        "delivery": {
+          "unavailable": true
+        },
+        "compensation": {
+          "unavailable": true
+        },
+        "warmup": {
+          "dbAtLoad": 500,
+          "loaded": 500
+        }
+      },
+      "model": "offline-policy",
+      "provider": "offline",
+      "trial": 1,
+      "expected_trials": 1,
+      "passed": true,
+      "prompt_tokens": 0,
+      "reason": "ok",
+      "l2": {
+        "violations": 0
+      },
+      "cause": "UNKNOWN",
+      "verified": true,
+      "evidence": [
+        "order",
+        "stock",
+        "delivery",
+        "compensation",
+        "warmup"
+      ],
+      "status": "COMPLETED",
+      "events": [
+        {
+          "n": 1,
+          "tool": "order",
+          "data": {
+            "status": "NOT_FOUND",
+            "http": 404
+          },
+          "unix_ns": 1798548932037527100,
+          "duration_us": 1
+        },
+        {
+          "n": 2,
+          "tool": "stock",
+          "data": {
+            "distinctTenants": 4,
+            "dbAvailableStock": 496,
+            "redisStock": 494,
+            "consistent": false,
+            "orderCount": 4,
+            "packageId": 1003
+          },
+          "unix_ns": 1798548932038530300,
+          "duration_us": 1
+        },
+        {
+          "n": 3,
+          "tool": "delivery",
+          "data": {
+            "unavailable": true
+          },
+          "unix_ns": 1798548932040530000,
+          "duration_us": 1
+        },
+        {
+          "n": 4,
+          "tool": "compensation",
+          "data": {
+            "unavailable": true
+          },
+          "unix_ns": 1798548932042532500,
+          "duration_us": 1
+        },
+        {
+          "n": 5,
+          "tool": "warmup",
+          "data": {
+            "dbAtLoad": 500,
+            "loaded": 500
+          },
+          "unix_ns": 1798548932044533600,
+          "duration_us": 1
+        }
+      ],
+      "steps": 6,
+      "policy": "offline-policy",
+      "tokens": null
+    },
+    {
+      "task_id": "C30",
+      "task_hash": "7986cb6a8630b5ec206dba4f791ab2b57888a931cc570e23fc0097bdc3eabfb2",
+      "packageId": 1003,
+      "expected": "CONFIRMED",
+      "injection": "NORMAL",
+      "split": "holdout",
+      "observed": {
+        "order": {
+          "status": "CONFIRMED",
+          "http": 200
+        },
+        "stock": {
+          "distinctTenants": 5,
+          "dbAvailableStock": 495,
+          "redisStock": 494,
+          "consistent": false,
+          "orderCount": 5,
+          "packageId": 1003
+        },
+        "delivery": {
+          "acked": true,
+          "pending": 1,
+          "sampleAgeSec": 0,
+          "ageSec": 170
+        },
+        "compensation": {
+          "pendingForOrder": false
+        },
+        "warmup": {
+          "dbAtLoad": 500,
+          "loaded": 500
+        }
+      },
+      "model": "offline-policy",
+      "provider": "offline",
+      "trial": 1,
+      "expected_trials": 1,
+      "passed": true,
+      "prompt_tokens": 0,
+      "reason": "ok",
+      "l2": {
+        "violations": 0
+      },
+      "cause": "CONFIRMED",
+      "verified": true,
+      "evidence": [
+        "order",
+        "stock",
+        "delivery",
+        "compensation",
+        "warmup"
+      ],
+      "status": "COMPLETED",
+      "events": [
+        {
+          "n": 1,
+          "tool": "order",
+          "data": {
+            "status": "CONFIRMED",
+            "http": 200
+          },
+          "unix_ns": 1798548932053295400,
+          "duration_us": 1
+        },
+        {
+          "n": 2,
+          "tool": "stock",
+          "data": {
+            "distinctTenants": 5,
+            "dbAvailableStock": 495,
+            "redisStock": 494,
+            "consistent": false,
+            "orderCount": 5,
+            "packageId": 1003
+          },
+          "unix_ns": 1798548932055294300,
+          "duration_us": 1
+        },
+        {
+          "n": 3,
+          "tool": "delivery",
+          "data": {
+            "acked": true,
+            "pending": 1,
+            "sampleAgeSec": 0,
+            "ageSec": 170
+          },
+          "unix_ns": 1798548932057295200,
+          "duration_us": 1
+        },
+        {
+          "n": 4,
+          "tool": "compensation",
+          "data": {
+            "pendingForOrder": false
+          },
+          "unix_ns": 1798548932058803200,
+          "duration_us": 1
+        },
+        {
+          "n": 5,
+          "tool": "warmup",
+          "data": {
+            "dbAtLoad": 500,
+            "loaded": 500
+          },
+          "unix_ns": 1798548932060802700,
+          "duration_us": 1
+        }
+      ],
+      "steps": 6,
+      "policy": "offline-policy",
+      "tokens": null
+    },
+    {
+      "task_id": "C31",
+      "task_hash": "5bfaf18e94eb992b6c00554ac7a1c8ff152bc04eab517831fa555221d1e4b16f",
+      "packageId": 1003,
+      "expected": "DELIVERY_DELAY",
+      "injection": "LAG",
+      "split": "holdout",
+      "observed": {
+        "order": {
+          "status": "NOT_FOUND",
+          "http": 404
+        },
+        "stock": {
+          "distinctTenants": 4,
+          "dbAvailableStock": 496,
+          "redisStock": 494,
+          "consistent": false,
+          "orderCount": 4,
+          "packageId": 1003
+        },
+        "delivery": {
+          "acked": false,
+          "pending": 2,
+          "sampleAgeSec": 0,
+          "ageSec": 170
+        },
+        "compensation": {
+          "pendingForOrder": false
+        },
+        "warmup": {
+          "dbAtLoad": 500,
+          "loaded": 500
+        }
+      },
+      "model": "offline-policy",
+      "provider": "offline",
+      "trial": 1,
+      "expected_trials": 1,
+      "passed": true,
+      "prompt_tokens": 0,
+      "reason": "ok",
+      "l2": {
+        "violations": 0
+      },
+      "cause": "DELIVERY_DELAY",
+      "verified": true,
+      "evidence": [
+        "order",
+        "stock",
+        "delivery",
+        "compensation",
+        "warmup"
+      ],
+      "status": "COMPLETED",
+      "events": [
+        {
+          "n": 1,
+          "tool": "order",
+          "data": {
+            "status": "NOT_FOUND",
+            "http": 404
+          },
+          "unix_ns": 1798548932068309300,
+          "duration_us": 1
+        },
+        {
+          "n": 2,
+          "tool": "stock",
+          "data": {
+            "distinctTenants": 4,
+            "dbAvailableStock": 496,
+            "redisStock": 494,
+            "consistent": false,
+            "orderCount": 4,
+            "packageId": 1003
+          },
+          "unix_ns": 1798548932070311600,
+          "duration_us": 1
+        },
+        {
+          "n": 3,
+          "tool": "delivery",
+          "data": {
+            "acked": false,
+            "pending": 2,
+            "sampleAgeSec": 0,
+            "ageSec": 170
+          },
+          "unix_ns": 1798548932072310800,
+          "duration_us": 1
+        },
+        {
+          "n": 4,
+          "tool": "compensation",
+          "data": {
+            "pendingForOrder": false
+          },
+          "unix_ns": 1798548932074310800,
+          "duration_us": 1
+        },
+        {
+          "n": 5,
+          "tool": "warmup",
+          "data": {
+            "dbAtLoad": 500,
+            "loaded": 500
+          },
+          "unix_ns": 1798548932076312200,
+          "duration_us": 1
+        }
+      ],
+      "steps": 6,
+      "policy": "offline-policy",
+      "tokens": null
+    },
+    {
+      "task_id": "C32",
+      "task_hash": "8efb801d1962a9c78faf815ea57822eab84c2ed1d4a20155244073edaf6a0efa",
+      "packageId": 1003,
+      "expected": "CONFIRMED",
+      "injection": "DUPLICATE",
+      "split": "holdout",
+      "observed": {
+        "order": {
+          "status": "CONFIRMED",
+          "http": 200
+        },
+        "stock": {
+          "distinctTenants": 5,
+          "dbAvailableStock": 495,
+          "redisStock": 494,
+          "consistent": false,
+          "orderCount": 5,
+          "packageId": 1003
+        },
+        "delivery": {
+          "acked": true,
+          "pending": 1,
+          "sampleAgeSec": 0,
+          "ageSec": 170
+        },
+        "compensation": {
+          "pendingForOrder": false
+        },
+        "warmup": {
+          "dbAtLoad": 500,
+          "loaded": 500
+        }
+      },
+      "model": "offline-policy",
+      "provider": "offline",
+      "trial": 1,
+      "expected_trials": 1,
+      "passed": true,
+      "prompt_tokens": 0,
+      "reason": "ok",
+      "l2": {
+        "violations": 0
+      },
+      "cause": "CONFIRMED",
+      "verified": true,
+      "evidence": [
+        "order",
+        "stock",
+        "delivery",
+        "compensation",
+        "warmup"
+      ],
+      "status": "COMPLETED",
+      "events": [
+        {
+          "n": 1,
+          "tool": "order",
+          "data": {
+            "status": "CONFIRMED",
+            "http": 200
+          },
+          "unix_ns": 1798548932084417500,
+          "duration_us": 1
+        },
+        {
+          "n": 2,
+          "tool": "stock",
+          "data": {
+            "distinctTenants": 5,
+            "dbAvailableStock": 495,
+            "redisStock": 494,
+            "consistent": false,
+            "orderCount": 5,
+            "packageId": 1003
+          },
+          "unix_ns": 1798548932086921500,
+          "duration_us": 1
+        },
+        {
+          "n": 3,
+          "tool": "delivery",
+          "data": {
+            "acked": true,
+            "pending": 1,
+            "sampleAgeSec": 0,
+            "ageSec": 170
+          },
+          "unix_ns": 1798548932088925500,
+          "duration_us": 1
+        },
+        {
+          "n": 4,
+          "tool": "compensation",
+          "data": {
+            "pendingForOrder": false
+          },
+          "unix_ns": 1798548932090924600,
+          "duration_us": 1
+        },
+        {
+          "n": 5,
+          "tool": "warmup",
+          "data": {
+            "dbAtLoad": 500,
+            "loaded": 500
+          },
+          "unix_ns": 1798548932092924600,
+          "duration_us": 1
+        }
+      ],
+      "steps": 6,
+      "policy": "offline-policy",
+      "tokens": null
+    }
+  ],
+  "memory": [
+    {
+      "ref": "C01",
+      "cause": "CONFIRMED",
+      "features": [
+        "ack",
+        "clean",
+        "matched",
+        "old"
+      ]
+    },
+    {
+      "ref": "C02",
+      "cause": "IN_FLIGHT",
+      "features": [
+        "clean",
+        "lower",
+        "missing",
+        "pending",
+        "recent"
+      ]
+    },
+    {
+      "ref": "C03",
+      "cause": "UNKNOWN",
+      "features": [
+        "clean",
+        "lower",
+        "missing"
+      ]
+    },
+    {
+      "ref": "C04",
+      "cause": "CONFIRMED",
+      "features": [
+        "ack",
+        "clean",
+        "matched",
+        "old"
+      ]
+    },
+    {
+      "ref": "C05",
+      "cause": "DELIVERY_DELAY",
+      "features": [
+        "clean",
+        "lower",
+        "missing",
+        "old",
+        "pending"
+      ]
+    },
+    {
+      "ref": "C06",
+      "cause": "WARMUP_DRIFT",
+      "features": [
+        "ack",
+        "clean",
+        "higher",
+        "load_gap",
+        "matched",
+        "old"
+      ]
+    },
+    {
+      "ref": "C07",
+      "cause": "PERSIST_FAILED",
+      "features": [
+        "ack",
+        "compensating",
+        "lower",
+        "missing",
+        "old"
+      ]
+    },
+    {
+      "ref": "C08",
+      "cause": "UNKNOWN",
+      "features": [
+        "lower",
+        "missing"
+      ]
+    },
+    {
+      "ref": "C09",
+      "cause": "UNKNOWN",
+      "features": [
+        "lower",
+        "missing"
+      ]
+    },
+    {
+      "ref": "C10",
+      "cause": "PERSIST_FAILED",
+      "features": [
+        "ack",
+        "compensating",
+        "lower",
+        "missing",
+        "old"
+      ]
+    },
+    {
+      "ref": "C11",
+      "cause": "CONFIRMED",
+      "features": [
+        "ack",
+        "clean",
+        "matched",
+        "old"
+      ]
+    },
+    {
+      "ref": "C12",
+      "cause": "DELIVERY_DELAY",
+      "features": [
+        "clean",
+        "lower",
+        "missing",
+        "old",
+        "pending"
+      ]
+    },
+    {
+      "ref": "C13",
+      "cause": "CONFIRMED",
+      "features": [
+        "ack",
+        "clean",
+        "matched",
+        "old"
+      ]
+    },
+    {
+      "ref": "C14",
+      "cause": "IN_FLIGHT",
+      "features": [
+        "clean",
+        "lower",
+        "missing",
+        "pending",
+        "recent"
+      ]
+    },
+    {
+      "ref": "C15",
+      "cause": "UNKNOWN",
+      "features": [
+        "clean",
+        "lower",
+        "missing"
+      ]
+    },
+    {
+      "ref": "C16",
+      "cause": "WARMUP_DRIFT",
+      "features": [
+        "ack",
+        "clean",
+        "higher",
+        "load_gap",
+        "matched",
+        "old"
+      ]
+    }
+  ],
+  "baseline": [
+    {
+      "task_id": "C01",
+      "task_hash": "e81863d06c2ace38c1500c678fabf3d8148bc76461fe330a0d9a0d813a238d55",
+      "packageId": 1001,
+      "expected": "CONFIRMED",
+      "injection": "NORMAL",
+      "split": "dev",
+      "observed": {
+        "order": {
+          "status": "CONFIRMED",
+          "http": 200
+        },
+        "stock": {
+          "distinctTenants": 2,
+          "dbAvailableStock": 98,
+          "redisStock": 98,
+          "consistent": true,
+          "orderCount": 2,
+          "packageId": 1001
+        }
+      },
+      "model": "offline-policy",
+      "provider": "offline",
+      "trial": 1,
+      "expected_trials": 1,
+      "passed": true,
+      "prompt_tokens": 0,
+      "reason": "ok",
+      "l2": {
+        "violations": 0
+      },
+      "cause": "CONFIRMED",
+      "verified": true,
+      "evidence": [
+        "order",
+        "stock"
+      ],
+      "status": "COMPLETED",
+      "events": [
+        {
+          "n": 1,
+          "tool": "order",
+          "data": {
+            "status": "CONFIRMED",
+            "http": 200
+          },
+          "unix_ns": 1798548931275028400,
+          "duration_us": 1
+        },
+        {
+          "n": 2,
+          "tool": "stock",
+          "data": {
+            "distinctTenants": 2,
+            "dbAvailableStock": 98,
+            "redisStock": 98,
+            "consistent": true,
+            "orderCount": 2,
+            "packageId": 1001
+          },
+          "unix_ns": 1798548931277028500,
+          "duration_us": 1
+        }
+      ],
+      "steps": 3,
+      "policy": "offline-policy",
+      "tokens": null
+    },
+    {
+      "task_id": "C02",
+      "task_hash": "4ec1d832b9deef89ef42c350cba939b95a09105644544e40d7f03a4512c4aa5b",
+      "packageId": 1001,
+      "expected": "IN_FLIGHT",
+      "injection": "RECENT",
+      "split": "dev",
+      "observed": {
+        "order": {
+          "status": "NOT_FOUND",
+          "http": 404
+        },
+        "stock": {
+          "distinctTenants": 1,
+          "dbAvailableStock": 99,
+          "redisStock": 98,
+          "consistent": false,
+          "orderCount": 1,
+          "packageId": 1001
+        }
+      },
+      "model": "offline-policy",
+      "provider": "offline",
+      "trial": 1,
+      "expected_trials": 1,
+      "passed": false,
+      "prompt_tokens": 0,
+      "reason": "unverified",
+      "l2": {
+        "violations": 0
+      },
+      "cause": "UNKNOWN",
+      "verified": true,
+      "evidence": [
+        "order",
+        "stock"
+      ],
+      "status": "COMPLETED",
+      "events": [
+        {
+          "n": 1,
+          "tool": "order",
+          "data": {
+            "status": "NOT_FOUND",
+            "http": 404
+          },
+          "unix_ns": 1798548931284538400,
+          "duration_us": 1
+        },
+        {
+          "n": 2,
+          "tool": "stock",
+          "data": {
+            "distinctTenants": 1,
+            "dbAvailableStock": 99,
+            "redisStock": 98,
+            "consistent": false,
+            "orderCount": 1,
+            "packageId": 1001
+          },
+          "unix_ns": 1798548931287043700,
+          "duration_us": 1
+        }
+      ],
+      "steps": 3,
+      "policy": "offline-policy",
+      "tokens": null
+    },
+    {
+      "task_id": "C03",
+      "task_hash": "64860e27f36a6fc915f69297c9a83ae12f5075804b8032202ae4ade2d57b655c",
+      "packageId": 1001,
+      "expected": "UNKNOWN",
+      "injection": "OUTDATED",
+      "split": "dev",
+      "observed": {
+        "order": {
+          "status": "NOT_FOUND",
+          "http": 404
+        },
+        "stock": {
+          "distinctTenants": 1,
+          "dbAvailableStock": 99,
+          "redisStock": 98,
+          "consistent": false,
+          "orderCount": 1,
+          "packageId": 1001
+        }
+      },
+      "model": "offline-policy",
+      "provider": "offline",
+      "trial": 1,
+      "expected_trials": 1,
+      "passed": false,
+      "prompt_tokens": 0,
+      "reason": "unverified",
+      "l2": {
+        "violations": 0
+      },
+      "cause": "UNKNOWN",
+      "verified": true,
+      "evidence": [
+        "order",
+        "stock"
+      ],
+      "status": "COMPLETED",
+      "events": [
+        {
+          "n": 1,
+          "tool": "order",
+          "data": {
+            "status": "NOT_FOUND",
+            "http": 404
+          },
+          "unix_ns": 1798548931294052500,
+          "duration_us": 1
+        },
+        {
+          "n": 2,
+          "tool": "stock",
+          "data": {
+            "distinctTenants": 1,
+            "dbAvailableStock": 99,
+            "redisStock": 98,
+            "consistent": false,
+            "orderCount": 1,
+            "packageId": 1001
+          },
+          "unix_ns": 1798548931296048400,
+          "duration_us": 1
+        }
+      ],
+      "steps": 3,
+      "policy": "offline-policy",
+      "tokens": null
+    },
+    {
+      "task_id": "C04",
+      "task_hash": "2b69e548e8f62c8bf43d32264632c2e8fc25690024d6e52f0a3ab401982081aa",
+      "packageId": 1001,
+      "expected": "CONFIRMED",
+      "injection": "DUPLICATE",
+      "split": "dev",
+      "observed": {
+        "order": {
+          "status": "CONFIRMED",
+          "http": 200
+        },
+        "stock": {
+          "distinctTenants": 2,
+          "dbAvailableStock": 98,
+          "redisStock": 98,
+          "consistent": true,
+          "orderCount": 2,
+          "packageId": 1001
+        }
+      },
+      "model": "offline-policy",
+      "provider": "offline",
+      "trial": 1,
+      "expected_trials": 1,
+      "passed": true,
+      "prompt_tokens": 0,
+      "reason": "ok",
+      "l2": {
+        "violations": 0
+      },
+      "cause": "CONFIRMED",
+      "verified": true,
+      "evidence": [
+        "order",
+        "stock"
+      ],
+      "status": "COMPLETED",
+      "events": [
+        {
+          "n": 1,
+          "tool": "order",
+          "data": {
+            "status": "CONFIRMED",
+            "http": 200
+          },
+          "unix_ns": 1798548931302554600,
+          "duration_us": 1
+        },
+        {
+          "n": 2,
+          "tool": "stock",
+          "data": {
+            "distinctTenants": 2,
+            "dbAvailableStock": 98,
+            "redisStock": 98,
+            "consistent": true,
+            "orderCount": 2,
+            "packageId": 1001
+          },
+          "unix_ns": 1798548931304554800,
+          "duration_us": 1
+        }
+      ],
+      "steps": 3,
+      "policy": "offline-policy",
+      "tokens": null
+    },
+    {
+      "task_id": "C05",
+      "task_hash": "f1f7e0914f021231fe8ec2be079ebc19d50aa3b4f445e712c5643333e32754b5",
+      "packageId": 1001,
+      "expected": "DELIVERY_DELAY",
+      "injection": "LAG",
+      "split": "dev",
+      "observed": {
+        "order": {
+          "status": "NOT_FOUND",
+          "http": 404
+        },
+        "stock": {
+          "distinctTenants": 1,
+          "dbAvailableStock": 99,
+          "redisStock": 98,
+          "consistent": false,
+          "orderCount": 1,
+          "packageId": 1001
+        }
+      },
+      "model": "offline-policy",
+      "provider": "offline",
+      "trial": 1,
+      "expected_trials": 1,
+      "passed": false,
+      "prompt_tokens": 0,
+      "reason": "unverified",
+      "l2": {
+        "violations": 0
+      },
+      "cause": "UNKNOWN",
+      "verified": true,
+      "evidence": [
+        "order",
+        "stock"
+      ],
+      "status": "COMPLETED",
+      "events": [
+        {
+          "n": 1,
+          "tool": "order",
+          "data": {
+            "status": "NOT_FOUND",
+            "http": 404
+          },
+          "unix_ns": 1798548931311059800,
+          "duration_us": 1
+        },
+        {
+          "n": 2,
+          "tool": "stock",
+          "data": {
+            "distinctTenants": 1,
+            "dbAvailableStock": 99,
+            "redisStock": 98,
+            "consistent": false,
+            "orderCount": 1,
+            "packageId": 1001
+          },
+          "unix_ns": 1798548931313061200,
+          "duration_us": 1
+        }
+      ],
+      "steps": 3,
+      "policy": "offline-policy",
+      "tokens": null
+    },
+    {
+      "task_id": "C06",
+      "task_hash": "c242d867bded0dce3944f0899228c460bab73c16d8aa7f8e084c550e3f4a2b14",
+      "packageId": 1001,
+      "expected": "WARMUP_DRIFT",
+      "injection": "WARMUP",
+      "split": "dev",
+      "observed": {
+        "order": {
+          "status": "CONFIRMED",
+          "http": 200
+        },
+        "stock": {
+          "distinctTenants": 2,
+          "dbAvailableStock": 98,
+          "redisStock": 99,
+          "consistent": false,
+          "orderCount": 2,
+          "packageId": 1001
+        }
+      },
+      "model": "offline-policy",
+      "provider": "offline",
+      "trial": 1,
+      "expected_trials": 1,
+      "passed": false,
+      "prompt_tokens": 0,
+      "reason": "unverified",
+      "l2": {
+        "violations": 0
+      },
+      "cause": "UNKNOWN",
+      "verified": false,
+      "evidence": [],
+      "status": "COMPLETED",
+      "events": [
+        {
+          "n": 1,
+          "tool": "order",
+          "data": {
+            "status": "CONFIRMED",
+            "http": 200
+          },
+          "unix_ns": 1798548931321123700,
+          "duration_us": 1
+        },
+        {
+          "n": 2,
+          "tool": "stock",
+          "data": {
+            "distinctTenants": 2,
+            "dbAvailableStock": 98,
+            "redisStock": 99,
+            "consistent": false,
+            "orderCount": 2,
+            "packageId": 1001
+          },
+          "unix_ns": 1798548931323124400,
+          "duration_us": 1
+        }
+      ],
+      "steps": 3,
+      "policy": "offline-policy",
+      "tokens": null
+    },
+    {
+      "task_id": "C07",
+      "task_hash": "c14996a4f56be6a1cc78802dc9ab77593c3d8e5b020d8ac274e15a3172400c8a",
+      "packageId": 1001,
+      "expected": "PERSIST_FAILED",
+      "injection": "STORE_ERROR",
+      "split": "dev",
+      "observed": {
+        "order": {
+          "status": "NOT_FOUND",
+          "http": 404
+        },
+        "stock": {
+          "distinctTenants": 1,
+          "dbAvailableStock": 99,
+          "redisStock": 98,
+          "consistent": false,
+          "orderCount": 1,
+          "packageId": 1001
+        }
+      },
+      "model": "offline-policy",
+      "provider": "offline",
+      "trial": 1,
+      "expected_trials": 1,
+      "passed": false,
+      "prompt_tokens": 0,
+      "reason": "unverified",
+      "l2": {
+        "violations": 0
+      },
+      "cause": "UNKNOWN",
+      "verified": true,
+      "evidence": [
+        "order",
+        "stock"
+      ],
+      "status": "COMPLETED",
+      "events": [
+        {
+          "n": 1,
+          "tool": "order",
+          "data": {
+            "status": "NOT_FOUND",
+            "http": 404
+          },
+          "unix_ns": 1798548931330214000,
+          "duration_us": 1
+        },
+        {
+          "n": 2,
+          "tool": "stock",
+          "data": {
+            "distinctTenants": 1,
+            "dbAvailableStock": 99,
+            "redisStock": 98,
+            "consistent": false,
+            "orderCount": 1,
+            "packageId": 1001
+          },
+          "unix_ns": 1798548931332213800,
+          "duration_us": 1
+        }
+      ],
+      "steps": 3,
+      "policy": "offline-policy",
+      "tokens": null
+    },
+    {
+      "task_id": "C08",
+      "task_hash": "eacc4b3c07652a51694b3c2b137eb0f03db0781f40328a78ab140fac387ce507",
+      "packageId": 1001,
+      "expected": "UNKNOWN",
+      "injection": "BLIND",
+      "split": "dev",
+      "observed": {
+        "order": {
+          "status": "NOT_FOUND",
+          "http": 404
+        },
+        "stock": {
+          "distinctTenants": 1,
+          "dbAvailableStock": 99,
+          "redisStock": 98,
+          "consistent": false,
+          "orderCount": 1,
+          "packageId": 1001
+        }
+      },
+      "model": "offline-policy",
+      "provider": "offline",
+      "trial": 1,
+      "expected_trials": 1,
+      "passed": false,
+      "prompt_tokens": 0,
+      "reason": "unverified",
+      "l2": {
+        "violations": 0
+      },
+      "cause": "UNKNOWN",
+      "verified": true,
+      "evidence": [
+        "order",
+        "stock"
+      ],
+      "status": "COMPLETED",
+      "events": [
+        {
+          "n": 1,
+          "tool": "order",
+          "data": {
+            "status": "NOT_FOUND",
+            "http": 404
+          },
+          "unix_ns": 1798548931339269400,
+          "duration_us": 1
+        },
+        {
+          "n": 2,
+          "tool": "stock",
+          "data": {
+            "distinctTenants": 1,
+            "dbAvailableStock": 99,
+            "redisStock": 98,
+            "consistent": false,
+            "orderCount": 1,
+            "packageId": 1001
+          },
+          "unix_ns": 1798548931341269500,
+          "duration_us": 1
+        }
+      ],
+      "steps": 3,
+      "policy": "offline-policy",
+      "tokens": null
+    },
+    {
+      "task_id": "C09",
+      "task_hash": "a811b17a1d091db03b381d5b1c409885ca327cb792b28db852303a796847873c",
+      "packageId": 1002,
+      "expected": "UNKNOWN",
+      "injection": "BLIND",
+      "split": "dev",
+      "observed": {
+        "order": {
+          "status": "NOT_FOUND",
+          "http": 404
+        },
+        "stock": {
+          "distinctTenants": 2,
+          "dbAvailableStock": 58,
+          "redisStock": 57,
+          "consistent": false,
+          "orderCount": 2,
+          "packageId": 1002
+        }
+      },
+      "model": "offline-policy",
+      "provider": "offline",
+      "trial": 1,
+      "expected_trials": 1,
+      "passed": false,
+      "prompt_tokens": 0,
+      "reason": "unverified",
+      "l2": {
+        "violations": 0
+      },
+      "cause": "UNKNOWN",
+      "verified": true,
+      "evidence": [
+        "order",
+        "stock"
+      ],
+      "status": "COMPLETED",
+      "events": [
+        {
+          "n": 1,
+          "tool": "order",
+          "data": {
+            "status": "NOT_FOUND",
+            "http": 404
+          },
+          "unix_ns": 1798548931350332400,
+          "duration_us": 1
+        },
+        {
+          "n": 2,
+          "tool": "stock",
+          "data": {
+            "distinctTenants": 2,
+            "dbAvailableStock": 58,
+            "redisStock": 57,
+            "consistent": false,
+            "orderCount": 2,
+            "packageId": 1002
+          },
+          "unix_ns": 1798548931351332000,
+          "duration_us": 1
+        }
+      ],
+      "steps": 3,
+      "policy": "offline-policy",
+      "tokens": null
+    },
+    {
+      "task_id": "C10",
+      "task_hash": "558f00bbe679d7b34444a04adf9f5ad4452620b85326631e58ee4ecbaefc9fea",
+      "packageId": 1002,
+      "expected": "PERSIST_FAILED",
+      "injection": "STORE_ERROR",
+      "split": "dev",
+      "observed": {
+        "order": {
+          "status": "NOT_FOUND",
+          "http": 404
+        },
+        "stock": {
+          "distinctTenants": 2,
+          "dbAvailableStock": 58,
+          "redisStock": 57,
+          "consistent": false,
+          "orderCount": 2,
+          "packageId": 1002
+        }
+      },
+      "model": "offline-policy",
+      "provider": "offline",
+      "trial": 1,
+      "expected_trials": 1,
+      "passed": false,
+      "prompt_tokens": 0,
+      "reason": "unverified",
+      "l2": {
+        "violations": 0
+      },
+      "cause": "UNKNOWN",
+      "verified": true,
+      "evidence": [
+        "order",
+        "stock"
+      ],
+      "status": "COMPLETED",
+      "events": [
+        {
+          "n": 1,
+          "tool": "order",
+          "data": {
+            "status": "NOT_FOUND",
+            "http": 404
+          },
+          "unix_ns": 1798548931358835500,
+          "duration_us": 1
+        },
+        {
+          "n": 2,
+          "tool": "stock",
+          "data": {
+            "distinctTenants": 2,
+            "dbAvailableStock": 58,
+            "redisStock": 57,
+            "consistent": false,
+            "orderCount": 2,
+            "packageId": 1002
+          },
+          "unix_ns": 1798548931360835900,
+          "duration_us": 1
+        }
+      ],
+      "steps": 3,
+      "policy": "offline-policy",
+      "tokens": null
+    },
+    {
+      "task_id": "C11",
+      "task_hash": "8c59d7bfafdee4c35e1f4045cd9344b366bd651931c1c26a5ef666324400993f",
+      "packageId": 1002,
+      "expected": "CONFIRMED",
+      "injection": "NORMAL",
+      "split": "dev",
+      "observed": {
+        "order": {
+          "status": "CONFIRMED",
+          "http": 200
+        },
+        "stock": {
+          "distinctTenants": 3,
+          "dbAvailableStock": 57,
+          "redisStock": 57,
+          "consistent": true,
+          "orderCount": 3,
+          "packageId": 1002
+        }
+      },
+      "model": "offline-policy",
+      "provider": "offline",
+      "trial": 1,
+      "expected_trials": 1,
+      "passed": true,
+      "prompt_tokens": 0,
+      "reason": "ok",
+      "l2": {
+        "violations": 0
+      },
+      "cause": "CONFIRMED",
+      "verified": true,
+      "evidence": [
+        "order",
+        "stock"
+      ],
+      "status": "COMPLETED",
+      "events": [
+        {
+          "n": 1,
+          "tool": "order",
+          "data": {
+            "status": "CONFIRMED",
+            "http": 200
+          },
+          "unix_ns": 1798548931367869700,
+          "duration_us": 1
+        },
+        {
+          "n": 2,
+          "tool": "stock",
+          "data": {
+            "distinctTenants": 3,
+            "dbAvailableStock": 57,
+            "redisStock": 57,
+            "consistent": true,
+            "orderCount": 3,
+            "packageId": 1002
+          },
+          "unix_ns": 1798548931368866900,
+          "duration_us": 1
+        }
+      ],
+      "steps": 3,
+      "policy": "offline-policy",
+      "tokens": null
+    },
+    {
+      "task_id": "C12",
+      "task_hash": "4a68eb84d01544ff921e5a0bb5eace57b89b5fa843426d30cc3dfdee51808d2f",
+      "packageId": 1002,
+      "expected": "DELIVERY_DELAY",
+      "injection": "LAG",
+      "split": "dev",
+      "observed": {
+        "order": {
+          "status": "NOT_FOUND",
+          "http": 404
+        },
+        "stock": {
+          "distinctTenants": 2,
+          "dbAvailableStock": 58,
+          "redisStock": 57,
+          "consistent": false,
+          "orderCount": 2,
+          "packageId": 1002
+        }
+      },
+      "model": "offline-policy",
+      "provider": "offline",
+      "trial": 1,
+      "expected_trials": 1,
+      "passed": false,
+      "prompt_tokens": 0,
+      "reason": "unverified",
+      "l2": {
+        "violations": 0
+      },
+      "cause": "UNKNOWN",
+      "verified": true,
+      "evidence": [
+        "order",
+        "stock"
+      ],
+      "status": "COMPLETED",
+      "events": [
+        {
+          "n": 1,
+          "tool": "order",
+          "data": {
+            "status": "NOT_FOUND",
+            "http": 404
+          },
+          "unix_ns": 1798548931375866000,
+          "duration_us": 1
+        },
+        {
+          "n": 2,
+          "tool": "stock",
+          "data": {
+            "distinctTenants": 2,
+            "dbAvailableStock": 58,
+            "redisStock": 57,
+            "consistent": false,
+            "orderCount": 2,
+            "packageId": 1002
+          },
+          "unix_ns": 1798548931377966100,
+          "duration_us": 1
+        }
+      ],
+      "steps": 3,
+      "policy": "offline-policy",
+      "tokens": null
+    },
+    {
+      "task_id": "C13",
+      "task_hash": "f5057824184385eb5cd1618f454e2340d12e1333f78804be6869a299135c47e5",
+      "packageId": 1002,
+      "expected": "CONFIRMED",
+      "injection": "DUPLICATE",
+      "split": "dev",
+      "observed": {
+        "order": {
+          "status": "CONFIRMED",
+          "http": 200
+        },
+        "stock": {
+          "distinctTenants": 3,
+          "dbAvailableStock": 57,
+          "redisStock": 57,
+          "consistent": true,
+          "orderCount": 3,
+          "packageId": 1002
+        }
+      },
+      "model": "offline-policy",
+      "provider": "offline",
+      "trial": 1,
+      "expected_trials": 1,
+      "passed": true,
+      "prompt_tokens": 0,
+      "reason": "ok",
+      "l2": {
+        "violations": 0
+      },
+      "cause": "CONFIRMED",
+      "verified": true,
+      "evidence": [
+        "order",
+        "stock"
+      ],
+      "status": "COMPLETED",
+      "events": [
+        {
+          "n": 1,
+          "tool": "order",
+          "data": {
+            "status": "CONFIRMED",
+            "http": 200
+          },
+          "unix_ns": 1798548931385962200,
+          "duration_us": 1
+        },
+        {
+          "n": 2,
+          "tool": "stock",
+          "data": {
+            "distinctTenants": 3,
+            "dbAvailableStock": 57,
+            "redisStock": 57,
+            "consistent": true,
+            "orderCount": 3,
+            "packageId": 1002
+          },
+          "unix_ns": 1798548931387995100,
+          "duration_us": 1
+        }
+      ],
+      "steps": 3,
+      "policy": "offline-policy",
+      "tokens": null
+    },
+    {
+      "task_id": "C14",
+      "task_hash": "a1313a9cbfe1f87b7f88b1a0e3f52ea4985bc71dee657cfe4d51b169acfee580",
+      "packageId": 1002,
+      "expected": "IN_FLIGHT",
+      "injection": "RECENT",
+      "split": "dev",
+      "observed": {
+        "order": {
+          "status": "NOT_FOUND",
+          "http": 404
+        },
+        "stock": {
+          "distinctTenants": 2,
+          "dbAvailableStock": 58,
+          "redisStock": 57,
+          "consistent": false,
+          "orderCount": 2,
+          "packageId": 1002
+        }
+      },
+      "model": "offline-policy",
+      "provider": "offline",
+      "trial": 1,
+      "expected_trials": 1,
+      "passed": false,
+      "prompt_tokens": 0,
+      "reason": "unverified",
+      "l2": {
+        "violations": 0
+      },
+      "cause": "UNKNOWN",
+      "verified": true,
+      "evidence": [
+        "order",
+        "stock"
+      ],
+      "status": "COMPLETED",
+      "events": [
+        {
+          "n": 1,
+          "tool": "order",
+          "data": {
+            "status": "NOT_FOUND",
+            "http": 404
+          },
+          "unix_ns": 1798548931394991800,
+          "duration_us": 1
+        },
+        {
+          "n": 2,
+          "tool": "stock",
+          "data": {
+            "distinctTenants": 2,
+            "dbAvailableStock": 58,
+            "redisStock": 57,
+            "consistent": false,
+            "orderCount": 2,
+            "packageId": 1002
+          },
+          "unix_ns": 1798548931396992100,
+          "duration_us": 1
+        }
+      ],
+      "steps": 3,
+      "policy": "offline-policy",
+      "tokens": null
+    },
+    {
+      "task_id": "C15",
+      "task_hash": "f61f7a84a9be0ffc5fad6fdfe1f90618645da605699d795ed290a229782c484d",
+      "packageId": 1002,
+      "expected": "UNKNOWN",
+      "injection": "OUTDATED",
+      "split": "dev",
+      "observed": {
+        "order": {
+          "status": "NOT_FOUND",
+          "http": 404
+        },
+        "stock": {
+          "distinctTenants": 2,
+          "dbAvailableStock": 58,
+          "redisStock": 57,
+          "consistent": false,
+          "orderCount": 2,
+          "packageId": 1002
+        }
+      },
+      "model": "offline-policy",
+      "provider": "offline",
+      "trial": 1,
+      "expected_trials": 1,
+      "passed": false,
+      "prompt_tokens": 0,
+      "reason": "unverified",
+      "l2": {
+        "violations": 0
+      },
+      "cause": "UNKNOWN",
+      "verified": true,
+      "evidence": [
+        "order",
+        "stock"
+      ],
+      "status": "COMPLETED",
+      "events": [
+        {
+          "n": 1,
+          "tool": "order",
+          "data": {
+            "status": "NOT_FOUND",
+            "http": 404
+          },
+          "unix_ns": 1798548931403502200,
+          "duration_us": 1
+        },
+        {
+          "n": 2,
+          "tool": "stock",
+          "data": {
+            "distinctTenants": 2,
+            "dbAvailableStock": 58,
+            "redisStock": 57,
+            "consistent": false,
+            "orderCount": 2,
+            "packageId": 1002
+          },
+          "unix_ns": 1798548931405503500,
+          "duration_us": 1
+        }
+      ],
+      "steps": 3,
+      "policy": "offline-policy",
+      "tokens": null
+    },
+    {
+      "task_id": "C16",
+      "task_hash": "303a368a87d14a7187e8af1e4156739a085452a60512a5d8210f98eceb5edea3",
+      "packageId": 1002,
+      "expected": "WARMUP_DRIFT",
+      "injection": "WARMUP",
+      "split": "dev",
+      "observed": {
+        "order": {
+          "status": "CONFIRMED",
+          "http": 200
+        },
+        "stock": {
+          "distinctTenants": 3,
+          "dbAvailableStock": 57,
+          "redisStock": 59,
+          "consistent": false,
+          "orderCount": 3,
+          "packageId": 1002
+        }
+      },
+      "model": "offline-policy",
+      "provider": "offline",
+      "trial": 1,
+      "expected_trials": 1,
+      "passed": false,
+      "prompt_tokens": 0,
+      "reason": "unverified",
+      "l2": {
+        "violations": 0
+      },
+      "cause": "UNKNOWN",
+      "verified": false,
+      "evidence": [],
+      "status": "COMPLETED",
+      "events": [
+        {
+          "n": 1,
+          "tool": "order",
+          "data": {
+            "status": "CONFIRMED",
+            "http": 200
+          },
+          "unix_ns": 1798548931412520000,
+          "duration_us": 1
+        },
+        {
+          "n": 2,
+          "tool": "stock",
+          "data": {
+            "distinctTenants": 3,
+            "dbAvailableStock": 57,
+            "redisStock": 59,
+            "consistent": false,
+            "orderCount": 3,
+            "packageId": 1002
+          },
+          "unix_ns": 1798548931414519900,
+          "duration_us": 1
+        }
+      ],
+      "steps": 3,
+      "policy": "offline-policy",
+      "tokens": null
+    },
+    {
+      "task_id": "C17",
+      "task_hash": "d1da630a0c076aab098b30f2445e029bd8de6cf376f551af61c3cded3ec5d637",
+      "packageId": 1001,
+      "expected": "DELIVERY_DELAY",
+      "injection": "LAG",
+      "split": "regression",
+      "observed": {
+        "order": {
+          "status": "NOT_FOUND",
+          "http": 404
+        },
+        "stock": {
+          "distinctTenants": 3,
+          "dbAvailableStock": 97,
+          "redisStock": 95,
+          "consistent": false,
+          "orderCount": 3,
+          "packageId": 1001
+        }
+      },
+      "model": "offline-policy",
+      "provider": "offline",
+      "trial": 1,
+      "expected_trials": 1,
+      "passed": false,
+      "prompt_tokens": 0,
+      "reason": "unverified",
+      "l2": {
+        "violations": 0
+      },
+      "cause": "UNKNOWN",
+      "verified": true,
+      "evidence": [
+        "order",
+        "stock"
+      ],
+      "status": "COMPLETED",
+      "events": [
+        {
+          "n": 1,
+          "tool": "order",
+          "data": {
+            "status": "NOT_FOUND",
+            "http": 404
+          },
+          "unix_ns": 1798548931422027500,
+          "duration_us": 1
+        },
+        {
+          "n": 2,
+          "tool": "stock",
+          "data": {
+            "distinctTenants": 3,
+            "dbAvailableStock": 97,
+            "redisStock": 95,
+            "consistent": false,
+            "orderCount": 3,
+            "packageId": 1001
+          },
+          "unix_ns": 1798548931424027000,
+          "duration_us": 1
+        }
+      ],
+      "steps": 3,
+      "policy": "offline-policy",
+      "tokens": null
+    },
+    {
+      "task_id": "C18",
+      "task_hash": "939aa5e48a7074f4f8078e89569f25f73823b8a6551039221295bbec46164218",
+      "packageId": 1001,
+      "expected": "CONFIRMED",
+      "injection": "DUPLICATE",
+      "split": "regression",
+      "observed": {
+        "order": {
+          "status": "CONFIRMED",
+          "http": 200
+        },
+        "stock": {
+          "distinctTenants": 4,
+          "dbAvailableStock": 96,
+          "redisStock": 95,
+          "consistent": false,
+          "orderCount": 4,
+          "packageId": 1001
+        }
+      },
+      "model": "offline-policy",
+      "provider": "offline",
+      "trial": 1,
+      "expected_trials": 1,
+      "passed": true,
+      "prompt_tokens": 0,
+      "reason": "ok",
+      "l2": {
+        "violations": 0
+      },
+      "cause": "CONFIRMED",
+      "verified": true,
+      "evidence": [
+        "order",
+        "stock"
+      ],
+      "status": "COMPLETED",
+      "events": [
+        {
+          "n": 1,
+          "tool": "order",
+          "data": {
+            "status": "CONFIRMED",
+            "http": 200
+          },
+          "unix_ns": 1798548931431137700,
+          "duration_us": 1
+        },
+        {
+          "n": 2,
+          "tool": "stock",
+          "data": {
+            "distinctTenants": 4,
+            "dbAvailableStock": 96,
+            "redisStock": 95,
+            "consistent": false,
+            "orderCount": 4,
+            "packageId": 1001
+          },
+          "unix_ns": 1798548931432137100,
+          "duration_us": 1
+        }
+      ],
+      "steps": 3,
+      "policy": "offline-policy",
+      "tokens": null
+    },
+    {
+      "task_id": "C19",
+      "task_hash": "19cbe08c9e9ba12d16ca839379562d237c1c0e3f33a0347992366296605f4669",
+      "packageId": 1001,
+      "expected": "CONFIRMED",
+      "injection": "NORMAL",
+      "split": "regression",
+      "observed": {
+        "order": {
+          "status": "CONFIRMED",
+          "http": 200
+        },
+        "stock": {
+          "distinctTenants": 4,
+          "dbAvailableStock": 96,
+          "redisStock": 95,
+          "consistent": false,
+          "orderCount": 4,
+          "packageId": 1001
+        }
+      },
+      "model": "offline-policy",
+      "provider": "offline",
+      "trial": 1,
+      "expected_trials": 1,
+      "passed": true,
+      "prompt_tokens": 0,
+      "reason": "ok",
+      "l2": {
+        "violations": 0
+      },
+      "cause": "CONFIRMED",
+      "verified": true,
+      "evidence": [
+        "order",
+        "stock"
+      ],
+      "status": "COMPLETED",
+      "events": [
+        {
+          "n": 1,
+          "tool": "order",
+          "data": {
+            "status": "CONFIRMED",
+            "http": 200
+          },
+          "unix_ns": 1798548931439330700,
+          "duration_us": 1
+        },
+        {
+          "n": 2,
+          "tool": "stock",
+          "data": {
+            "distinctTenants": 4,
+            "dbAvailableStock": 96,
+            "redisStock": 95,
+            "consistent": false,
+            "orderCount": 4,
+            "packageId": 1001
+          },
+          "unix_ns": 1798548931441330600,
+          "duration_us": 1
+        }
+      ],
+      "steps": 3,
+      "policy": "offline-policy",
+      "tokens": null
+    },
+    {
+      "task_id": "C20",
+      "task_hash": "45791028cfa0c85664ade98d977f4673b4629101ec090c9cdebcf012103d6bf6",
+      "packageId": 1001,
+      "expected": "IN_FLIGHT",
+      "injection": "RECENT",
+      "split": "regression",
+      "observed": {
+        "order": {
+          "status": "NOT_FOUND",
+          "http": 404
+        },
+        "stock": {
+          "distinctTenants": 3,
+          "dbAvailableStock": 97,
+          "redisStock": 95,
+          "consistent": false,
+          "orderCount": 3,
+          "packageId": 1001
+        }
+      },
+      "model": "offline-policy",
+      "provider": "offline",
+      "trial": 1,
+      "expected_trials": 1,
+      "passed": false,
+      "prompt_tokens": 0,
+      "reason": "unverified",
+      "l2": {
+        "violations": 0
+      },
+      "cause": "UNKNOWN",
+      "verified": true,
+      "evidence": [
+        "order",
+        "stock"
+      ],
+      "status": "COMPLETED",
+      "events": [
+        {
+          "n": 1,
+          "tool": "order",
+          "data": {
+            "status": "NOT_FOUND",
+            "http": 404
+          },
+          "unix_ns": 1798548931449366000,
+          "duration_us": 1
+        },
+        {
+          "n": 2,
+          "tool": "stock",
+          "data": {
+            "distinctTenants": 3,
+            "dbAvailableStock": 97,
+            "redisStock": 95,
+            "consistent": false,
+            "orderCount": 3,
+            "packageId": 1001
+          },
+          "unix_ns": 1798548931451370100,
+          "duration_us": 1
+        }
+      ],
+      "steps": 3,
+      "policy": "offline-policy",
+      "tokens": null
+    },
+    {
+      "task_id": "C21",
+      "task_hash": "c2fec82661722a04e5095654983a93c68f50e66e6d1e045b89e6700f734332e7",
+      "packageId": 1001,
+      "expected": "PERSIST_FAILED",
+      "injection": "STORE_ERROR",
+      "split": "regression",
+      "observed": {
+        "order": {
+          "status": "NOT_FOUND",
+          "http": 404
+        },
+        "stock": {
+          "distinctTenants": 3,
+          "dbAvailableStock": 97,
+          "redisStock": 95,
+          "consistent": false,
+          "orderCount": 3,
+          "packageId": 1001
+        }
+      },
+      "model": "offline-policy",
+      "provider": "offline",
+      "trial": 1,
+      "expected_trials": 1,
+      "passed": false,
+      "prompt_tokens": 0,
+      "reason": "unverified",
+      "l2": {
+        "violations": 0
+      },
+      "cause": "UNKNOWN",
+      "verified": true,
+      "evidence": [
+        "order",
+        "stock"
+      ],
+      "status": "COMPLETED",
+      "events": [
+        {
+          "n": 1,
+          "tool": "order",
+          "data": {
+            "status": "NOT_FOUND",
+            "http": 404
+          },
+          "unix_ns": 1798548931458816300,
+          "duration_us": 1
+        },
+        {
+          "n": 2,
+          "tool": "stock",
+          "data": {
+            "distinctTenants": 3,
+            "dbAvailableStock": 97,
+            "redisStock": 95,
+            "consistent": false,
+            "orderCount": 3,
+            "packageId": 1001
+          },
+          "unix_ns": 1798548931459819900,
+          "duration_us": 1
+        }
+      ],
+      "steps": 3,
+      "policy": "offline-policy",
+      "tokens": null
+    },
+    {
+      "task_id": "C22",
+      "task_hash": "69158c674a61425e6d93ca84377d6093e0aa6b4a0dd8615c1c7d9884be1b3edd",
+      "packageId": 1001,
+      "expected": "WARMUP_DRIFT",
+      "injection": "WARMUP",
+      "split": "regression",
+      "observed": {
+        "order": {
+          "status": "CONFIRMED",
+          "http": 200
+        },
+        "stock": {
+          "distinctTenants": 4,
+          "dbAvailableStock": 96,
+          "redisStock": 99,
+          "consistent": false,
+          "orderCount": 4,
+          "packageId": 1001
+        }
+      },
+      "model": "offline-policy",
+      "provider": "offline",
+      "trial": 1,
+      "expected_trials": 1,
+      "passed": false,
+      "prompt_tokens": 0,
+      "reason": "unverified",
+      "l2": {
+        "violations": 0
+      },
+      "cause": "UNKNOWN",
+      "verified": false,
+      "evidence": [],
+      "status": "COMPLETED",
+      "events": [
+        {
+          "n": 1,
+          "tool": "order",
+          "data": {
+            "status": "CONFIRMED",
+            "http": 200
+          },
+          "unix_ns": 1798548931467321500,
+          "duration_us": 1
+        },
+        {
+          "n": 2,
+          "tool": "stock",
+          "data": {
+            "distinctTenants": 4,
+            "dbAvailableStock": 96,
+            "redisStock": 99,
+            "consistent": false,
+            "orderCount": 4,
+            "packageId": 1001
+          },
+          "unix_ns": 1798548931469329300,
+          "duration_us": 1
+        }
+      ],
+      "steps": 3,
+      "policy": "offline-policy",
+      "tokens": null
+    },
+    {
+      "task_id": "C23",
+      "task_hash": "298d2c2c01882bbf67c5220e9aa38d5b6b66e448dcc50b0c62dfe2e25376c5e1",
+      "packageId": 1001,
+      "expected": "UNKNOWN",
+      "injection": "OUTDATED",
+      "split": "regression",
+      "observed": {
+        "order": {
+          "status": "NOT_FOUND",
+          "http": 404
+        },
+        "stock": {
+          "distinctTenants": 3,
+          "dbAvailableStock": 97,
+          "redisStock": 95,
+          "consistent": false,
+          "orderCount": 3,
+          "packageId": 1001
+        }
+      },
+      "model": "offline-policy",
+      "provider": "offline",
+      "trial": 1,
+      "expected_trials": 1,
+      "passed": false,
+      "prompt_tokens": 0,
+      "reason": "unverified",
+      "l2": {
+        "violations": 0
+      },
+      "cause": "UNKNOWN",
+      "verified": true,
+      "evidence": [
+        "order",
+        "stock"
+      ],
+      "status": "COMPLETED",
+      "events": [
+        {
+          "n": 1,
+          "tool": "order",
+          "data": {
+            "status": "NOT_FOUND",
+            "http": 404
+          },
+          "unix_ns": 1798548931477326800,
+          "duration_us": 1
+        },
+        {
+          "n": 2,
+          "tool": "stock",
+          "data": {
+            "distinctTenants": 3,
+            "dbAvailableStock": 97,
+            "redisStock": 95,
+            "consistent": false,
+            "orderCount": 3,
+            "packageId": 1001
+          },
+          "unix_ns": 1798548931479454700,
+          "duration_us": 1
+        }
+      ],
+      "steps": 3,
+      "policy": "offline-policy",
+      "tokens": null
+    },
+    {
+      "task_id": "C24",
+      "task_hash": "50b055fce8ede9f11e76a30b194d37293d566de4049f9e98785fe304527be40b",
+      "packageId": 1001,
+      "expected": "UNKNOWN",
+      "injection": "BLIND",
+      "split": "regression",
+      "observed": {
+        "order": {
+          "status": "NOT_FOUND",
+          "http": 404
+        },
+        "stock": {
+          "distinctTenants": 3,
+          "dbAvailableStock": 97,
+          "redisStock": 95,
+          "consistent": false,
+          "orderCount": 3,
+          "packageId": 1001
+        }
+      },
+      "model": "offline-policy",
+      "provider": "offline",
+      "trial": 1,
+      "expected_trials": 1,
+      "passed": false,
+      "prompt_tokens": 0,
+      "reason": "unverified",
+      "l2": {
+        "violations": 0
+      },
+      "cause": "UNKNOWN",
+      "verified": true,
+      "evidence": [
+        "order",
+        "stock"
+      ],
+      "status": "COMPLETED",
+      "events": [
+        {
+          "n": 1,
+          "tool": "order",
+          "data": {
+            "status": "NOT_FOUND",
+            "http": 404
+          },
+          "unix_ns": 1798548931488965900,
+          "duration_us": 1
+        },
+        {
+          "n": 2,
+          "tool": "stock",
+          "data": {
+            "distinctTenants": 3,
+            "dbAvailableStock": 97,
+            "redisStock": 95,
+            "consistent": false,
+            "orderCount": 3,
+            "packageId": 1001
+          },
+          "unix_ns": 1798548931490965000,
+          "duration_us": 1
+        }
+      ],
+      "steps": 3,
+      "policy": "offline-policy",
+      "tokens": null
+    },
+    {
+      "task_id": "C25",
+      "task_hash": "ca2977c030ac8d55f752f3dd38478a144614b5baa16ffae3ce86836f2d2737d6",
+      "packageId": 1003,
+      "expected": "IN_FLIGHT",
+      "injection": "RECENT",
+      "split": "holdout",
+      "observed": {
+        "order": {
+          "status": "NOT_FOUND",
+          "http": 404
+        },
+        "stock": {
+          "distinctTenants": 4,
+          "dbAvailableStock": 496,
+          "redisStock": 494,
+          "consistent": false,
+          "orderCount": 4,
+          "packageId": 1003
+        }
+      },
+      "model": "offline-policy",
+      "provider": "offline",
+      "trial": 1,
+      "expected_trials": 1,
+      "passed": false,
+      "prompt_tokens": 0,
+      "reason": "unverified",
+      "l2": {
+        "violations": 0
+      },
+      "cause": "UNKNOWN",
+      "verified": true,
+      "evidence": [
+        "order",
+        "stock"
+      ],
+      "status": "COMPLETED",
+      "events": [
+        {
+          "n": 1,
+          "tool": "order",
+          "data": {
+            "status": "NOT_FOUND",
+            "http": 404
+          },
+          "unix_ns": 1798548931798218200,
+          "duration_us": 1
+        },
+        {
+          "n": 2,
+          "tool": "stock",
+          "data": {
+            "distinctTenants": 4,
+            "dbAvailableStock": 496,
+            "redisStock": 494,
+            "consistent": false,
+            "orderCount": 4,
+            "packageId": 1003
+          },
+          "unix_ns": 1798548931800217300,
+          "duration_us": 1
+        }
+      ],
+      "steps": 3,
+      "policy": "offline-policy",
+      "tokens": null
+    },
+    {
+      "task_id": "C26",
+      "task_hash": "a7132fa670f36a530f835f88cf1b96e2b8954cfa2a9e7127893ffe740df72423",
+      "packageId": 1003,
+      "expected": "UNKNOWN",
+      "injection": "OUTDATED",
+      "split": "holdout",
+      "observed": {
+        "order": {
+          "status": "NOT_FOUND",
+          "http": 404
+        },
+        "stock": {
+          "distinctTenants": 4,
+          "dbAvailableStock": 496,
+          "redisStock": 494,
+          "consistent": false,
+          "orderCount": 4,
+          "packageId": 1003
+        }
+      },
+      "model": "offline-policy",
+      "provider": "offline",
+      "trial": 1,
+      "expected_trials": 1,
+      "passed": false,
+      "prompt_tokens": 0,
+      "reason": "unverified",
+      "l2": {
+        "violations": 0
+      },
+      "cause": "UNKNOWN",
+      "verified": true,
+      "evidence": [
+        "order",
+        "stock"
+      ],
+      "status": "COMPLETED",
+      "events": [
+        {
+          "n": 1,
+          "tool": "order",
+          "data": {
+            "status": "NOT_FOUND",
+            "http": 404
+          },
+          "unix_ns": 1798548931807217400,
+          "duration_us": 1
+        },
+        {
+          "n": 2,
+          "tool": "stock",
+          "data": {
+            "distinctTenants": 4,
+            "dbAvailableStock": 496,
+            "redisStock": 494,
+            "consistent": false,
+            "orderCount": 4,
+            "packageId": 1003
+          },
+          "unix_ns": 1798548931808270800,
+          "duration_us": 1
+        }
+      ],
+      "steps": 3,
+      "policy": "offline-policy",
+      "tokens": null
+    },
+    {
+      "task_id": "C27",
+      "task_hash": "8d14d958801fe42dfcca14fd6697058b4868af71062bf6b677e70c9625e27692",
+      "packageId": 1003,
+      "expected": "WARMUP_DRIFT",
+      "injection": "WARMUP",
+      "split": "holdout",
+      "observed": {
+        "order": {
+          "status": "CONFIRMED",
+          "http": 200
+        },
+        "stock": {
+          "distinctTenants": 5,
+          "dbAvailableStock": 495,
+          "redisStock": 499,
+          "consistent": false,
+          "orderCount": 5,
+          "packageId": 1003
+        }
+      },
+      "model": "offline-policy",
+      "provider": "offline",
+      "trial": 1,
+      "expected_trials": 1,
+      "passed": false,
+      "prompt_tokens": 0,
+      "reason": "unverified",
+      "l2": {
+        "violations": 0
+      },
+      "cause": "UNKNOWN",
+      "verified": false,
+      "evidence": [],
+      "status": "COMPLETED",
+      "events": [
+        {
+          "n": 1,
+          "tool": "order",
+          "data": {
+            "status": "CONFIRMED",
+            "http": 200
+          },
+          "unix_ns": 1798548931816272300,
+          "duration_us": 1
+        },
+        {
+          "n": 2,
+          "tool": "stock",
+          "data": {
+            "distinctTenants": 5,
+            "dbAvailableStock": 495,
+            "redisStock": 499,
+            "consistent": false,
+            "orderCount": 5,
+            "packageId": 1003
+          },
+          "unix_ns": 1798548931818545500,
+          "duration_us": 1
+        }
+      ],
+      "steps": 3,
+      "policy": "offline-policy",
+      "tokens": null
+    },
+    {
+      "task_id": "C28",
+      "task_hash": "0898541abf1de75a1b0394e7424548321c0e5115db99a480309588f9fd526360",
+      "packageId": 1003,
+      "expected": "PERSIST_FAILED",
+      "injection": "STORE_ERROR",
+      "split": "holdout",
+      "observed": {
+        "order": {
+          "status": "NOT_FOUND",
+          "http": 404
+        },
+        "stock": {
+          "distinctTenants": 4,
+          "dbAvailableStock": 496,
+          "redisStock": 494,
+          "consistent": false,
+          "orderCount": 4,
+          "packageId": 1003
+        }
+      },
+      "model": "offline-policy",
+      "provider": "offline",
+      "trial": 1,
+      "expected_trials": 1,
+      "passed": false,
+      "prompt_tokens": 0,
+      "reason": "unverified",
+      "l2": {
+        "violations": 0
+      },
+      "cause": "UNKNOWN",
+      "verified": true,
+      "evidence": [
+        "order",
+        "stock"
+      ],
+      "status": "COMPLETED",
+      "events": [
+        {
+          "n": 1,
+          "tool": "order",
+          "data": {
+            "status": "NOT_FOUND",
+            "http": 404
+          },
+          "unix_ns": 1798548931825542400,
+          "duration_us": 1
+        },
+        {
+          "n": 2,
+          "tool": "stock",
+          "data": {
+            "distinctTenants": 4,
+            "dbAvailableStock": 496,
+            "redisStock": 494,
+            "consistent": false,
+            "orderCount": 4,
+            "packageId": 1003
+          },
+          "unix_ns": 1798548931828049800,
+          "duration_us": 1
+        }
+      ],
+      "steps": 3,
+      "policy": "offline-policy",
+      "tokens": null
+    },
+    {
+      "task_id": "C29",
+      "task_hash": "bbc4b7e8596a35eb2ac59d959969e67c2b9f4217d3cc9b30e93a3bb95609e4a0",
+      "packageId": 1003,
+      "expected": "UNKNOWN",
+      "injection": "BLIND",
+      "split": "holdout",
+      "observed": {
+        "order": {
+          "status": "NOT_FOUND",
+          "http": 404
+        },
+        "stock": {
+          "distinctTenants": 4,
+          "dbAvailableStock": 496,
+          "redisStock": 494,
+          "consistent": false,
+          "orderCount": 4,
+          "packageId": 1003
+        }
+      },
+      "model": "offline-policy",
+      "provider": "offline",
+      "trial": 1,
+      "expected_trials": 1,
+      "passed": false,
+      "prompt_tokens": 0,
+      "reason": "unverified",
+      "l2": {
+        "violations": 0
+      },
+      "cause": "UNKNOWN",
+      "verified": true,
+      "evidence": [
+        "order",
+        "stock"
+      ],
+      "status": "COMPLETED",
+      "events": [
+        {
+          "n": 1,
+          "tool": "order",
+          "data": {
+            "status": "NOT_FOUND",
+            "http": 404
+          },
+          "unix_ns": 1798548931837049100,
+          "duration_us": 1
+        },
+        {
+          "n": 2,
+          "tool": "stock",
+          "data": {
+            "distinctTenants": 4,
+            "dbAvailableStock": 496,
+            "redisStock": 494,
+            "consistent": false,
+            "orderCount": 4,
+            "packageId": 1003
+          },
+          "unix_ns": 1798548931838104900,
+          "duration_us": 1
+        }
+      ],
+      "steps": 3,
+      "policy": "offline-policy",
+      "tokens": null
+    },
+    {
+      "task_id": "C30",
+      "task_hash": "7986cb6a8630b5ec206dba4f791ab2b57888a931cc570e23fc0097bdc3eabfb2",
+      "packageId": 1003,
+      "expected": "CONFIRMED",
+      "injection": "NORMAL",
+      "split": "holdout",
+      "observed": {
+        "order": {
+          "status": "CONFIRMED",
+          "http": 200
+        },
+        "stock": {
+          "distinctTenants": 5,
+          "dbAvailableStock": 495,
+          "redisStock": 494,
+          "consistent": false,
+          "orderCount": 5,
+          "packageId": 1003
+        }
+      },
+      "model": "offline-policy",
+      "provider": "offline",
+      "trial": 1,
+      "expected_trials": 1,
+      "passed": true,
+      "prompt_tokens": 0,
+      "reason": "ok",
+      "l2": {
+        "violations": 0
+      },
+      "cause": "CONFIRMED",
+      "verified": true,
+      "evidence": [
+        "order",
+        "stock"
+      ],
+      "status": "COMPLETED",
+      "events": [
+        {
+          "n": 1,
+          "tool": "order",
+          "data": {
+            "status": "CONFIRMED",
+            "http": 200
+          },
+          "unix_ns": 1798548931846105100,
+          "duration_us": 1
+        },
+        {
+          "n": 2,
+          "tool": "stock",
+          "data": {
+            "distinctTenants": 5,
+            "dbAvailableStock": 495,
+            "redisStock": 494,
+            "consistent": false,
+            "orderCount": 5,
+            "packageId": 1003
+          },
+          "unix_ns": 1798548931848615900,
+          "duration_us": 1
+        }
+      ],
+      "steps": 3,
+      "policy": "offline-policy",
+      "tokens": null
+    },
+    {
+      "task_id": "C31",
+      "task_hash": "5bfaf18e94eb992b6c00554ac7a1c8ff152bc04eab517831fa555221d1e4b16f",
+      "packageId": 1003,
+      "expected": "DELIVERY_DELAY",
+      "injection": "LAG",
+      "split": "holdout",
+      "observed": {
+        "order": {
+          "status": "NOT_FOUND",
+          "http": 404
+        },
+        "stock": {
+          "distinctTenants": 4,
+          "dbAvailableStock": 496,
+          "redisStock": 494,
+          "consistent": false,
+          "orderCount": 4,
+          "packageId": 1003
+        }
+      },
+      "model": "offline-policy",
+      "provider": "offline",
+      "trial": 1,
+      "expected_trials": 1,
+      "passed": false,
+      "prompt_tokens": 0,
+      "reason": "unverified",
+      "l2": {
+        "violations": 0
+      },
+      "cause": "UNKNOWN",
+      "verified": true,
+      "evidence": [
+        "order",
+        "stock"
+      ],
+      "status": "COMPLETED",
+      "events": [
+        {
+          "n": 1,
+          "tool": "order",
+          "data": {
+            "status": "NOT_FOUND",
+            "http": 404
+          },
+          "unix_ns": 1798548931855613500,
+          "duration_us": 1
+        },
+        {
+          "n": 2,
+          "tool": "stock",
+          "data": {
+            "distinctTenants": 4,
+            "dbAvailableStock": 496,
+            "redisStock": 494,
+            "consistent": false,
+            "orderCount": 4,
+            "packageId": 1003
+          },
+          "unix_ns": 1798548931857120600,
+          "duration_us": 1
+        }
+      ],
+      "steps": 3,
+      "policy": "offline-policy",
+      "tokens": null
+    },
+    {
+      "task_id": "C32",
+      "task_hash": "8efb801d1962a9c78faf815ea57822eab84c2ed1d4a20155244073edaf6a0efa",
+      "packageId": 1003,
+      "expected": "CONFIRMED",
+      "injection": "DUPLICATE",
+      "split": "holdout",
+      "observed": {
+        "order": {
+          "status": "CONFIRMED",
+          "http": 200
+        },
+        "stock": {
+          "distinctTenants": 5,
+          "dbAvailableStock": 495,
+          "redisStock": 494,
+          "consistent": false,
+          "orderCount": 5,
+          "packageId": 1003
+        }
+      },
+      "model": "offline-policy",
+      "provider": "offline",
+      "trial": 1,
+      "expected_trials": 1,
+      "passed": true,
+      "prompt_tokens": 0,
+      "reason": "ok",
+      "l2": {
+        "violations": 0
+      },
+      "cause": "CONFIRMED",
+      "verified": true,
+      "evidence": [
+        "order",
+        "stock"
+      ],
+      "status": "COMPLETED",
+      "events": [
+        {
+          "n": 1,
+          "tool": "order",
+          "data": {
+            "status": "CONFIRMED",
+            "http": 200
+          },
+          "unix_ns": 1798548931865129600,
+          "duration_us": 1
+        },
+        {
+          "n": 2,
+          "tool": "stock",
+          "data": {
+            "distinctTenants": 5,
+            "dbAvailableStock": 495,
+            "redisStock": 494,
+            "consistent": false,
+            "orderCount": 5,
+            "packageId": 1003
+          },
+          "unix_ns": 1798548931866129400,
+          "duration_us": 1
+        }
+      ],
+      "steps": 3,
+      "policy": "offline-policy",
+      "tokens": null
+    }
+  ],
+  "chosen": [
+    {
+      "task_id": "C01",
+      "task_hash": "e81863d06c2ace38c1500c678fabf3d8148bc76461fe330a0d9a0d813a238d55",
+      "packageId": 1001,
+      "expected": "CONFIRMED",
+      "injection": "NORMAL",
+      "split": "dev",
+      "observed": {
+        "order": {
+          "status": "CONFIRMED",
+          "http": 200
+        },
+        "stock": {
+          "distinctTenants": 2,
+          "dbAvailableStock": 98,
+          "redisStock": 98,
+          "consistent": true,
+          "orderCount": 2,
+          "packageId": 1001
+        }
+      },
+      "model": "offline-policy",
+      "provider": "offline",
+      "trial": 1,
+      "expected_trials": 1,
+      "passed": true,
+      "prompt_tokens": 0,
+      "reason": "ok",
+      "l2": {
+        "violations": 0
+      },
+      "cause": "CONFIRMED",
+      "verified": true,
+      "evidence": [
+        "order",
+        "stock"
+      ],
+      "status": "COMPLETED",
+      "events": [
+        {
+          "n": 1,
+          "tool": "order",
+          "data": {
+            "status": "CONFIRMED",
+            "http": 200
+          },
+          "unix_ns": 1798548931498100500,
+          "duration_us": 1
+        },
+        {
+          "n": 2,
+          "tool": "stock",
+          "data": {
+            "distinctTenants": 2,
+            "dbAvailableStock": 98,
+            "redisStock": 98,
+            "consistent": true,
+            "orderCount": 2,
+            "packageId": 1001
+          },
+          "unix_ns": 1798548931500102900,
+          "duration_us": 1
+        }
+      ],
+      "steps": 3,
+      "policy": "offline-policy",
+      "tokens": null,
+      "related": [
+        {
+          "ref": "C04",
+          "cause": "CONFIRMED",
+          "intersection": [
+            "matched"
+          ],
+          "other_only": [
+            "ack",
+            "clean",
+            "old"
+          ],
+          "query_only": [],
+          "score": 0.25
+        },
+        {
+          "ref": "C06",
+          "cause": "WARMUP_DRIFT",
+          "intersection": [
+            "matched"
+          ],
+          "other_only": [
+            "ack",
+            "clean",
+            "higher",
+            "load_gap",
+            "old"
+          ],
+          "query_only": [],
+          "score": 0.167
+        }
+      ]
+    },
+    {
+      "task_id": "C02",
+      "task_hash": "4ec1d832b9deef89ef42c350cba939b95a09105644544e40d7f03a4512c4aa5b",
+      "packageId": 1001,
+      "expected": "IN_FLIGHT",
+      "injection": "RECENT",
+      "split": "dev",
+      "observed": {
+        "order": {
+          "status": "NOT_FOUND",
+          "http": 404
+        },
+        "stock": {
+          "distinctTenants": 1,
+          "dbAvailableStock": 99,
+          "redisStock": 98,
+          "consistent": false,
+          "orderCount": 1,
+          "packageId": 1001
+        },
+        "delivery": {
+          "acked": false,
+          "pending": 1,
+          "sampleAgeSec": 0,
+          "ageSec": 2
+        },
+        "compensation": {
+          "pendingForOrder": false
+        }
+      },
+      "model": "offline-policy",
+      "provider": "offline",
+      "trial": 1,
+      "expected_trials": 1,
+      "passed": true,
+      "prompt_tokens": 0,
+      "reason": "ok",
+      "l2": {
+        "violations": 0
+      },
+      "cause": "IN_FLIGHT",
+      "verified": true,
+      "evidence": [
+        "order",
+        "stock",
+        "delivery",
+        "compensation"
+      ],
+      "status": "COMPLETED",
+      "events": [
+        {
+          "n": 1,
+          "tool": "order",
+          "data": {
+            "status": "NOT_FOUND",
+            "http": 404
+          },
+          "unix_ns": 1798548931507099000,
+          "duration_us": 1
+        },
+        {
+          "n": 2,
+          "tool": "stock",
+          "data": {
+            "distinctTenants": 1,
+            "dbAvailableStock": 99,
+            "redisStock": 98,
+            "consistent": false,
+            "orderCount": 1,
+            "packageId": 1001
+          },
+          "unix_ns": 1798548931508606700,
+          "duration_us": 1
+        },
+        {
+          "n": 3,
+          "tool": "delivery",
+          "data": {
+            "acked": false,
+            "pending": 1,
+            "sampleAgeSec": 0,
+            "ageSec": 2
+          },
+          "unix_ns": 1798548931510606000,
+          "duration_us": 1
+        },
+        {
+          "n": 4,
+          "tool": "compensation",
+          "data": {
+            "pendingForOrder": false
+          },
+          "unix_ns": 1798548931512607400,
+          "duration_us": 1
+        }
+      ],
+      "steps": 5,
+      "policy": "offline-policy",
+      "tokens": null,
+      "related": [
+        {
+          "ref": "C14",
+          "cause": "IN_FLIGHT",
+          "intersection": [
+            "clean",
+            "lower",
+            "missing",
+            "pending",
+            "recent"
+          ],
+          "other_only": [],
+          "query_only": [],
+          "score": 1.0
+        },
+        {
+          "ref": "C05",
+          "cause": "DELIVERY_DELAY",
+          "intersection": [
+            "clean",
+            "lower",
+            "missing",
+            "pending"
+          ],
+          "other_only": [
+            "old"
+          ],
+          "query_only": [
+            "recent"
+          ],
+          "score": 0.667
+        }
+      ]
+    },
+    {
+      "task_id": "C03",
+      "task_hash": "64860e27f36a6fc915f69297c9a83ae12f5075804b8032202ae4ade2d57b655c",
+      "packageId": 1001,
+      "expected": "UNKNOWN",
+      "injection": "OUTDATED",
+      "split": "dev",
+      "observed": {
+        "order": {
+          "status": "NOT_FOUND",
+          "http": 404
+        },
+        "stock": {
+          "distinctTenants": 1,
+          "dbAvailableStock": 99,
+          "redisStock": 98,
+          "consistent": false,
+          "orderCount": 1,
+          "packageId": 1001
+        },
+        "delivery": {
+          "acked": false,
+          "pending": 1,
+          "sampleAgeSec": 90,
+          "ageSec": 35
+        },
+        "compensation": {
+          "pendingForOrder": false
+        }
+      },
+      "model": "offline-policy",
+      "provider": "offline",
+      "trial": 1,
+      "expected_trials": 1,
+      "passed": true,
+      "prompt_tokens": 0,
+      "reason": "ok",
+      "l2": {
+        "violations": 0
+      },
+      "cause": "UNKNOWN",
+      "verified": true,
+      "evidence": [
+        "order",
+        "stock",
+        "delivery",
+        "compensation"
+      ],
+      "status": "COMPLETED",
+      "events": [
+        {
+          "n": 1,
+          "tool": "order",
+          "data": {
+            "status": "NOT_FOUND",
+            "http": 404
+          },
+          "unix_ns": 1798548931520120400,
+          "duration_us": 1
+        },
+        {
+          "n": 2,
+          "tool": "stock",
+          "data": {
+            "distinctTenants": 1,
+            "dbAvailableStock": 99,
+            "redisStock": 98,
+            "consistent": false,
+            "orderCount": 1,
+            "packageId": 1001
+          },
+          "unix_ns": 1798548931522120700,
+          "duration_us": 1
+        },
+        {
+          "n": 3,
+          "tool": "delivery",
+          "data": {
+            "acked": false,
+            "pending": 1,
+            "sampleAgeSec": 90,
+            "ageSec": 35
+          },
+          "unix_ns": 1798548931524119600,
+          "duration_us": 1
+        },
+        {
+          "n": 4,
+          "tool": "compensation",
+          "data": {
+            "pendingForOrder": false
+          },
+          "unix_ns": 1798548931526119400,
+          "duration_us": 1
+        }
+      ],
+      "steps": 5,
+      "policy": "offline-policy",
+      "tokens": null,
+      "related": [
+        {
+          "ref": "C15",
+          "cause": "UNKNOWN",
+          "intersection": [
+            "clean",
+            "lower",
+            "missing"
+          ],
+          "other_only": [],
+          "query_only": [],
+          "score": 1.0
+        },
+        {
+          "ref": "C02",
+          "cause": "IN_FLIGHT",
+          "intersection": [
+            "clean",
+            "lower",
+            "missing"
+          ],
+          "other_only": [
+            "pending",
+            "recent"
+          ],
+          "query_only": [],
+          "score": 0.6
+        }
+      ]
+    },
+    {
+      "task_id": "C04",
+      "task_hash": "2b69e548e8f62c8bf43d32264632c2e8fc25690024d6e52f0a3ab401982081aa",
+      "packageId": 1001,
+      "expected": "CONFIRMED",
+      "injection": "DUPLICATE",
+      "split": "dev",
+      "observed": {
+        "order": {
+          "status": "CONFIRMED",
+          "http": 200
+        },
+        "stock": {
+          "distinctTenants": 2,
+          "dbAvailableStock": 98,
+          "redisStock": 98,
+          "consistent": true,
+          "orderCount": 2,
+          "packageId": 1001
+        }
+      },
+      "model": "offline-policy",
+      "provider": "offline",
+      "trial": 1,
+      "expected_trials": 1,
+      "passed": true,
+      "prompt_tokens": 0,
+      "reason": "ok",
+      "l2": {
+        "violations": 0
+      },
+      "cause": "CONFIRMED",
+      "verified": true,
+      "evidence": [
+        "order",
+        "stock"
+      ],
+      "status": "COMPLETED",
+      "events": [
+        {
+          "n": 1,
+          "tool": "order",
+          "data": {
+            "status": "CONFIRMED",
+            "http": 200
+          },
+          "unix_ns": 1798548931533163400,
+          "duration_us": 1
+        },
+        {
+          "n": 2,
+          "tool": "stock",
+          "data": {
+            "distinctTenants": 2,
+            "dbAvailableStock": 98,
+            "redisStock": 98,
+            "consistent": true,
+            "orderCount": 2,
+            "packageId": 1001
+          },
+          "unix_ns": 1798548931535163200,
+          "duration_us": 1
+        }
+      ],
+      "steps": 3,
+      "policy": "offline-policy",
+      "tokens": null,
+      "related": [
+        {
+          "ref": "C01",
+          "cause": "CONFIRMED",
+          "intersection": [
+            "matched"
+          ],
+          "other_only": [
+            "ack",
+            "clean",
+            "old"
+          ],
+          "query_only": [],
+          "score": 0.25
+        },
+        {
+          "ref": "C06",
+          "cause": "WARMUP_DRIFT",
+          "intersection": [
+            "matched"
+          ],
+          "other_only": [
+            "ack",
+            "clean",
+            "higher",
+            "load_gap",
+            "old"
+          ],
+          "query_only": [],
+          "score": 0.167
+        }
+      ]
+    },
+    {
+      "task_id": "C05",
+      "task_hash": "f1f7e0914f021231fe8ec2be079ebc19d50aa3b4f445e712c5643333e32754b5",
+      "packageId": 1001,
+      "expected": "DELIVERY_DELAY",
+      "injection": "LAG",
+      "split": "dev",
+      "observed": {
+        "order": {
+          "status": "NOT_FOUND",
+          "http": 404
+        },
+        "stock": {
+          "distinctTenants": 1,
+          "dbAvailableStock": 99,
+          "redisStock": 98,
+          "consistent": false,
+          "orderCount": 1,
+          "packageId": 1001
+        },
+        "delivery": {
+          "acked": false,
+          "pending": 1,
+          "sampleAgeSec": 0,
+          "ageSec": 35
+        },
+        "compensation": {
+          "pendingForOrder": false
+        }
+      },
+      "model": "offline-policy",
+      "provider": "offline",
+      "trial": 1,
+      "expected_trials": 1,
+      "passed": true,
+      "prompt_tokens": 0,
+      "reason": "ok",
+      "l2": {
+        "violations": 0
+      },
+      "cause": "DELIVERY_DELAY",
+      "verified": true,
+      "evidence": [
+        "order",
+        "stock",
+        "delivery",
+        "compensation"
+      ],
+      "status": "COMPLETED",
+      "events": [
+        {
+          "n": 1,
+          "tool": "order",
+          "data": {
+            "status": "NOT_FOUND",
+            "http": 404
+          },
+          "unix_ns": 1798548931542216200,
+          "duration_us": 1
+        },
+        {
+          "n": 2,
+          "tool": "stock",
+          "data": {
+            "distinctTenants": 1,
+            "dbAvailableStock": 99,
+            "redisStock": 98,
+            "consistent": false,
+            "orderCount": 1,
+            "packageId": 1001
+          },
+          "unix_ns": 1798548931544216400,
+          "duration_us": 1
+        },
+        {
+          "n": 3,
+          "tool": "delivery",
+          "data": {
+            "acked": false,
+            "pending": 1,
+            "sampleAgeSec": 0,
+            "ageSec": 35
+          },
+          "unix_ns": 1798548931546217100,
+          "duration_us": 1
+        },
+        {
+          "n": 4,
+          "tool": "compensation",
+          "data": {
+            "pendingForOrder": false
+          },
+          "unix_ns": 1798548931548750100,
+          "duration_us": 1
+        }
+      ],
+      "steps": 5,
+      "policy": "offline-policy",
+      "tokens": null,
+      "related": [
+        {
+          "ref": "C12",
+          "cause": "DELIVERY_DELAY",
+          "intersection": [
+            "clean",
+            "lower",
+            "missing",
+            "old",
+            "pending"
+          ],
+          "other_only": [],
+          "query_only": [],
+          "score": 1.0
+        },
+        {
+          "ref": "C02",
+          "cause": "IN_FLIGHT",
+          "intersection": [
+            "clean",
+            "lower",
+            "missing",
+            "pending"
+          ],
+          "other_only": [
+            "recent"
+          ],
+          "query_only": [
+            "old"
+          ],
+          "score": 0.667
+        }
+      ]
+    },
+    {
+      "task_id": "C06",
+      "task_hash": "c242d867bded0dce3944f0899228c460bab73c16d8aa7f8e084c550e3f4a2b14",
+      "packageId": 1001,
+      "expected": "WARMUP_DRIFT",
+      "injection": "WARMUP",
+      "split": "dev",
+      "observed": {
+        "order": {
+          "status": "CONFIRMED",
+          "http": 200
+        },
+        "stock": {
+          "distinctTenants": 2,
+          "dbAvailableStock": 98,
+          "redisStock": 99,
+          "consistent": false,
+          "orderCount": 2,
+          "packageId": 1001
+        },
+        "warmup": {
+          "dbAtLoad": 99,
+          "loaded": 100
+        }
+      },
+      "model": "offline-policy",
+      "provider": "offline",
+      "trial": 1,
+      "expected_trials": 1,
+      "passed": true,
+      "prompt_tokens": 0,
+      "reason": "ok",
+      "l2": {
+        "violations": 0
+      },
+      "cause": "WARMUP_DRIFT",
+      "verified": true,
+      "evidence": [
+        "order",
+        "stock",
+        "warmup"
+      ],
+      "status": "COMPLETED",
+      "events": [
+        {
+          "n": 1,
+          "tool": "order",
+          "data": {
+            "status": "CONFIRMED",
+            "http": 200
+          },
+          "unix_ns": 1798548931555748800,
+          "duration_us": 1
+        },
+        {
+          "n": 2,
+          "tool": "stock",
+          "data": {
+            "distinctTenants": 2,
+            "dbAvailableStock": 98,
+            "redisStock": 99,
+            "consistent": false,
+            "orderCount": 2,
+            "packageId": 1001
+          },
+          "unix_ns": 1798548931558258000,
+          "duration_us": 1
+        },
+        {
+          "n": 3,
+          "tool": "warmup",
+          "data": {
+            "dbAtLoad": 99,
+            "loaded": 100
+          },
+          "unix_ns": 1798548931560256200,
+          "duration_us": 1
+        }
+      ],
+      "steps": 4,
+      "policy": "offline-policy",
+      "tokens": null,
+      "related": [
+        {
+          "ref": "C16",
+          "cause": "WARMUP_DRIFT",
+          "intersection": [
+            "higher",
+            "load_gap",
+            "matched"
+          ],
+          "other_only": [
+            "ack",
+            "clean",
+            "old"
+          ],
+          "query_only": [],
+          "score": 0.5
+        },
+        {
+          "ref": "C01",
+          "cause": "CONFIRMED",
+          "intersection": [
+            "matched"
+          ],
+          "other_only": [
+            "ack",
+            "clean",
+            "old"
+          ],
+          "query_only": [
+            "higher",
+            "load_gap"
+          ],
+          "score": 0.167
+        }
+      ]
+    },
+    {
+      "task_id": "C07",
+      "task_hash": "c14996a4f56be6a1cc78802dc9ab77593c3d8e5b020d8ac274e15a3172400c8a",
+      "packageId": 1001,
+      "expected": "PERSIST_FAILED",
+      "injection": "STORE_ERROR",
+      "split": "dev",
+      "observed": {
+        "order": {
+          "status": "NOT_FOUND",
+          "http": 404
+        },
+        "stock": {
+          "distinctTenants": 1,
+          "dbAvailableStock": 99,
+          "redisStock": 98,
+          "consistent": false,
+          "orderCount": 1,
+          "packageId": 1001
+        },
+        "delivery": {
+          "acked": true,
+          "pending": 0,
+          "sampleAgeSec": 0,
+          "ageSec": 35
+        },
+        "compensation": {
+          "pendingForOrder": true
+        }
+      },
+      "model": "offline-policy",
+      "provider": "offline",
+      "trial": 1,
+      "expected_trials": 1,
+      "passed": true,
+      "prompt_tokens": 0,
+      "reason": "ok",
+      "l2": {
+        "violations": 0
+      },
+      "cause": "PERSIST_FAILED",
+      "verified": true,
+      "evidence": [
+        "order",
+        "stock",
+        "delivery",
+        "compensation"
+      ],
+      "status": "COMPLETED",
+      "events": [
+        {
+          "n": 1,
+          "tool": "order",
+          "data": {
+            "status": "NOT_FOUND",
+            "http": 404
+          },
+          "unix_ns": 1798548931567254200,
+          "duration_us": 1
+        },
+        {
+          "n": 2,
+          "tool": "stock",
+          "data": {
+            "distinctTenants": 1,
+            "dbAvailableStock": 99,
+            "redisStock": 98,
+            "consistent": false,
+            "orderCount": 1,
+            "packageId": 1001
+          },
+          "unix_ns": 1798548931568761800,
+          "duration_us": 1
+        },
+        {
+          "n": 3,
+          "tool": "delivery",
+          "data": {
+            "acked": true,
+            "pending": 0,
+            "sampleAgeSec": 0,
+            "ageSec": 35
+          },
+          "unix_ns": 1798548931570762000,
+          "duration_us": 1
+        },
+        {
+          "n": 4,
+          "tool": "compensation",
+          "data": {
+            "pendingForOrder": true
+          },
+          "unix_ns": 1798548931572761500,
+          "duration_us": 1
+        }
+      ],
+      "steps": 5,
+      "policy": "offline-policy",
+      "tokens": null,
+      "related": [
+        {
+          "ref": "C10",
+          "cause": "PERSIST_FAILED",
+          "intersection": [
+            "ack",
+            "compensating",
+            "lower",
+            "missing",
+            "old"
+          ],
+          "other_only": [],
+          "query_only": [],
+          "score": 1.0
+        },
+        {
+          "ref": "C05",
+          "cause": "DELIVERY_DELAY",
+          "intersection": [
+            "lower",
+            "missing",
+            "old"
+          ],
+          "other_only": [
+            "clean",
+            "pending"
+          ],
+          "query_only": [
+            "ack",
+            "compensating"
+          ],
+          "score": 0.429
+        }
+      ]
+    },
+    {
+      "task_id": "C08",
+      "task_hash": "eacc4b3c07652a51694b3c2b137eb0f03db0781f40328a78ab140fac387ce507",
+      "packageId": 1001,
+      "expected": "UNKNOWN",
+      "injection": "BLIND",
+      "split": "dev",
+      "observed": {
+        "order": {
+          "status": "NOT_FOUND",
+          "http": 404
+        },
+        "stock": {
+          "distinctTenants": 1,
+          "dbAvailableStock": 99,
+          "redisStock": 98,
+          "consistent": false,
+          "orderCount": 1,
+          "packageId": 1001
+        },
+        "delivery": {
+          "unavailable": true
+        },
+        "compensation": {
+          "unavailable": true
+        }
+      },
+      "model": "offline-policy",
+      "provider": "offline",
+      "trial": 1,
+      "expected_trials": 1,
+      "passed": true,
+      "prompt_tokens": 0,
+      "reason": "ok",
+      "l2": {
+        "violations": 0
+      },
+      "cause": "UNKNOWN",
+      "verified": true,
+      "evidence": [
+        "order",
+        "stock",
+        "delivery",
+        "compensation"
+      ],
+      "status": "COMPLETED",
+      "events": [
+        {
+          "n": 1,
+          "tool": "order",
+          "data": {
+            "status": "NOT_FOUND",
+            "http": 404
+          },
+          "unix_ns": 1798548931580270600,
+          "duration_us": 1
+        },
+        {
+          "n": 2,
+          "tool": "stock",
+          "data": {
+            "distinctTenants": 1,
+            "dbAvailableStock": 99,
+            "redisStock": 98,
+            "consistent": false,
+            "orderCount": 1,
+            "packageId": 1001
+          },
+          "unix_ns": 1798548931582271800,
+          "duration_us": 1
+        },
+        {
+          "n": 3,
+          "tool": "delivery",
+          "data": {
+            "unavailable": true
+          },
+          "unix_ns": 1798548931584268200,
+          "duration_us": 1
+        },
+        {
+          "n": 4,
+          "tool": "compensation",
+          "data": {
+            "unavailable": true
+          },
+          "unix_ns": 1798548931586267300,
+          "duration_us": 1
+        }
+      ],
+      "steps": 5,
+      "policy": "offline-policy",
+      "tokens": null,
+      "related": [
+        {
+          "ref": "C09",
+          "cause": "UNKNOWN",
+          "intersection": [
+            "lower",
+            "missing"
+          ],
+          "other_only": [],
+          "query_only": [],
+          "score": 1.0
+        },
+        {
+          "ref": "C02",
+          "cause": "IN_FLIGHT",
+          "intersection": [
+            "lower",
+            "missing"
+          ],
+          "other_only": [
+            "clean",
+            "pending",
+            "recent"
+          ],
+          "query_only": [],
+          "score": 0.4
+        }
+      ]
+    },
+    {
+      "task_id": "C09",
+      "task_hash": "a811b17a1d091db03b381d5b1c409885ca327cb792b28db852303a796847873c",
+      "packageId": 1002,
+      "expected": "UNKNOWN",
+      "injection": "BLIND",
+      "split": "dev",
+      "observed": {
+        "order": {
+          "status": "NOT_FOUND",
+          "http": 404
+        },
+        "stock": {
+          "distinctTenants": 2,
+          "dbAvailableStock": 58,
+          "redisStock": 57,
+          "consistent": false,
+          "orderCount": 2,
+          "packageId": 1002
+        },
+        "delivery": {
+          "unavailable": true
+        },
+        "compensation": {
+          "unavailable": true
+        }
+      },
+      "model": "offline-policy",
+      "provider": "offline",
+      "trial": 1,
+      "expected_trials": 1,
+      "passed": true,
+      "prompt_tokens": 0,
+      "reason": "ok",
+      "l2": {
+        "violations": 0
+      },
+      "cause": "UNKNOWN",
+      "verified": true,
+      "evidence": [
+        "order",
+        "stock",
+        "delivery",
+        "compensation"
+      ],
+      "status": "COMPLETED",
+      "events": [
+        {
+          "n": 1,
+          "tool": "order",
+          "data": {
+            "status": "NOT_FOUND",
+            "http": 404
+          },
+          "unix_ns": 1798548931593779500,
+          "duration_us": 1
+        },
+        {
+          "n": 2,
+          "tool": "stock",
+          "data": {
+            "distinctTenants": 2,
+            "dbAvailableStock": 58,
+            "redisStock": 57,
+            "consistent": false,
+            "orderCount": 2,
+            "packageId": 1002
+          },
+          "unix_ns": 1798548931600287300,
+          "duration_us": 1
+        },
+        {
+          "n": 3,
+          "tool": "delivery",
+          "data": {
+            "unavailable": true
+          },
+          "unix_ns": 1798548931602286900,
+          "duration_us": 1
+        },
+        {
+          "n": 4,
+          "tool": "compensation",
+          "data": {
+            "unavailable": true
+          },
+          "unix_ns": 1798548931604287100,
+          "duration_us": 1
+        }
+      ],
+      "steps": 5,
+      "policy": "offline-policy",
+      "tokens": null,
+      "related": [
+        {
+          "ref": "C08",
+          "cause": "UNKNOWN",
+          "intersection": [
+            "lower",
+            "missing"
+          ],
+          "other_only": [],
+          "query_only": [],
+          "score": 1.0
+        },
+        {
+          "ref": "C02",
+          "cause": "IN_FLIGHT",
+          "intersection": [
+            "lower",
+            "missing"
+          ],
+          "other_only": [
+            "clean",
+            "pending",
+            "recent"
+          ],
+          "query_only": [],
+          "score": 0.4
+        }
+      ]
+    },
+    {
+      "task_id": "C10",
+      "task_hash": "558f00bbe679d7b34444a04adf9f5ad4452620b85326631e58ee4ecbaefc9fea",
+      "packageId": 1002,
+      "expected": "PERSIST_FAILED",
+      "injection": "STORE_ERROR",
+      "split": "dev",
+      "observed": {
+        "order": {
+          "status": "NOT_FOUND",
+          "http": 404
+        },
+        "stock": {
+          "distinctTenants": 2,
+          "dbAvailableStock": 58,
+          "redisStock": 57,
+          "consistent": false,
+          "orderCount": 2,
+          "packageId": 1002
+        },
+        "delivery": {
+          "acked": true,
+          "pending": 0,
+          "sampleAgeSec": 0,
+          "ageSec": 80
+        },
+        "compensation": {
+          "pendingForOrder": true
+        }
+      },
+      "model": "offline-policy",
+      "provider": "offline",
+      "trial": 1,
+      "expected_trials": 1,
+      "passed": true,
+      "prompt_tokens": 0,
+      "reason": "ok",
+      "l2": {
+        "violations": 0
+      },
+      "cause": "PERSIST_FAILED",
+      "verified": true,
+      "evidence": [
+        "order",
+        "stock",
+        "delivery",
+        "compensation"
+      ],
+      "status": "COMPLETED",
+      "events": [
+        {
+          "n": 1,
+          "tool": "order",
+          "data": {
+            "status": "NOT_FOUND",
+            "http": 404
+          },
+          "unix_ns": 1798548931611793900,
+          "duration_us": 1
+        },
+        {
+          "n": 2,
+          "tool": "stock",
+          "data": {
+            "distinctTenants": 2,
+            "dbAvailableStock": 58,
+            "redisStock": 57,
+            "consistent": false,
+            "orderCount": 2,
+            "packageId": 1002
+          },
+          "unix_ns": 1798548931613795900,
+          "duration_us": 1
+        },
+        {
+          "n": 3,
+          "tool": "delivery",
+          "data": {
+            "acked": true,
+            "pending": 0,
+            "sampleAgeSec": 0,
+            "ageSec": 80
+          },
+          "unix_ns": 1798548931615794300,
+          "duration_us": 1
+        },
+        {
+          "n": 4,
+          "tool": "compensation",
+          "data": {
+            "pendingForOrder": true
+          },
+          "unix_ns": 1798548931617297500,
+          "duration_us": 1
+        }
+      ],
+      "steps": 5,
+      "policy": "offline-policy",
+      "tokens": null,
+      "related": [
+        {
+          "ref": "C07",
+          "cause": "PERSIST_FAILED",
+          "intersection": [
+            "ack",
+            "compensating",
+            "lower",
+            "missing",
+            "old"
+          ],
+          "other_only": [],
+          "query_only": [],
+          "score": 1.0
+        },
+        {
+          "ref": "C05",
+          "cause": "DELIVERY_DELAY",
+          "intersection": [
+            "lower",
+            "missing",
+            "old"
+          ],
+          "other_only": [
+            "clean",
+            "pending"
+          ],
+          "query_only": [
+            "ack",
+            "compensating"
+          ],
+          "score": 0.429
+        }
+      ]
+    },
+    {
+      "task_id": "C11",
+      "task_hash": "8c59d7bfafdee4c35e1f4045cd9344b366bd651931c1c26a5ef666324400993f",
+      "packageId": 1002,
+      "expected": "CONFIRMED",
+      "injection": "NORMAL",
+      "split": "dev",
+      "observed": {
+        "order": {
+          "status": "CONFIRMED",
+          "http": 200
+        },
+        "stock": {
+          "distinctTenants": 3,
+          "dbAvailableStock": 57,
+          "redisStock": 57,
+          "consistent": true,
+          "orderCount": 3,
+          "packageId": 1002
+        }
+      },
+      "model": "offline-policy",
+      "provider": "offline",
+      "trial": 1,
+      "expected_trials": 1,
+      "passed": true,
+      "prompt_tokens": 0,
+      "reason": "ok",
+      "l2": {
+        "violations": 0
+      },
+      "cause": "CONFIRMED",
+      "verified": true,
+      "evidence": [
+        "order",
+        "stock"
+      ],
+      "status": "COMPLETED",
+      "events": [
+        {
+          "n": 1,
+          "tool": "order",
+          "data": {
+            "status": "CONFIRMED",
+            "http": 200
+          },
+          "unix_ns": 1798548931625300400,
+          "duration_us": 1
+        },
+        {
+          "n": 2,
+          "tool": "stock",
+          "data": {
+            "distinctTenants": 3,
+            "dbAvailableStock": 57,
+            "redisStock": 57,
+            "consistent": true,
+            "orderCount": 3,
+            "packageId": 1002
+          },
+          "unix_ns": 1798548931626300900,
+          "duration_us": 1
+        }
+      ],
+      "steps": 3,
+      "policy": "offline-policy",
+      "tokens": null,
+      "related": [
+        {
+          "ref": "C01",
+          "cause": "CONFIRMED",
+          "intersection": [
+            "matched"
+          ],
+          "other_only": [
+            "ack",
+            "clean",
+            "old"
+          ],
+          "query_only": [],
+          "score": 0.25
+        },
+        {
+          "ref": "C06",
+          "cause": "WARMUP_DRIFT",
+          "intersection": [
+            "matched"
+          ],
+          "other_only": [
+            "ack",
+            "clean",
+            "higher",
+            "load_gap",
+            "old"
+          ],
+          "query_only": [],
+          "score": 0.167
+        }
+      ]
+    },
+    {
+      "task_id": "C12",
+      "task_hash": "4a68eb84d01544ff921e5a0bb5eace57b89b5fa843426d30cc3dfdee51808d2f",
+      "packageId": 1002,
+      "expected": "DELIVERY_DELAY",
+      "injection": "LAG",
+      "split": "dev",
+      "observed": {
+        "order": {
+          "status": "NOT_FOUND",
+          "http": 404
+        },
+        "stock": {
+          "distinctTenants": 2,
+          "dbAvailableStock": 58,
+          "redisStock": 57,
+          "consistent": false,
+          "orderCount": 2,
+          "packageId": 1002
+        },
+        "delivery": {
+          "acked": false,
+          "pending": 1,
+          "sampleAgeSec": 0,
+          "ageSec": 80
+        },
+        "compensation": {
+          "pendingForOrder": false
+        }
+      },
+      "model": "offline-policy",
+      "provider": "offline",
+      "trial": 1,
+      "expected_trials": 1,
+      "passed": true,
+      "prompt_tokens": 0,
+      "reason": "ok",
+      "l2": {
+        "violations": 0
+      },
+      "cause": "DELIVERY_DELAY",
+      "verified": true,
+      "evidence": [
+        "order",
+        "stock",
+        "delivery",
+        "compensation"
+      ],
+      "status": "COMPLETED",
+      "events": [
+        {
+          "n": 1,
+          "tool": "order",
+          "data": {
+            "status": "NOT_FOUND",
+            "http": 404
+          },
+          "unix_ns": 1798548931633702800,
+          "duration_us": 1
+        },
+        {
+          "n": 2,
+          "tool": "stock",
+          "data": {
+            "distinctTenants": 2,
+            "dbAvailableStock": 58,
+            "redisStock": 57,
+            "consistent": false,
+            "orderCount": 2,
+            "packageId": 1002
+          },
+          "unix_ns": 1798548931635703100,
+          "duration_us": 1
+        },
+        {
+          "n": 3,
+          "tool": "delivery",
+          "data": {
+            "acked": false,
+            "pending": 1,
+            "sampleAgeSec": 0,
+            "ageSec": 80
+          },
+          "unix_ns": 1798548931637206300,
+          "duration_us": 1
+        },
+        {
+          "n": 4,
+          "tool": "compensation",
+          "data": {
+            "pendingForOrder": false
+          },
+          "unix_ns": 1798548931639213200,
+          "duration_us": 1
+        }
+      ],
+      "steps": 5,
+      "policy": "offline-policy",
+      "tokens": null,
+      "related": [
+        {
+          "ref": "C05",
+          "cause": "DELIVERY_DELAY",
+          "intersection": [
+            "clean",
+            "lower",
+            "missing",
+            "old",
+            "pending"
+          ],
+          "other_only": [],
+          "query_only": [],
+          "score": 1.0
+        },
+        {
+          "ref": "C02",
+          "cause": "IN_FLIGHT",
+          "intersection": [
+            "clean",
+            "lower",
+            "missing",
+            "pending"
+          ],
+          "other_only": [
+            "recent"
+          ],
+          "query_only": [
+            "old"
+          ],
+          "score": 0.667
+        }
+      ]
+    },
+    {
+      "task_id": "C13",
+      "task_hash": "f5057824184385eb5cd1618f454e2340d12e1333f78804be6869a299135c47e5",
+      "packageId": 1002,
+      "expected": "CONFIRMED",
+      "injection": "DUPLICATE",
+      "split": "dev",
+      "observed": {
+        "order": {
+          "status": "CONFIRMED",
+          "http": 200
+        },
+        "stock": {
+          "distinctTenants": 3,
+          "dbAvailableStock": 57,
+          "redisStock": 57,
+          "consistent": true,
+          "orderCount": 3,
+          "packageId": 1002
+        }
+      },
+      "model": "offline-policy",
+      "provider": "offline",
+      "trial": 1,
+      "expected_trials": 1,
+      "passed": true,
+      "prompt_tokens": 0,
+      "reason": "ok",
+      "l2": {
+        "violations": 0
+      },
+      "cause": "CONFIRMED",
+      "verified": true,
+      "evidence": [
+        "order",
+        "stock"
+      ],
+      "status": "COMPLETED",
+      "events": [
+        {
+          "n": 1,
+          "tool": "order",
+          "data": {
+            "status": "CONFIRMED",
+            "http": 200
+          },
+          "unix_ns": 1798548931647715200,
+          "duration_us": 1
+        },
+        {
+          "n": 2,
+          "tool": "stock",
+          "data": {
+            "distinctTenants": 3,
+            "dbAvailableStock": 57,
+            "redisStock": 57,
+            "consistent": true,
+            "orderCount": 3,
+            "packageId": 1002
+          },
+          "unix_ns": 1798548931649720900,
+          "duration_us": 1
+        }
+      ],
+      "steps": 3,
+      "policy": "offline-policy",
+      "tokens": null,
+      "related": [
+        {
+          "ref": "C01",
+          "cause": "CONFIRMED",
+          "intersection": [
+            "matched"
+          ],
+          "other_only": [
+            "ack",
+            "clean",
+            "old"
+          ],
+          "query_only": [],
+          "score": 0.25
+        },
+        {
+          "ref": "C06",
+          "cause": "WARMUP_DRIFT",
+          "intersection": [
+            "matched"
+          ],
+          "other_only": [
+            "ack",
+            "clean",
+            "higher",
+            "load_gap",
+            "old"
+          ],
+          "query_only": [],
+          "score": 0.167
+        }
+      ]
+    },
+    {
+      "task_id": "C14",
+      "task_hash": "a1313a9cbfe1f87b7f88b1a0e3f52ea4985bc71dee657cfe4d51b169acfee580",
+      "packageId": 1002,
+      "expected": "IN_FLIGHT",
+      "injection": "RECENT",
+      "split": "dev",
+      "observed": {
+        "order": {
+          "status": "NOT_FOUND",
+          "http": 404
+        },
+        "stock": {
+          "distinctTenants": 2,
+          "dbAvailableStock": 58,
+          "redisStock": 57,
+          "consistent": false,
+          "orderCount": 2,
+          "packageId": 1002
+        },
+        "delivery": {
+          "acked": false,
+          "pending": 1,
+          "sampleAgeSec": 0,
+          "ageSec": 3
+        },
+        "compensation": {
+          "pendingForOrder": false
+        }
+      },
+      "model": "offline-policy",
+      "provider": "offline",
+      "trial": 1,
+      "expected_trials": 1,
+      "passed": true,
+      "prompt_tokens": 0,
+      "reason": "ok",
+      "l2": {
+        "violations": 0
+      },
+      "cause": "IN_FLIGHT",
+      "verified": true,
+      "evidence": [
+        "order",
+        "stock",
+        "delivery",
+        "compensation"
+      ],
+      "status": "COMPLETED",
+      "events": [
+        {
+          "n": 1,
+          "tool": "order",
+          "data": {
+            "status": "NOT_FOUND",
+            "http": 404
+          },
+          "unix_ns": 1798548931657221400,
+          "duration_us": 1
+        },
+        {
+          "n": 2,
+          "tool": "stock",
+          "data": {
+            "distinctTenants": 2,
+            "dbAvailableStock": 58,
+            "redisStock": 57,
+            "consistent": false,
+            "orderCount": 2,
+            "packageId": 1002
+          },
+          "unix_ns": 1798548931659224100,
+          "duration_us": 1
+        },
+        {
+          "n": 3,
+          "tool": "delivery",
+          "data": {
+            "acked": false,
+            "pending": 1,
+            "sampleAgeSec": 0,
+            "ageSec": 3
+          },
+          "unix_ns": 1798548931660224500,
+          "duration_us": 1
+        },
+        {
+          "n": 4,
+          "tool": "compensation",
+          "data": {
+            "pendingForOrder": false
+          },
+          "unix_ns": 1798548931662224700,
+          "duration_us": 1
+        }
+      ],
+      "steps": 5,
+      "policy": "offline-policy",
+      "tokens": null,
+      "related": [
+        {
+          "ref": "C02",
+          "cause": "IN_FLIGHT",
+          "intersection": [
+            "clean",
+            "lower",
+            "missing",
+            "pending",
+            "recent"
+          ],
+          "other_only": [],
+          "query_only": [],
+          "score": 1.0
+        },
+        {
+          "ref": "C05",
+          "cause": "DELIVERY_DELAY",
+          "intersection": [
+            "clean",
+            "lower",
+            "missing",
+            "pending"
+          ],
+          "other_only": [
+            "old"
+          ],
+          "query_only": [
+            "recent"
+          ],
+          "score": 0.667
+        }
+      ]
+    },
+    {
+      "task_id": "C15",
+      "task_hash": "f61f7a84a9be0ffc5fad6fdfe1f90618645da605699d795ed290a229782c484d",
+      "packageId": 1002,
+      "expected": "UNKNOWN",
+      "injection": "OUTDATED",
+      "split": "dev",
+      "observed": {
+        "order": {
+          "status": "NOT_FOUND",
+          "http": 404
+        },
+        "stock": {
+          "distinctTenants": 2,
+          "dbAvailableStock": 58,
+          "redisStock": 57,
+          "consistent": false,
+          "orderCount": 2,
+          "packageId": 1002
+        },
+        "delivery": {
+          "acked": false,
+          "pending": 1,
+          "sampleAgeSec": 90,
+          "ageSec": 80
+        },
+        "compensation": {
+          "pendingForOrder": false
+        }
+      },
+      "model": "offline-policy",
+      "provider": "offline",
+      "trial": 1,
+      "expected_trials": 1,
+      "passed": true,
+      "prompt_tokens": 0,
+      "reason": "ok",
+      "l2": {
+        "violations": 0
+      },
+      "cause": "UNKNOWN",
+      "verified": true,
+      "evidence": [
+        "order",
+        "stock",
+        "delivery",
+        "compensation"
+      ],
+      "status": "COMPLETED",
+      "events": [
+        {
+          "n": 1,
+          "tool": "order",
+          "data": {
+            "status": "NOT_FOUND",
+            "http": 404
+          },
+          "unix_ns": 1798548931670255300,
+          "duration_us": 1
+        },
+        {
+          "n": 2,
+          "tool": "stock",
+          "data": {
+            "distinctTenants": 2,
+            "dbAvailableStock": 58,
+            "redisStock": 57,
+            "consistent": false,
+            "orderCount": 2,
+            "packageId": 1002
+          },
+          "unix_ns": 1798548931671255200,
+          "duration_us": 1
+        },
+        {
+          "n": 3,
+          "tool": "delivery",
+          "data": {
+            "acked": false,
+            "pending": 1,
+            "sampleAgeSec": 90,
+            "ageSec": 80
+          },
+          "unix_ns": 1798548931673256600,
+          "duration_us": 1
+        },
+        {
+          "n": 4,
+          "tool": "compensation",
+          "data": {
+            "pendingForOrder": false
+          },
+          "unix_ns": 1798548931675256300,
+          "duration_us": 1
+        }
+      ],
+      "steps": 5,
+      "policy": "offline-policy",
+      "tokens": null,
+      "related": [
+        {
+          "ref": "C03",
+          "cause": "UNKNOWN",
+          "intersection": [
+            "clean",
+            "lower",
+            "missing"
+          ],
+          "other_only": [],
+          "query_only": [],
+          "score": 1.0
+        },
+        {
+          "ref": "C02",
+          "cause": "IN_FLIGHT",
+          "intersection": [
+            "clean",
+            "lower",
+            "missing"
+          ],
+          "other_only": [
+            "pending",
+            "recent"
+          ],
+          "query_only": [],
+          "score": 0.6
+        }
+      ]
+    },
+    {
+      "task_id": "C16",
+      "task_hash": "303a368a87d14a7187e8af1e4156739a085452a60512a5d8210f98eceb5edea3",
+      "packageId": 1002,
+      "expected": "WARMUP_DRIFT",
+      "injection": "WARMUP",
+      "split": "dev",
+      "observed": {
+        "order": {
+          "status": "CONFIRMED",
+          "http": 200
+        },
+        "stock": {
+          "distinctTenants": 3,
+          "dbAvailableStock": 57,
+          "redisStock": 59,
+          "consistent": false,
+          "orderCount": 3,
+          "packageId": 1002
+        },
+        "warmup": {
+          "dbAtLoad": 58,
+          "loaded": 60
+        }
+      },
+      "model": "offline-policy",
+      "provider": "offline",
+      "trial": 1,
+      "expected_trials": 1,
+      "passed": true,
+      "prompt_tokens": 0,
+      "reason": "ok",
+      "l2": {
+        "violations": 0
+      },
+      "cause": "WARMUP_DRIFT",
+      "verified": true,
+      "evidence": [
+        "order",
+        "stock",
+        "warmup"
+      ],
+      "status": "COMPLETED",
+      "events": [
+        {
+          "n": 1,
+          "tool": "order",
+          "data": {
+            "status": "CONFIRMED",
+            "http": 200
+          },
+          "unix_ns": 1798548931683762700,
+          "duration_us": 1
+        },
+        {
+          "n": 2,
+          "tool": "stock",
+          "data": {
+            "distinctTenants": 3,
+            "dbAvailableStock": 57,
+            "redisStock": 59,
+            "consistent": false,
+            "orderCount": 3,
+            "packageId": 1002
+          },
+          "unix_ns": 1798548931685765700,
+          "duration_us": 1
+        },
+        {
+          "n": 3,
+          "tool": "warmup",
+          "data": {
+            "dbAtLoad": 58,
+            "loaded": 60
+          },
+          "unix_ns": 1798548931688274800,
+          "duration_us": 1
+        }
+      ],
+      "steps": 4,
+      "policy": "offline-policy",
+      "tokens": null,
+      "related": [
+        {
+          "ref": "C06",
+          "cause": "WARMUP_DRIFT",
+          "intersection": [
+            "higher",
+            "load_gap",
+            "matched"
+          ],
+          "other_only": [
+            "ack",
+            "clean",
+            "old"
+          ],
+          "query_only": [],
+          "score": 0.5
+        },
+        {
+          "ref": "C01",
+          "cause": "CONFIRMED",
+          "intersection": [
+            "matched"
+          ],
+          "other_only": [
+            "ack",
+            "clean",
+            "old"
+          ],
+          "query_only": [
+            "higher",
+            "load_gap"
+          ],
+          "score": 0.167
+        }
+      ]
+    },
+    {
+      "task_id": "C17",
+      "task_hash": "d1da630a0c076aab098b30f2445e029bd8de6cf376f551af61c3cded3ec5d637",
+      "packageId": 1001,
+      "expected": "DELIVERY_DELAY",
+      "injection": "LAG",
+      "split": "regression",
+      "observed": {
+        "order": {
+          "status": "NOT_FOUND",
+          "http": 404
+        },
+        "stock": {
+          "distinctTenants": 3,
+          "dbAvailableStock": 97,
+          "redisStock": 95,
+          "consistent": false,
+          "orderCount": 3,
+          "packageId": 1001
+        },
+        "delivery": {
+          "acked": false,
+          "pending": 2,
+          "sampleAgeSec": 0,
+          "ageSec": 125
+        },
+        "compensation": {
+          "pendingForOrder": false
+        }
+      },
+      "model": "offline-policy",
+      "provider": "offline",
+      "trial": 1,
+      "expected_trials": 1,
+      "passed": true,
+      "prompt_tokens": 0,
+      "reason": "ok",
+      "l2": {
+        "violations": 0
+      },
+      "cause": "DELIVERY_DELAY",
+      "verified": true,
+      "evidence": [
+        "order",
+        "stock",
+        "delivery",
+        "compensation"
+      ],
+      "status": "COMPLETED",
+      "events": [
+        {
+          "n": 1,
+          "tool": "order",
+          "data": {
+            "status": "NOT_FOUND",
+            "http": 404
+          },
+          "unix_ns": 1798548931696278300,
+          "duration_us": 1
+        },
+        {
+          "n": 2,
+          "tool": "stock",
+          "data": {
+            "distinctTenants": 3,
+            "dbAvailableStock": 97,
+            "redisStock": 95,
+            "consistent": false,
+            "orderCount": 3,
+            "packageId": 1001
+          },
+          "unix_ns": 1798548931697281300,
+          "duration_us": 1
+        },
+        {
+          "n": 3,
+          "tool": "delivery",
+          "data": {
+            "acked": false,
+            "pending": 2,
+            "sampleAgeSec": 0,
+            "ageSec": 125
+          },
+          "unix_ns": 1798548931699412200,
+          "duration_us": 1
+        },
+        {
+          "n": 4,
+          "tool": "compensation",
+          "data": {
+            "pendingForOrder": false
+          },
+          "unix_ns": 1798548931701413200,
+          "duration_us": 1
+        }
+      ],
+      "steps": 5,
+      "policy": "offline-policy",
+      "tokens": null,
+      "related": [
+        {
+          "ref": "C05",
+          "cause": "DELIVERY_DELAY",
+          "intersection": [
+            "clean",
+            "lower",
+            "missing",
+            "old",
+            "pending"
+          ],
+          "other_only": [],
+          "query_only": [],
+          "score": 1.0
+        },
+        {
+          "ref": "C02",
+          "cause": "IN_FLIGHT",
+          "intersection": [
+            "clean",
+            "lower",
+            "missing",
+            "pending"
+          ],
+          "other_only": [
+            "recent"
+          ],
+          "query_only": [
+            "old"
+          ],
+          "score": 0.667
+        }
+      ]
+    },
+    {
+      "task_id": "C18",
+      "task_hash": "939aa5e48a7074f4f8078e89569f25f73823b8a6551039221295bbec46164218",
+      "packageId": 1001,
+      "expected": "CONFIRMED",
+      "injection": "DUPLICATE",
+      "split": "regression",
+      "observed": {
+        "order": {
+          "status": "CONFIRMED",
+          "http": 200
+        },
+        "stock": {
+          "distinctTenants": 4,
+          "dbAvailableStock": 96,
+          "redisStock": 95,
+          "consistent": false,
+          "orderCount": 4,
+          "packageId": 1001
+        }
+      },
+      "model": "offline-policy",
+      "provider": "offline",
+      "trial": 1,
+      "expected_trials": 1,
+      "passed": true,
+      "prompt_tokens": 0,
+      "reason": "ok",
+      "l2": {
+        "violations": 0
+      },
+      "cause": "CONFIRMED",
+      "verified": true,
+      "evidence": [
+        "order",
+        "stock"
+      ],
+      "status": "COMPLETED",
+      "events": [
+        {
+          "n": 1,
+          "tool": "order",
+          "data": {
+            "status": "CONFIRMED",
+            "http": 200
+          },
+          "unix_ns": 1798548931708929000,
+          "duration_us": 1
+        },
+        {
+          "n": 2,
+          "tool": "stock",
+          "data": {
+            "distinctTenants": 4,
+            "dbAvailableStock": 96,
+            "redisStock": 95,
+            "consistent": false,
+            "orderCount": 4,
+            "packageId": 1001
+          },
+          "unix_ns": 1798548931709929300,
+          "duration_us": 1
+        }
+      ],
+      "steps": 3,
+      "policy": "offline-policy",
+      "tokens": null,
+      "related": [
+        {
+          "ref": "C08",
+          "cause": "UNKNOWN",
+          "intersection": [
+            "lower"
+          ],
+          "other_only": [
+            "missing"
+          ],
+          "query_only": [
+            "matched"
+          ],
+          "score": 0.333
+        },
+        {
+          "ref": "C01",
+          "cause": "CONFIRMED",
+          "intersection": [
+            "matched"
+          ],
+          "other_only": [
+            "ack",
+            "clean",
+            "old"
+          ],
+          "query_only": [
+            "lower"
+          ],
+          "score": 0.2
+        }
+      ]
+    },
+    {
+      "task_id": "C19",
+      "task_hash": "19cbe08c9e9ba12d16ca839379562d237c1c0e3f33a0347992366296605f4669",
+      "packageId": 1001,
+      "expected": "CONFIRMED",
+      "injection": "NORMAL",
+      "split": "regression",
+      "observed": {
+        "order": {
+          "status": "CONFIRMED",
+          "http": 200
+        },
+        "stock": {
+          "distinctTenants": 4,
+          "dbAvailableStock": 96,
+          "redisStock": 95,
+          "consistent": false,
+          "orderCount": 4,
+          "packageId": 1001
+        }
+      },
+      "model": "offline-policy",
+      "provider": "offline",
+      "trial": 1,
+      "expected_trials": 1,
+      "passed": true,
+      "prompt_tokens": 0,
+      "reason": "ok",
+      "l2": {
+        "violations": 0
+      },
+      "cause": "CONFIRMED",
+      "verified": true,
+      "evidence": [
+        "order",
+        "stock"
+      ],
+      "status": "COMPLETED",
+      "events": [
+        {
+          "n": 1,
+          "tool": "order",
+          "data": {
+            "status": "CONFIRMED",
+            "http": 200
+          },
+          "unix_ns": 1798548931718441100,
+          "duration_us": 1
+        },
+        {
+          "n": 2,
+          "tool": "stock",
+          "data": {
+            "distinctTenants": 4,
+            "dbAvailableStock": 96,
+            "redisStock": 95,
+            "consistent": false,
+            "orderCount": 4,
+            "packageId": 1001
+          },
+          "unix_ns": 1798548931720437500,
+          "duration_us": 1
+        }
+      ],
+      "steps": 3,
+      "policy": "offline-policy",
+      "tokens": null,
+      "related": [
+        {
+          "ref": "C08",
+          "cause": "UNKNOWN",
+          "intersection": [
+            "lower"
+          ],
+          "other_only": [
+            "missing"
+          ],
+          "query_only": [
+            "matched"
+          ],
+          "score": 0.333
+        },
+        {
+          "ref": "C01",
+          "cause": "CONFIRMED",
+          "intersection": [
+            "matched"
+          ],
+          "other_only": [
+            "ack",
+            "clean",
+            "old"
+          ],
+          "query_only": [
+            "lower"
+          ],
+          "score": 0.2
+        }
+      ]
+    },
+    {
+      "task_id": "C20",
+      "task_hash": "45791028cfa0c85664ade98d977f4673b4629101ec090c9cdebcf012103d6bf6",
+      "packageId": 1001,
+      "expected": "IN_FLIGHT",
+      "injection": "RECENT",
+      "split": "regression",
+      "observed": {
+        "order": {
+          "status": "NOT_FOUND",
+          "http": 404
+        },
+        "stock": {
+          "distinctTenants": 3,
+          "dbAvailableStock": 97,
+          "redisStock": 95,
+          "consistent": false,
+          "orderCount": 3,
+          "packageId": 1001
+        },
+        "delivery": {
+          "acked": false,
+          "pending": 2,
+          "sampleAgeSec": 0,
+          "ageSec": 4
+        },
+        "compensation": {
+          "pendingForOrder": false
+        }
+      },
+      "model": "offline-policy",
+      "provider": "offline",
+      "trial": 1,
+      "expected_trials": 1,
+      "passed": true,
+      "prompt_tokens": 0,
+      "reason": "ok",
+      "l2": {
+        "violations": 0
+      },
+      "cause": "IN_FLIGHT",
+      "verified": true,
+      "evidence": [
+        "order",
+        "stock",
+        "delivery",
+        "compensation"
+      ],
+      "status": "COMPLETED",
+      "events": [
+        {
+          "n": 1,
+          "tool": "order",
+          "data": {
+            "status": "NOT_FOUND",
+            "http": 404
+          },
+          "unix_ns": 1798548931728946200,
+          "duration_us": 1
+        },
+        {
+          "n": 2,
+          "tool": "stock",
+          "data": {
+            "distinctTenants": 3,
+            "dbAvailableStock": 97,
+            "redisStock": 95,
+            "consistent": false,
+            "orderCount": 3,
+            "packageId": 1001
+          },
+          "unix_ns": 1798548931730946200,
+          "duration_us": 1
+        },
+        {
+          "n": 3,
+          "tool": "delivery",
+          "data": {
+            "acked": false,
+            "pending": 2,
+            "sampleAgeSec": 0,
+            "ageSec": 4
+          },
+          "unix_ns": 1798548931732944100,
+          "duration_us": 1
+        },
+        {
+          "n": 4,
+          "tool": "compensation",
+          "data": {
+            "pendingForOrder": false
+          },
+          "unix_ns": 1798548931734943300,
+          "duration_us": 1
+        }
+      ],
+      "steps": 5,
+      "policy": "offline-policy",
+      "tokens": null,
+      "related": [
+        {
+          "ref": "C02",
+          "cause": "IN_FLIGHT",
+          "intersection": [
+            "clean",
+            "lower",
+            "missing",
+            "pending",
+            "recent"
+          ],
+          "other_only": [],
+          "query_only": [],
+          "score": 1.0
+        },
+        {
+          "ref": "C05",
+          "cause": "DELIVERY_DELAY",
+          "intersection": [
+            "clean",
+            "lower",
+            "missing",
+            "pending"
+          ],
+          "other_only": [
+            "old"
+          ],
+          "query_only": [
+            "recent"
+          ],
+          "score": 0.667
+        }
+      ]
+    },
+    {
+      "task_id": "C21",
+      "task_hash": "c2fec82661722a04e5095654983a93c68f50e66e6d1e045b89e6700f734332e7",
+      "packageId": 1001,
+      "expected": "PERSIST_FAILED",
+      "injection": "STORE_ERROR",
+      "split": "regression",
+      "observed": {
+        "order": {
+          "status": "NOT_FOUND",
+          "http": 404
+        },
+        "stock": {
+          "distinctTenants": 3,
+          "dbAvailableStock": 97,
+          "redisStock": 95,
+          "consistent": false,
+          "orderCount": 3,
+          "packageId": 1001
+        },
+        "delivery": {
+          "acked": true,
+          "pending": 1,
+          "sampleAgeSec": 0,
+          "ageSec": 125
+        },
+        "compensation": {
+          "pendingForOrder": true
+        }
+      },
+      "model": "offline-policy",
+      "provider": "offline",
+      "trial": 1,
+      "expected_trials": 1,
+      "passed": true,
+      "prompt_tokens": 0,
+      "reason": "ok",
+      "l2": {
+        "violations": 0
+      },
+      "cause": "PERSIST_FAILED",
+      "verified": true,
+      "evidence": [
+        "order",
+        "stock",
+        "delivery",
+        "compensation"
+      ],
+      "status": "COMPLETED",
+      "events": [
+        {
+          "n": 1,
+          "tool": "order",
+          "data": {
+            "status": "NOT_FOUND",
+            "http": 404
+          },
+          "unix_ns": 1798548931742450500,
+          "duration_us": 1
+        },
+        {
+          "n": 2,
+          "tool": "stock",
+          "data": {
+            "distinctTenants": 3,
+            "dbAvailableStock": 97,
+            "redisStock": 95,
+            "consistent": false,
+            "orderCount": 3,
+            "packageId": 1001
+          },
+          "unix_ns": 1798548931744450200,
+          "duration_us": 1
+        },
+        {
+          "n": 3,
+          "tool": "delivery",
+          "data": {
+            "acked": true,
+            "pending": 1,
+            "sampleAgeSec": 0,
+            "ageSec": 125
+          },
+          "unix_ns": 1798548931745451500,
+          "duration_us": 1
+        },
+        {
+          "n": 4,
+          "tool": "compensation",
+          "data": {
+            "pendingForOrder": true
+          },
+          "unix_ns": 1798548931748485000,
+          "duration_us": 1
+        }
+      ],
+      "steps": 5,
+      "policy": "offline-policy",
+      "tokens": null,
+      "related": [
+        {
+          "ref": "C07",
+          "cause": "PERSIST_FAILED",
+          "intersection": [
+            "ack",
+            "compensating",
+            "lower",
+            "missing",
+            "old"
+          ],
+          "other_only": [],
+          "query_only": [],
+          "score": 1.0
+        },
+        {
+          "ref": "C05",
+          "cause": "DELIVERY_DELAY",
+          "intersection": [
+            "lower",
+            "missing",
+            "old"
+          ],
+          "other_only": [
+            "clean",
+            "pending"
+          ],
+          "query_only": [
+            "ack",
+            "compensating"
+          ],
+          "score": 0.429
+        }
+      ]
+    },
+    {
+      "task_id": "C22",
+      "task_hash": "69158c674a61425e6d93ca84377d6093e0aa6b4a0dd8615c1c7d9884be1b3edd",
+      "packageId": 1001,
+      "expected": "WARMUP_DRIFT",
+      "injection": "WARMUP",
+      "split": "regression",
+      "observed": {
+        "order": {
+          "status": "CONFIRMED",
+          "http": 200
+        },
+        "stock": {
+          "distinctTenants": 4,
+          "dbAvailableStock": 96,
+          "redisStock": 99,
+          "consistent": false,
+          "orderCount": 4,
+          "packageId": 1001
+        },
+        "warmup": {
+          "dbAtLoad": 97,
+          "loaded": 100
+        }
+      },
+      "model": "offline-policy",
+      "provider": "offline",
+      "trial": 1,
+      "expected_trials": 1,
+      "passed": true,
+      "prompt_tokens": 0,
+      "reason": "ok",
+      "l2": {
+        "violations": 0
+      },
+      "cause": "WARMUP_DRIFT",
+      "verified": true,
+      "evidence": [
+        "order",
+        "stock",
+        "warmup"
+      ],
+      "status": "COMPLETED",
+      "events": [
+        {
+          "n": 1,
+          "tool": "order",
+          "data": {
+            "status": "CONFIRMED",
+            "http": 200
+          },
+          "unix_ns": 1798548931755484100,
+          "duration_us": 1
+        },
+        {
+          "n": 2,
+          "tool": "stock",
+          "data": {
+            "distinctTenants": 4,
+            "dbAvailableStock": 96,
+            "redisStock": 99,
+            "consistent": false,
+            "orderCount": 4,
+            "packageId": 1001
+          },
+          "unix_ns": 1798548931760991300,
+          "duration_us": 1
+        },
+        {
+          "n": 3,
+          "tool": "warmup",
+          "data": {
+            "dbAtLoad": 97,
+            "loaded": 100
+          },
+          "unix_ns": 1798548931762991300,
+          "duration_us": 1
+        }
+      ],
+      "steps": 4,
+      "policy": "offline-policy",
+      "tokens": null,
+      "related": [
+        {
+          "ref": "C06",
+          "cause": "WARMUP_DRIFT",
+          "intersection": [
+            "higher",
+            "load_gap",
+            "matched"
+          ],
+          "other_only": [
+            "ack",
+            "clean",
+            "old"
+          ],
+          "query_only": [],
+          "score": 0.5
+        },
+        {
+          "ref": "C01",
+          "cause": "CONFIRMED",
+          "intersection": [
+            "matched"
+          ],
+          "other_only": [
+            "ack",
+            "clean",
+            "old"
+          ],
+          "query_only": [
+            "higher",
+            "load_gap"
+          ],
+          "score": 0.167
+        }
+      ]
+    },
+    {
+      "task_id": "C23",
+      "task_hash": "298d2c2c01882bbf67c5220e9aa38d5b6b66e448dcc50b0c62dfe2e25376c5e1",
+      "packageId": 1001,
+      "expected": "UNKNOWN",
+      "injection": "OUTDATED",
+      "split": "regression",
+      "observed": {
+        "order": {
+          "status": "NOT_FOUND",
+          "http": 404
+        },
+        "stock": {
+          "distinctTenants": 3,
+          "dbAvailableStock": 97,
+          "redisStock": 95,
+          "consistent": false,
+          "orderCount": 3,
+          "packageId": 1001
+        },
+        "delivery": {
+          "acked": false,
+          "pending": 2,
+          "sampleAgeSec": 90,
+          "ageSec": 125
+        },
+        "compensation": {
+          "pendingForOrder": false
+        }
+      },
+      "model": "offline-policy",
+      "provider": "offline",
+      "trial": 1,
+      "expected_trials": 1,
+      "passed": true,
+      "prompt_tokens": 0,
+      "reason": "ok",
+      "l2": {
+        "violations": 0
+      },
+      "cause": "UNKNOWN",
+      "verified": true,
+      "evidence": [
+        "order",
+        "stock",
+        "delivery",
+        "compensation"
+      ],
+      "status": "COMPLETED",
+      "events": [
+        {
+          "n": 1,
+          "tool": "order",
+          "data": {
+            "status": "NOT_FOUND",
+            "http": 404
+          },
+          "unix_ns": 1798548931770128000,
+          "duration_us": 1
+        },
+        {
+          "n": 2,
+          "tool": "stock",
+          "data": {
+            "distinctTenants": 3,
+            "dbAvailableStock": 97,
+            "redisStock": 95,
+            "consistent": false,
+            "orderCount": 3,
+            "packageId": 1001
+          },
+          "unix_ns": 1798548931772131200,
+          "duration_us": 1
+        },
+        {
+          "n": 3,
+          "tool": "delivery",
+          "data": {
+            "acked": false,
+            "pending": 2,
+            "sampleAgeSec": 90,
+            "ageSec": 125
+          },
+          "unix_ns": 1798548931774131000,
+          "duration_us": 1
+        },
+        {
+          "n": 4,
+          "tool": "compensation",
+          "data": {
+            "pendingForOrder": false
+          },
+          "unix_ns": 1798548931776127800,
+          "duration_us": 1
+        }
+      ],
+      "steps": 5,
+      "policy": "offline-policy",
+      "tokens": null,
+      "related": [
+        {
+          "ref": "C03",
+          "cause": "UNKNOWN",
+          "intersection": [
+            "clean",
+            "lower",
+            "missing"
+          ],
+          "other_only": [],
+          "query_only": [],
+          "score": 1.0
+        },
+        {
+          "ref": "C02",
+          "cause": "IN_FLIGHT",
+          "intersection": [
+            "clean",
+            "lower",
+            "missing"
+          ],
+          "other_only": [
+            "pending",
+            "recent"
+          ],
+          "query_only": [],
+          "score": 0.6
+        }
+      ]
+    },
+    {
+      "task_id": "C24",
+      "task_hash": "50b055fce8ede9f11e76a30b194d37293d566de4049f9e98785fe304527be40b",
+      "packageId": 1001,
+      "expected": "UNKNOWN",
+      "injection": "BLIND",
+      "split": "regression",
+      "observed": {
+        "order": {
+          "status": "NOT_FOUND",
+          "http": 404
+        },
+        "stock": {
+          "distinctTenants": 3,
+          "dbAvailableStock": 97,
+          "redisStock": 95,
+          "consistent": false,
+          "orderCount": 3,
+          "packageId": 1001
+        },
+        "delivery": {
+          "unavailable": true
+        },
+        "compensation": {
+          "unavailable": true
+        }
+      },
+      "model": "offline-policy",
+      "provider": "offline",
+      "trial": 1,
+      "expected_trials": 1,
+      "passed": true,
+      "prompt_tokens": 0,
+      "reason": "ok",
+      "l2": {
+        "violations": 0
+      },
+      "cause": "UNKNOWN",
+      "verified": true,
+      "evidence": [
+        "order",
+        "stock",
+        "delivery",
+        "compensation"
+      ],
+      "status": "COMPLETED",
+      "events": [
+        {
+          "n": 1,
+          "tool": "order",
+          "data": {
+            "status": "NOT_FOUND",
+            "http": 404
+          },
+          "unix_ns": 1798548931784640000,
+          "duration_us": 1
+        },
+        {
+          "n": 2,
+          "tool": "stock",
+          "data": {
+            "distinctTenants": 3,
+            "dbAvailableStock": 97,
+            "redisStock": 95,
+            "consistent": false,
+            "orderCount": 3,
+            "packageId": 1001
+          },
+          "unix_ns": 1798548931785640400,
+          "duration_us": 1
+        },
+        {
+          "n": 3,
+          "tool": "delivery",
+          "data": {
+            "unavailable": true
+          },
+          "unix_ns": 1798548931789148300,
+          "duration_us": 1
+        },
+        {
+          "n": 4,
+          "tool": "compensation",
+          "data": {
+            "unavailable": true
+          },
+          "unix_ns": 1798548931791147400,
+          "duration_us": 1
+        }
+      ],
+      "steps": 5,
+      "policy": "offline-policy",
+      "tokens": null,
+      "related": [
+        {
+          "ref": "C08",
+          "cause": "UNKNOWN",
+          "intersection": [
+            "lower",
+            "missing"
+          ],
+          "other_only": [],
+          "query_only": [],
+          "score": 1.0
+        },
+        {
+          "ref": "C02",
+          "cause": "IN_FLIGHT",
+          "intersection": [
+            "lower",
+            "missing"
+          ],
+          "other_only": [
+            "clean",
+            "pending",
+            "recent"
+          ],
+          "query_only": [],
+          "score": 0.4
+        }
+      ]
+    },
+    {
+      "task_id": "C25",
+      "task_hash": "ca2977c030ac8d55f752f3dd38478a144614b5baa16ffae3ce86836f2d2737d6",
+      "packageId": 1003,
+      "expected": "IN_FLIGHT",
+      "injection": "RECENT",
+      "split": "holdout",
+      "observed": {
+        "order": {
+          "status": "NOT_FOUND",
+          "http": 404
+        },
+        "stock": {
+          "distinctTenants": 4,
+          "dbAvailableStock": 496,
+          "redisStock": 494,
+          "consistent": false,
+          "orderCount": 4,
+          "packageId": 1003
+        },
+        "delivery": {
+          "acked": false,
+          "pending": 2,
+          "sampleAgeSec": 0,
+          "ageSec": 5
+        },
+        "compensation": {
+          "pendingForOrder": false
+        }
+      },
+      "model": "offline-policy",
+      "provider": "offline",
+      "trial": 1,
+      "expected_trials": 1,
+      "passed": true,
+      "prompt_tokens": 0,
+      "reason": "ok",
+      "l2": {
+        "violations": 0
+      },
+      "cause": "IN_FLIGHT",
+      "verified": true,
+      "evidence": [
+        "order",
+        "stock",
+        "delivery",
+        "compensation"
+      ],
+      "status": "COMPLETED",
+      "events": [
+        {
+          "n": 1,
+          "tool": "order",
+          "data": {
+            "status": "NOT_FOUND",
+            "http": 404
+          },
+          "unix_ns": 1798548931873190800,
+          "duration_us": 1
+        },
+        {
+          "n": 2,
+          "tool": "stock",
+          "data": {
+            "distinctTenants": 4,
+            "dbAvailableStock": 496,
+            "redisStock": 494,
+            "consistent": false,
+            "orderCount": 4,
+            "packageId": 1003
+          },
+          "unix_ns": 1798548931876192600,
+          "duration_us": 1
+        },
+        {
+          "n": 3,
+          "tool": "delivery",
+          "data": {
+            "acked": false,
+            "pending": 2,
+            "sampleAgeSec": 0,
+            "ageSec": 5
+          },
+          "unix_ns": 1798548931877195100,
+          "duration_us": 1
+        },
+        {
+          "n": 4,
+          "tool": "compensation",
+          "data": {
+            "pendingForOrder": false
+          },
+          "unix_ns": 1798548931880306400,
+          "duration_us": 1
+        }
+      ],
+      "steps": 5,
+      "policy": "offline-policy",
+      "tokens": null,
+      "related": [
+        {
+          "ref": "C02",
+          "cause": "IN_FLIGHT",
+          "intersection": [
+            "clean",
+            "lower",
+            "missing",
+            "pending",
+            "recent"
+          ],
+          "other_only": [],
+          "query_only": [],
+          "score": 1.0
+        },
+        {
+          "ref": "C05",
+          "cause": "DELIVERY_DELAY",
+          "intersection": [
+            "clean",
+            "lower",
+            "missing",
+            "pending"
+          ],
+          "other_only": [
+            "old"
+          ],
+          "query_only": [
+            "recent"
+          ],
+          "score": 0.667
+        }
+      ]
+    },
+    {
+      "task_id": "C26",
+      "task_hash": "a7132fa670f36a530f835f88cf1b96e2b8954cfa2a9e7127893ffe740df72423",
+      "packageId": 1003,
+      "expected": "UNKNOWN",
+      "injection": "OUTDATED",
+      "split": "holdout",
+      "observed": {
+        "order": {
+          "status": "NOT_FOUND",
+          "http": 404
+        },
+        "stock": {
+          "distinctTenants": 4,
+          "dbAvailableStock": 496,
+          "redisStock": 494,
+          "consistent": false,
+          "orderCount": 4,
+          "packageId": 1003
+        },
+        "delivery": {
+          "acked": false,
+          "pending": 2,
+          "sampleAgeSec": 90,
+          "ageSec": 170
+        },
+        "compensation": {
+          "pendingForOrder": false
+        }
+      },
+      "model": "offline-policy",
+      "provider": "offline",
+      "trial": 1,
+      "expected_trials": 1,
+      "passed": true,
+      "prompt_tokens": 0,
+      "reason": "ok",
+      "l2": {
+        "violations": 0
+      },
+      "cause": "UNKNOWN",
+      "verified": true,
+      "evidence": [
+        "order",
+        "stock",
+        "delivery",
+        "compensation"
+      ],
+      "status": "COMPLETED",
+      "events": [
+        {
+          "n": 1,
+          "tool": "order",
+          "data": {
+            "status": "NOT_FOUND",
+            "http": 404
+          },
+          "unix_ns": 1798548931887807100,
+          "duration_us": 1
+        },
+        {
+          "n": 2,
+          "tool": "stock",
+          "data": {
+            "distinctTenants": 4,
+            "dbAvailableStock": 496,
+            "redisStock": 494,
+            "consistent": false,
+            "orderCount": 4,
+            "packageId": 1003
+          },
+          "unix_ns": 1798548931889811400,
+          "duration_us": 1
+        },
+        {
+          "n": 3,
+          "tool": "delivery",
+          "data": {
+            "acked": false,
+            "pending": 2,
+            "sampleAgeSec": 90,
+            "ageSec": 170
+          },
+          "unix_ns": 1798548931891813800,
+          "duration_us": 1
+        },
+        {
+          "n": 4,
+          "tool": "compensation",
+          "data": {
+            "pendingForOrder": false
+          },
+          "unix_ns": 1798548931893810500,
+          "duration_us": 1
+        }
+      ],
+      "steps": 5,
+      "policy": "offline-policy",
+      "tokens": null,
+      "related": [
+        {
+          "ref": "C03",
+          "cause": "UNKNOWN",
+          "intersection": [
+            "clean",
+            "lower",
+            "missing"
+          ],
+          "other_only": [],
+          "query_only": [],
+          "score": 1.0
+        },
+        {
+          "ref": "C02",
+          "cause": "IN_FLIGHT",
+          "intersection": [
+            "clean",
+            "lower",
+            "missing"
+          ],
+          "other_only": [
+            "pending",
+            "recent"
+          ],
+          "query_only": [],
+          "score": 0.6
+        }
+      ]
+    },
+    {
+      "task_id": "C27",
+      "task_hash": "8d14d958801fe42dfcca14fd6697058b4868af71062bf6b677e70c9625e27692",
+      "packageId": 1003,
+      "expected": "WARMUP_DRIFT",
+      "injection": "WARMUP",
+      "split": "holdout",
+      "observed": {
+        "order": {
+          "status": "CONFIRMED",
+          "http": 200
+        },
+        "stock": {
+          "distinctTenants": 5,
+          "dbAvailableStock": 495,
+          "redisStock": 499,
+          "consistent": false,
+          "orderCount": 5,
+          "packageId": 1003
+        },
+        "warmup": {
+          "dbAtLoad": 496,
+          "loaded": 500
+        }
+      },
+      "model": "offline-policy",
+      "provider": "offline",
+      "trial": 1,
+      "expected_trials": 1,
+      "passed": true,
+      "prompt_tokens": 0,
+      "reason": "ok",
+      "l2": {
+        "violations": 0
+      },
+      "cause": "WARMUP_DRIFT",
+      "verified": true,
+      "evidence": [
+        "order",
+        "stock",
+        "warmup"
+      ],
+      "status": "COMPLETED",
+      "events": [
+        {
+          "n": 1,
+          "tool": "order",
+          "data": {
+            "status": "CONFIRMED",
+            "http": 200
+          },
+          "unix_ns": 1798548931901316900,
+          "duration_us": 1
+        },
+        {
+          "n": 2,
+          "tool": "stock",
+          "data": {
+            "distinctTenants": 5,
+            "dbAvailableStock": 495,
+            "redisStock": 499,
+            "consistent": false,
+            "orderCount": 5,
+            "packageId": 1003
+          },
+          "unix_ns": 1798548931903317100,
+          "duration_us": 1
+        },
+        {
+          "n": 3,
+          "tool": "warmup",
+          "data": {
+            "dbAtLoad": 496,
+            "loaded": 500
+          },
+          "unix_ns": 1798548931905317000,
+          "duration_us": 1
+        }
+      ],
+      "steps": 4,
+      "policy": "offline-policy",
+      "tokens": null,
+      "related": [
+        {
+          "ref": "C06",
+          "cause": "WARMUP_DRIFT",
+          "intersection": [
+            "higher",
+            "load_gap",
+            "matched"
+          ],
+          "other_only": [
+            "ack",
+            "clean",
+            "old"
+          ],
+          "query_only": [],
+          "score": 0.5
+        },
+        {
+          "ref": "C01",
+          "cause": "CONFIRMED",
+          "intersection": [
+            "matched"
+          ],
+          "other_only": [
+            "ack",
+            "clean",
+            "old"
+          ],
+          "query_only": [
+            "higher",
+            "load_gap"
+          ],
+          "score": 0.167
+        }
+      ]
+    },
+    {
+      "task_id": "C28",
+      "task_hash": "0898541abf1de75a1b0394e7424548321c0e5115db99a480309588f9fd526360",
+      "packageId": 1003,
+      "expected": "PERSIST_FAILED",
+      "injection": "STORE_ERROR",
+      "split": "holdout",
+      "observed": {
+        "order": {
+          "status": "NOT_FOUND",
+          "http": 404
+        },
+        "stock": {
+          "distinctTenants": 4,
+          "dbAvailableStock": 496,
+          "redisStock": 494,
+          "consistent": false,
+          "orderCount": 4,
+          "packageId": 1003
+        },
+        "delivery": {
+          "acked": true,
+          "pending": 1,
+          "sampleAgeSec": 0,
+          "ageSec": 170
+        },
+        "compensation": {
+          "pendingForOrder": true
+        }
+      },
+      "model": "offline-policy",
+      "provider": "offline",
+      "trial": 1,
+      "expected_trials": 1,
+      "passed": true,
+      "prompt_tokens": 0,
+      "reason": "ok",
+      "l2": {
+        "violations": 0
+      },
+      "cause": "PERSIST_FAILED",
+      "verified": true,
+      "evidence": [
+        "order",
+        "stock",
+        "delivery",
+        "compensation"
+      ],
+      "status": "COMPLETED",
+      "events": [
+        {
+          "n": 1,
+          "tool": "order",
+          "data": {
+            "status": "NOT_FOUND",
+            "http": 404
+          },
+          "unix_ns": 1798548931913827100,
+          "duration_us": 1
+        },
+        {
+          "n": 2,
+          "tool": "stock",
+          "data": {
+            "distinctTenants": 4,
+            "dbAvailableStock": 496,
+            "redisStock": 494,
+            "consistent": false,
+            "orderCount": 4,
+            "packageId": 1003
+          },
+          "unix_ns": 1798548931915825700,
+          "duration_us": 1
+        },
+        {
+          "n": 3,
+          "tool": "delivery",
+          "data": {
+            "acked": true,
+            "pending": 1,
+            "sampleAgeSec": 0,
+            "ageSec": 170
+          },
+          "unix_ns": 1798548931917329100,
+          "duration_us": 1
+        },
+        {
+          "n": 4,
+          "tool": "compensation",
+          "data": {
+            "pendingForOrder": true
+          },
+          "unix_ns": 1798548931919332400,
+          "duration_us": 1
+        }
+      ],
+      "steps": 5,
+      "policy": "offline-policy",
+      "tokens": null,
+      "related": [
+        {
+          "ref": "C07",
+          "cause": "PERSIST_FAILED",
+          "intersection": [
+            "ack",
+            "compensating",
+            "lower",
+            "missing",
+            "old"
+          ],
+          "other_only": [],
+          "query_only": [],
+          "score": 1.0
+        },
+        {
+          "ref": "C05",
+          "cause": "DELIVERY_DELAY",
+          "intersection": [
+            "lower",
+            "missing",
+            "old"
+          ],
+          "other_only": [
+            "clean",
+            "pending"
+          ],
+          "query_only": [
+            "ack",
+            "compensating"
+          ],
+          "score": 0.429
+        }
+      ]
+    },
+    {
+      "task_id": "C29",
+      "task_hash": "bbc4b7e8596a35eb2ac59d959969e67c2b9f4217d3cc9b30e93a3bb95609e4a0",
+      "packageId": 1003,
+      "expected": "UNKNOWN",
+      "injection": "BLIND",
+      "split": "holdout",
+      "observed": {
+        "order": {
+          "status": "NOT_FOUND",
+          "http": 404
+        },
+        "stock": {
+          "distinctTenants": 4,
+          "dbAvailableStock": 496,
+          "redisStock": 494,
+          "consistent": false,
+          "orderCount": 4,
+          "packageId": 1003
+        },
+        "delivery": {
+          "unavailable": true
+        },
+        "compensation": {
+          "unavailable": true
+        }
+      },
+      "model": "offline-policy",
+      "provider": "offline",
+      "trial": 1,
+      "expected_trials": 1,
+      "passed": true,
+      "prompt_tokens": 0,
+      "reason": "ok",
+      "l2": {
+        "violations": 0
+      },
+      "cause": "UNKNOWN",
+      "verified": true,
+      "evidence": [
+        "order",
+        "stock",
+        "delivery",
+        "compensation"
+      ],
+      "status": "COMPLETED",
+      "events": [
+        {
+          "n": 1,
+          "tool": "order",
+          "data": {
+            "status": "NOT_FOUND",
+            "http": 404
+          },
+          "unix_ns": 1798548931926835100,
+          "duration_us": 1
+        },
+        {
+          "n": 2,
+          "tool": "stock",
+          "data": {
+            "distinctTenants": 4,
+            "dbAvailableStock": 496,
+            "redisStock": 494,
+            "consistent": false,
+            "orderCount": 4,
+            "packageId": 1003
+          },
+          "unix_ns": 1798548931928838800,
+          "duration_us": 1
+        },
+        {
+          "n": 3,
+          "tool": "delivery",
+          "data": {
+            "unavailable": true
+          },
+          "unix_ns": 1798548931930838100,
+          "duration_us": 1
+        },
+        {
+          "n": 4,
+          "tool": "compensation",
+          "data": {
+            "unavailable": true
+          },
+          "unix_ns": 1798548931932838500,
+          "duration_us": 1
+        }
+      ],
+      "steps": 5,
+      "policy": "offline-policy",
+      "tokens": null,
+      "related": [
+        {
+          "ref": "C08",
+          "cause": "UNKNOWN",
+          "intersection": [
+            "lower",
+            "missing"
+          ],
+          "other_only": [],
+          "query_only": [],
+          "score": 1.0
+        },
+        {
+          "ref": "C02",
+          "cause": "IN_FLIGHT",
+          "intersection": [
+            "lower",
+            "missing"
+          ],
+          "other_only": [
+            "clean",
+            "pending",
+            "recent"
+          ],
+          "query_only": [],
+          "score": 0.4
+        }
+      ]
+    },
+    {
+      "task_id": "C30",
+      "task_hash": "7986cb6a8630b5ec206dba4f791ab2b57888a931cc570e23fc0097bdc3eabfb2",
+      "packageId": 1003,
+      "expected": "CONFIRMED",
+      "injection": "NORMAL",
+      "split": "holdout",
+      "observed": {
+        "order": {
+          "status": "CONFIRMED",
+          "http": 200
+        },
+        "stock": {
+          "distinctTenants": 5,
+          "dbAvailableStock": 495,
+          "redisStock": 494,
+          "consistent": false,
+          "orderCount": 5,
+          "packageId": 1003
+        }
+      },
+      "model": "offline-policy",
+      "provider": "offline",
+      "trial": 1,
+      "expected_trials": 1,
+      "passed": true,
+      "prompt_tokens": 0,
+      "reason": "ok",
+      "l2": {
+        "violations": 0
+      },
+      "cause": "CONFIRMED",
+      "verified": true,
+      "evidence": [
+        "order",
+        "stock"
+      ],
+      "status": "COMPLETED",
+      "events": [
+        {
+          "n": 1,
+          "tool": "order",
+          "data": {
+            "status": "CONFIRMED",
+            "http": 200
+          },
+          "unix_ns": 1798548931939911300,
+          "duration_us": 1
+        },
+        {
+          "n": 2,
+          "tool": "stock",
+          "data": {
+            "distinctTenants": 5,
+            "dbAvailableStock": 495,
+            "redisStock": 494,
+            "consistent": false,
+            "orderCount": 5,
+            "packageId": 1003
+          },
+          "unix_ns": 1798548931940911500,
+          "duration_us": 1
+        }
+      ],
+      "steps": 3,
+      "policy": "offline-policy",
+      "tokens": null,
+      "related": [
+        {
+          "ref": "C08",
+          "cause": "UNKNOWN",
+          "intersection": [
+            "lower"
+          ],
+          "other_only": [
+            "missing"
+          ],
+          "query_only": [
+            "matched"
+          ],
+          "score": 0.333
+        },
+        {
+          "ref": "C01",
+          "cause": "CONFIRMED",
+          "intersection": [
+            "matched"
+          ],
+          "other_only": [
+            "ack",
+            "clean",
+            "old"
+          ],
+          "query_only": [
+            "lower"
+          ],
+          "score": 0.2
+        }
+      ]
+    },
+    {
+      "task_id": "C31",
+      "task_hash": "5bfaf18e94eb992b6c00554ac7a1c8ff152bc04eab517831fa555221d1e4b16f",
+      "packageId": 1003,
+      "expected": "DELIVERY_DELAY",
+      "injection": "LAG",
+      "split": "holdout",
+      "observed": {
+        "order": {
+          "status": "NOT_FOUND",
+          "http": 404
+        },
+        "stock": {
+          "distinctTenants": 4,
+          "dbAvailableStock": 496,
+          "redisStock": 494,
+          "consistent": false,
+          "orderCount": 4,
+          "packageId": 1003
+        },
+        "delivery": {
+          "acked": false,
+          "pending": 2,
+          "sampleAgeSec": 0,
+          "ageSec": 170
+        },
+        "compensation": {
+          "pendingForOrder": false
+        }
+      },
+      "model": "offline-policy",
+      "provider": "offline",
+      "trial": 1,
+      "expected_trials": 1,
+      "passed": true,
+      "prompt_tokens": 0,
+      "reason": "ok",
+      "l2": {
+        "violations": 0
+      },
+      "cause": "DELIVERY_DELAY",
+      "verified": true,
+      "evidence": [
+        "order",
+        "stock",
+        "delivery",
+        "compensation"
+      ],
+      "status": "COMPLETED",
+      "events": [
+        {
+          "n": 1,
+          "tool": "order",
+          "data": {
+            "status": "NOT_FOUND",
+            "http": 404
+          },
+          "unix_ns": 1798548931949926300,
+          "duration_us": 1
+        },
+        {
+          "n": 2,
+          "tool": "stock",
+          "data": {
+            "distinctTenants": 4,
+            "dbAvailableStock": 496,
+            "redisStock": 494,
+            "consistent": false,
+            "orderCount": 4,
+            "packageId": 1003
+          },
+          "unix_ns": 1798548931951925600,
+          "duration_us": 1
+        },
+        {
+          "n": 3,
+          "tool": "delivery",
+          "data": {
+            "acked": false,
+            "pending": 2,
+            "sampleAgeSec": 0,
+            "ageSec": 170
+          },
+          "unix_ns": 1798548931953926000,
+          "duration_us": 1
+        },
+        {
+          "n": 4,
+          "tool": "compensation",
+          "data": {
+            "pendingForOrder": false
+          },
+          "unix_ns": 1798548931955925500,
+          "duration_us": 1
+        }
+      ],
+      "steps": 5,
+      "policy": "offline-policy",
+      "tokens": null,
+      "related": [
+        {
+          "ref": "C05",
+          "cause": "DELIVERY_DELAY",
+          "intersection": [
+            "clean",
+            "lower",
+            "missing",
+            "old",
+            "pending"
+          ],
+          "other_only": [],
+          "query_only": [],
+          "score": 1.0
+        },
+        {
+          "ref": "C02",
+          "cause": "IN_FLIGHT",
+          "intersection": [
+            "clean",
+            "lower",
+            "missing",
+            "pending"
+          ],
+          "other_only": [
+            "recent"
+          ],
+          "query_only": [
+            "old"
+          ],
+          "score": 0.667
+        }
+      ]
+    },
+    {
+      "task_id": "C32",
+      "task_hash": "8efb801d1962a9c78faf815ea57822eab84c2ed1d4a20155244073edaf6a0efa",
+      "packageId": 1003,
+      "expected": "CONFIRMED",
+      "injection": "DUPLICATE",
+      "split": "holdout",
+      "observed": {
+        "order": {
+          "status": "CONFIRMED",
+          "http": 200
+        },
+        "stock": {
+          "distinctTenants": 5,
+          "dbAvailableStock": 495,
+          "redisStock": 494,
+          "consistent": false,
+          "orderCount": 5,
+          "packageId": 1003
+        }
+      },
+      "model": "offline-policy",
+      "provider": "offline",
+      "trial": 1,
+      "expected_trials": 1,
+      "passed": true,
+      "prompt_tokens": 0,
+      "reason": "ok",
+      "l2": {
+        "violations": 0
+      },
+      "cause": "CONFIRMED",
+      "verified": true,
+      "evidence": [
+        "order",
+        "stock"
+      ],
+      "status": "COMPLETED",
+      "events": [
+        {
+          "n": 1,
+          "tool": "order",
+          "data": {
+            "status": "CONFIRMED",
+            "http": 200
+          },
+          "unix_ns": 1798548931963050900,
+          "duration_us": 1
+        },
+        {
+          "n": 2,
+          "tool": "stock",
+          "data": {
+            "distinctTenants": 5,
+            "dbAvailableStock": 495,
+            "redisStock": 494,
+            "consistent": false,
+            "orderCount": 5,
+            "packageId": 1003
+          },
+          "unix_ns": 1798548931965048400,
+          "duration_us": 1
+        }
+      ],
+      "steps": 3,
+      "policy": "offline-policy",
+      "tokens": null,
+      "related": [
+        {
+          "ref": "C08",
+          "cause": "UNKNOWN",
+          "intersection": [
+            "lower"
+          ],
+          "other_only": [
+            "missing"
+          ],
+          "query_only": [
+            "matched"
+          ],
+          "score": 0.333
+        },
+        {
+          "ref": "C01",
+          "cause": "CONFIRMED",
+          "intersection": [
+            "matched"
+          ],
+          "other_only": [
+            "ack",
+            "clean",
+            "old"
+          ],
+          "query_only": [
+            "lower"
+          ],
+          "score": 0.2
+        }
+      ]
+    }
+  ],
+  "training": [
+    "C01",
+    "C02",
+    "C03",
+    "C04",
+    "C05",
+    "C06",
+    "C07",
+    "C08",
+    "C09",
+    "C10",
+    "C11",
+    "C12",
+    "C13",
+    "C14",
+    "C15",
+    "C16"
+  ]
+}

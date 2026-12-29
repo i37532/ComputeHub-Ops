@@ -1,0 +1,140 @@
+# ComputeHub-Ops
+
+**用户明明收到了“抢领已提交”，为什么却查不到订单？**
+
+[双模型实测报告](reports/live/README.md) · [逐题结果](reports/live/trials.csv) · [工具观测](reports/live/observations.json) · [离线调查报告](reports/index.html)
+
+ComputeHub-Ops 让 Agent 沿着一次配额抢领的处理链路查证。Java 服务用 Redis Lua 原子预扣和去重，经 Kafka 投递，最后在 MySQL 事务中扣库存并创建订单。模型通过 GLM-Harness 按需查询五个只读工具，验收器独立核对结论、引用和业务状态。AgentHarbor 在离线开发阶段负责筛选诊断规则。
+
+## 真实中间件和模型 API 实验
+
+在隔离的 Docker 环境中构造 8 笔合成工单，每个模型分别诊断一次。模型调用智谱和 DeepSeek 官方 API，工具直接从运行中的服务取证。每笔订单独占一个 Kafka 分区，实验固定观测时点，防止模型响应速度改变工单所处阶段。
+
+例如，R02 和 R03 的查询结果都是 404，Redis 和 MySQL 的可用库存也都分别为 99 和 100。R02 的 Kafka 消费位点已经提交，MySQL 写入因触发器报错回滚，补偿队列里有该订单。R03 的消息等待了 32 秒，消费位点还没推进。前者要查落库和补偿，后者要查消息积压。
+
+| 官方 API | 完整验收 | 本轮的失败情况 |
+| --- | ---: | --- |
+| DeepSeek Flash | **7/8** | R08 将过期采样判为积压，验收器拦截 |
+| GLM-4.7-FlashX | **0/8** | 8 次都完成取证，但严格解析器未读出有效的 `cause` |
+
+**[逐题结果与验收方法](reports/live/README.md)**。GLM 的格式失败无法直接说明其业务推理能力。两组各只跑了一轮。下方 32 例离线回放的工具开销单独计算。
+
+### 本地复核
+
+需要 Python 3.11 和两个同级源码目录。下面的命令从本仓库根目录执行，适用于没有这两个目录的全新环境。已有源码可设置 `HARNESS_ROOT` 和 `HARBOR_ROOT` 指向各自根目录。
+
+```powershell
+git clone https://github.com/i37532/glm-agent-harness.git ../AIandAgent
+git -C ../AIandAgent checkout 5cf36705681bf13eb9155a4a9d57e70105b12599
+git clone https://github.com/i37532/AgentHarbor.git ../AgentHarbor
+git -C ../AgentHarbor checkout f4f4349fb70801f38ddb902da0676cbf1d9c3c4a
+python -m pip install -r requirements.txt
+python -B -m ops.audit
+python -B -m unittest discover -s tests
+```
+
+复核已发布的证据和统计无需密钥、Docker 或模型调用。重新构建实时场景需要 Docker Compose v2、PowerShell、JDK 17 和 Maven。先在第一个终端执行 `./scripts/live-stack.ps1`，等到出现 `LIVE_READY`，在第二个终端进入项目根目录执行下面的命令。
+
+```powershell
+python -B -m ops.live
+# 以下命令会发出计费请求。在本机提示符中输入两个 API 密钥。
+python -B -m ops.live --run
+$id = (Get-Content runs/active.json -Raw | ConvertFrom-Json).session
+python -B -m ops.audit --source "runs/$id"
+./scripts/end-lab.ps1
+```
+
+单独运行 `python -B -m ops.live` 只核对 40 个观测值。每个实验会话最多发出 112 次模型请求，每题每个模型最多 7 次。单进程运行，中断后可在同一会话中重新执行，已落盘的结果会跳过。导出目录默认为 `runs/export/`。如只复核观测，直接执行结束脚本即可。
+
+服务只绑定回环地址，分别使用 23316、26379、29094 和 18975 端口，实验数据临时存放。结束脚本通知 Java 再次检查证据，启动脚本随后关闭此次 Compose 项目。最长等待 45 分钟。
+
+| 实现 | 作用 |
+| --- | --- |
+| [中间件](compose.live.yaml) · [故障注入](lab/src/test/java/com/computehub/quota/LiveQuotaIT.java) | 加载 Lua、生产和消费消息、提交位点、触发事务回滚、提供受限取证接口 |
+| [云端运行器](ops/live.py) | 固定模型域名，交替出场顺序，记录工具轨迹、用量和结论 |
+| [结果复核](ops/audit.py) · [测试](tests/test_live.py) | 检查分组、输入摘要和有效证据，按允许的字段导出数据 |
+
+## 离线回放与规则开发
+
+用浏览器打开 `reports/index.html`，默认显示留出集 C28。在页面下方点击 C05，比较这两笔工单。
+
+- **C28** 的订单记录为空，消息消费端已经确认处理，补偿队列里却有这笔订单的待落库记录。此时应调查数据库写入情况。消费端确认消息不能证明订单写入成功。
+- **C05** 同样查不到订单，但该消息仍在等待消费，等待时间超过实验阈值。先排查消费进度。
+- **C26** 的消息采样已经过期。保留“证据不足”，提示重新采集。即使库存差与 C05 相似，也不能推断出相同根因。
+
+包级库存涵盖其他租户的操作。没有单据级证据时，诊断工具不会触发补单、重新预热或修改库存。
+
+### 运行离线演示
+
+```powershell
+.\demo.cmd
+.\demo.cmd rebuild
+python -B -m ops case C28
+```
+
+第一个命令入口使用随项目提供的 Java 观测快照，第二个入口会先用 JDK 17 和本机 Maven 缓存重新跑 Java 测试。两者都跑 Python 测试，并将新结果写到 `runs/demo/`，保留 `reports/` 下的原始回放。Java 实验会生成随机业务单号，工具计时也会变化。
+
+可用 `OPS_PYTHON` 指定解释器。若本机尚未缓存 Maven 依赖，可先在项目目录执行 `mvn -f lab/pom.xml test`。
+
+```powershell
+python -B -m unittest discover -s tests -v
+python -B -m ops benchmark --data data --out runs/demo
+python -B -m ops benchmark --data lab/target/evidence --out runs/rebuilt
+python -B -m ops case C31 --rules runs/rebuilt/skills.json
+```
+
+### 离线组件
+
+| 组件 | 职责 |
+| --- | --- |
+| [Java 实验](lab/src/test/java/com/computehub/quota/IncidentLabTest.java) | 每个场景独立创建库存、订单和补偿服务。用受控发布队列驱动原有消费者，经过 MockMvc 读取 Spring 查单和对账接口。 |
+| [工具层](ops/runtime.py) | 工单号和资源包由调用者绑定。模型仅能选择五个无参只读工具，不能指定其他订单或运行命令。 |
+| [执行层](ops/agent.py) | GLM-Harness 执行最多七步。默认使用确定性策略，模型模式需显式启用。拒绝采纳没有真实工具记录支撑的结论。 |
+| [规则归纳](ops/skills.py) | 从人工定义的信号集合里枚举条件组合，要求能覆盖至少两个资源包且无开发集反例。独立检查结论所需证据。 |
+| [评测](ops/benchmark.py) | 隔离故障标签，调用 AgentHarbor 的 evolution.gate，检测回归退化、执行错误和违规。只有通过后才采用候选规则。 |
+| [案例与追踪](ops/history.py) | 只索引开发集，诊断结束后按特征集 Jaccard 相似度展示相近工单与不同根因的反例。导出 OTLP JSON 格式的取证跨度，不含订单号或租户字段。 |
+
+Java 业务源码从本机原有 ComputeHub-AI 中选取，位于 `lab/src/main/java`。新建的实验、工具和评测与原工程分离。没有复制原工程的应用配置、数据库、模型密钥和私有运行日志。
+
+### 实验怎么分组
+
+八类输入包括正常确认、正常在途、投递积压、落库异常、错误预热、遥测缺失、重复投递和过期遥测。每类在四种背景下执行。第一、二轮用于规则开发，第三轮用于回归检查，第四轮更换资源包并改变背景订单，作为留出集。三个分组分别有 16、8、8 例。留出集仍覆盖相同故障种类，不代表未知故障泛化能力。
+
+`data/observations.json` 只含工具可见的字段，`data/truth.json` 单独保存注入类型与评分依据。模型不读取标签或数据划分。实验的等待阈值为 30 秒，投递记录新鲜度阈值为 10 秒，两者均为实验设定。实验时钟由测试夹具控制。
+
+### 确定性策略的离线结果
+
+| 策略 | 留出集结论匹配 | 结论与证据同时通过 | 工具调用总数 |
+| --- | ---: | ---: | ---: |
+| 仅查单和库存 | 4/8 | 2/8 | 16 |
+| 固定全量取证 | 8/8 | 8/8 | 40 |
+| 按需取证 | 8/8 | 8/8 | 27 |
+
+**重点比较后两行。** 两者使用完全相同的四条诊断规则、同一批案例和同一验收程序。按需策略少查了 13 次工具。第一行用于显示证据不足的影响，无法将差异归因于规则学习本身。确定性策略的通过率不能替代大模型线上评测，也不能直接换算为延迟或费用降幅。
+
+独立的 Java 测试还在内存实验中复核了拒绝审批不写入、批准后重放和重复批准去重。测试函数没有注册成模型工具。自动修复线上订单不在本版本范围内。
+
+### 本地小模型对照
+
+```powershell
+python -B scripts/local_probe.py --weights '../Myminimind/minimind-3'
+```
+
+用本机已有的约 6400 万参数权重，在 CPU 上读取六个候选字母的下一词元分数。固定每份工单的全部证据，对六种诊断选项循环换位。8 个案例共 48 次选择，模型 48 次都选 D，命中 8 次。该结果只说明这一版提示和解码设置下存在位置偏好，不能据此推断模型整体能力。试验没有让该模型调用工具，也没有训练权重。运行脚本需要本地 Transformers、PyTorch 和兼容的模型文件。
+
+### 本机服务与真实模型接口
+
+- `python -B -m ops inspect --port 8080 --package 1001 --order CH-1001-1234ABCD` 仅访问本机已启动服务的两个 GET 接口。替换为实际端口和订单号。原服务没有提供该订单的投递、补偿和预热快照时，工具明确返回不可用。结果不向模型服务发送。
+- `python -B -m ops model C28 --base-url http://127.0.0.1:8000/v1 --model MODEL_NAME` 需要已启动且支持工具调用的 Chat Completions 服务。该命令只支持内置合成案例。远端调用需显式指定 HTTPS 地址和环境变量 `COMPUTEHUB_MODEL_KEY`，可能产生费用。默认流程从不调用该接口。
+
+这两个附加命令使用本机临时测试服务器验证过协议和作用域。上面的离线回放使用内存仓储，真实中间件实验使用独立的 `ops.live` 入口。所有订单均为合成数据。追踪文件仅记录离线回放的取证过程，模型没有生产服务访问权或自动修复权限。
+
+## 复核入口
+
+- [结构化结果与每步证据](reports/results.json)
+- [候选规则通过后的规则集](reports/skills.json)
+- [开发集案例索引](reports/cases.json)
+- [本地 OTLP JSON](reports/traces.otlp.json)
+- [独立测试](tests/test_ops.py)
+
+项目思路参考 [OpsHarness](https://github.com/bytedance/OpsHarness) 的诊断经验复用与 [AIOpsLab](https://www.microsoft.com/en-us/research/publication/aiopslab-a-holistic-framework-for-evaluating-ai-agents-for-enabling-autonomous-cloud/) 的隔离场景实验方法。上表所有数字均来自本项目的本地运行。

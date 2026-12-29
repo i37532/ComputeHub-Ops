@@ -1,0 +1,2 @@
+# Python 3.11+ with sibling copies of glm-agent-harness and AgentHarbor.
+pydantic>=2,<3

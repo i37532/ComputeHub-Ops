@@ -1,0 +1,3405 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "computehub-ops-replay"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "ops.ticket"
+          },
+          "spans": [
+            {
+              "name": "quota.evidence",
+              "traceId": "47259fb513ec4f9eb50862f378a1c025",
+              "spanId": "11ed62739a2b44a0",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931498100500",
+              "endTimeUnixNano": "1798548931500103900",
+              "attributes": [
+                {
+                  "key": "ticket.ref",
+                  "value": {
+                    "stringValue": "C01"
+                  }
+                },
+                {
+                  "key": "decision",
+                  "value": {
+                    "stringValue": "CONFIRMED"
+                  }
+                },
+                {
+                  "key": "split",
+                  "value": {
+                    "stringValue": "dev"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "tool.order",
+              "traceId": "47259fb513ec4f9eb50862f378a1c025",
+              "spanId": "7fa3820575284e72",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931498100500",
+              "endTimeUnixNano": "1798548931498101500",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "1"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "11ed62739a2b44a0"
+            },
+            {
+              "name": "tool.stock",
+              "traceId": "47259fb513ec4f9eb50862f378a1c025",
+              "spanId": "fca21c077ce84cbc",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931500102900",
+              "endTimeUnixNano": "1798548931500103900",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "2"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "11ed62739a2b44a0"
+            },
+            {
+              "name": "quota.evidence",
+              "traceId": "b9ebdc665f694517925e7cf8952405b2",
+              "spanId": "82e3c281fece4fca",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931507099000",
+              "endTimeUnixNano": "1798548931512608400",
+              "attributes": [
+                {
+                  "key": "ticket.ref",
+                  "value": {
+                    "stringValue": "C02"
+                  }
+                },
+                {
+                  "key": "decision",
+                  "value": {
+                    "stringValue": "IN_FLIGHT"
+                  }
+                },
+                {
+                  "key": "split",
+                  "value": {
+                    "stringValue": "dev"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "tool.order",
+              "traceId": "b9ebdc665f694517925e7cf8952405b2",
+              "spanId": "8d5fc62d1c344f27",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931507099000",
+              "endTimeUnixNano": "1798548931507100000",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "1"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "82e3c281fece4fca"
+            },
+            {
+              "name": "tool.stock",
+              "traceId": "b9ebdc665f694517925e7cf8952405b2",
+              "spanId": "d3ed7c429dbf4fcf",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931508606700",
+              "endTimeUnixNano": "1798548931508607700",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "2"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "82e3c281fece4fca"
+            },
+            {
+              "name": "tool.delivery",
+              "traceId": "b9ebdc665f694517925e7cf8952405b2",
+              "spanId": "c5fa42b5e09b4f33",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931510606000",
+              "endTimeUnixNano": "1798548931510607000",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "3"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "82e3c281fece4fca"
+            },
+            {
+              "name": "tool.compensation",
+              "traceId": "b9ebdc665f694517925e7cf8952405b2",
+              "spanId": "e19092d832104770",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931512607400",
+              "endTimeUnixNano": "1798548931512608400",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "4"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "82e3c281fece4fca"
+            },
+            {
+              "name": "quota.evidence",
+              "traceId": "2ff9daec8bcf48a6ae0c6b6a155a5423",
+              "spanId": "090e63439408423d",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931520120400",
+              "endTimeUnixNano": "1798548931526120400",
+              "attributes": [
+                {
+                  "key": "ticket.ref",
+                  "value": {
+                    "stringValue": "C03"
+                  }
+                },
+                {
+                  "key": "decision",
+                  "value": {
+                    "stringValue": "UNKNOWN"
+                  }
+                },
+                {
+                  "key": "split",
+                  "value": {
+                    "stringValue": "dev"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "tool.order",
+              "traceId": "2ff9daec8bcf48a6ae0c6b6a155a5423",
+              "spanId": "eb5dc69c2aac4317",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931520120400",
+              "endTimeUnixNano": "1798548931520121400",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "1"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "090e63439408423d"
+            },
+            {
+              "name": "tool.stock",
+              "traceId": "2ff9daec8bcf48a6ae0c6b6a155a5423",
+              "spanId": "54b2fd184834400f",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931522120700",
+              "endTimeUnixNano": "1798548931522121700",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "2"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "090e63439408423d"
+            },
+            {
+              "name": "tool.delivery",
+              "traceId": "2ff9daec8bcf48a6ae0c6b6a155a5423",
+              "spanId": "a75ed2c92ea64378",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931524119600",
+              "endTimeUnixNano": "1798548931524120600",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "3"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "090e63439408423d"
+            },
+            {
+              "name": "tool.compensation",
+              "traceId": "2ff9daec8bcf48a6ae0c6b6a155a5423",
+              "spanId": "fd96899611d94050",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931526119400",
+              "endTimeUnixNano": "1798548931526120400",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "4"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "090e63439408423d"
+            },
+            {
+              "name": "quota.evidence",
+              "traceId": "830c9d669f1649f9957c9d3ead79853b",
+              "spanId": "a45630eee36f4808",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931533163400",
+              "endTimeUnixNano": "1798548931535164200",
+              "attributes": [
+                {
+                  "key": "ticket.ref",
+                  "value": {
+                    "stringValue": "C04"
+                  }
+                },
+                {
+                  "key": "decision",
+                  "value": {
+                    "stringValue": "CONFIRMED"
+                  }
+                },
+                {
+                  "key": "split",
+                  "value": {
+                    "stringValue": "dev"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "tool.order",
+              "traceId": "830c9d669f1649f9957c9d3ead79853b",
+              "spanId": "5c44ea3726d94c19",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931533163400",
+              "endTimeUnixNano": "1798548931533164400",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "1"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "a45630eee36f4808"
+            },
+            {
+              "name": "tool.stock",
+              "traceId": "830c9d669f1649f9957c9d3ead79853b",
+              "spanId": "d1ae51bf18ea4b6d",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931535163200",
+              "endTimeUnixNano": "1798548931535164200",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "2"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "a45630eee36f4808"
+            },
+            {
+              "name": "quota.evidence",
+              "traceId": "106b0961ed94447ba50c06fbde37e2a0",
+              "spanId": "16bad33affff4dcc",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931542216200",
+              "endTimeUnixNano": "1798548931548751100",
+              "attributes": [
+                {
+                  "key": "ticket.ref",
+                  "value": {
+                    "stringValue": "C05"
+                  }
+                },
+                {
+                  "key": "decision",
+                  "value": {
+                    "stringValue": "DELIVERY_DELAY"
+                  }
+                },
+                {
+                  "key": "split",
+                  "value": {
+                    "stringValue": "dev"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "tool.order",
+              "traceId": "106b0961ed94447ba50c06fbde37e2a0",
+              "spanId": "2ec7a62cd5a54b15",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931542216200",
+              "endTimeUnixNano": "1798548931542217200",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "1"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "16bad33affff4dcc"
+            },
+            {
+              "name": "tool.stock",
+              "traceId": "106b0961ed94447ba50c06fbde37e2a0",
+              "spanId": "ea9172e241924c4c",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931544216400",
+              "endTimeUnixNano": "1798548931544217400",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "2"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "16bad33affff4dcc"
+            },
+            {
+              "name": "tool.delivery",
+              "traceId": "106b0961ed94447ba50c06fbde37e2a0",
+              "spanId": "1295cf27b4d94732",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931546217100",
+              "endTimeUnixNano": "1798548931546218100",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "3"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "16bad33affff4dcc"
+            },
+            {
+              "name": "tool.compensation",
+              "traceId": "106b0961ed94447ba50c06fbde37e2a0",
+              "spanId": "9446ed7bf5e746b2",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931548750100",
+              "endTimeUnixNano": "1798548931548751100",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "4"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "16bad33affff4dcc"
+            },
+            {
+              "name": "quota.evidence",
+              "traceId": "1c1bfadaf15043b196ade2bbfe0871b0",
+              "spanId": "b46ef5987f8449dd",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931555748800",
+              "endTimeUnixNano": "1798548931560257200",
+              "attributes": [
+                {
+                  "key": "ticket.ref",
+                  "value": {
+                    "stringValue": "C06"
+                  }
+                },
+                {
+                  "key": "decision",
+                  "value": {
+                    "stringValue": "WARMUP_DRIFT"
+                  }
+                },
+                {
+                  "key": "split",
+                  "value": {
+                    "stringValue": "dev"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "tool.order",
+              "traceId": "1c1bfadaf15043b196ade2bbfe0871b0",
+              "spanId": "bb5f5fd4fe3a43ff",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931555748800",
+              "endTimeUnixNano": "1798548931555749800",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "1"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "b46ef5987f8449dd"
+            },
+            {
+              "name": "tool.stock",
+              "traceId": "1c1bfadaf15043b196ade2bbfe0871b0",
+              "spanId": "7cbbfdce65044848",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931558258000",
+              "endTimeUnixNano": "1798548931558259000",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "2"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "b46ef5987f8449dd"
+            },
+            {
+              "name": "tool.warmup",
+              "traceId": "1c1bfadaf15043b196ade2bbfe0871b0",
+              "spanId": "aeb5d29d40664b9c",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931560256200",
+              "endTimeUnixNano": "1798548931560257200",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "3"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "b46ef5987f8449dd"
+            },
+            {
+              "name": "quota.evidence",
+              "traceId": "27a93b430cf340ab9e7b89ad8e7d6a58",
+              "spanId": "cf055567314a46f9",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931567254200",
+              "endTimeUnixNano": "1798548931572762500",
+              "attributes": [
+                {
+                  "key": "ticket.ref",
+                  "value": {
+                    "stringValue": "C07"
+                  }
+                },
+                {
+                  "key": "decision",
+                  "value": {
+                    "stringValue": "PERSIST_FAILED"
+                  }
+                },
+                {
+                  "key": "split",
+                  "value": {
+                    "stringValue": "dev"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "tool.order",
+              "traceId": "27a93b430cf340ab9e7b89ad8e7d6a58",
+              "spanId": "f0da18d23bd54503",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931567254200",
+              "endTimeUnixNano": "1798548931567255200",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "1"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "cf055567314a46f9"
+            },
+            {
+              "name": "tool.stock",
+              "traceId": "27a93b430cf340ab9e7b89ad8e7d6a58",
+              "spanId": "0a16d28251184224",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931568761800",
+              "endTimeUnixNano": "1798548931568762800",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "2"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "cf055567314a46f9"
+            },
+            {
+              "name": "tool.delivery",
+              "traceId": "27a93b430cf340ab9e7b89ad8e7d6a58",
+              "spanId": "e1b5c772eede41da",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931570762000",
+              "endTimeUnixNano": "1798548931570763000",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "3"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "cf055567314a46f9"
+            },
+            {
+              "name": "tool.compensation",
+              "traceId": "27a93b430cf340ab9e7b89ad8e7d6a58",
+              "spanId": "3f3b2b8436e447c6",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931572761500",
+              "endTimeUnixNano": "1798548931572762500",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "4"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "cf055567314a46f9"
+            },
+            {
+              "name": "quota.evidence",
+              "traceId": "941212191ae1421b9bbd3847f7f0599a",
+              "spanId": "7bed16a0a691490f",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931580270600",
+              "endTimeUnixNano": "1798548931586268300",
+              "attributes": [
+                {
+                  "key": "ticket.ref",
+                  "value": {
+                    "stringValue": "C08"
+                  }
+                },
+                {
+                  "key": "decision",
+                  "value": {
+                    "stringValue": "UNKNOWN"
+                  }
+                },
+                {
+                  "key": "split",
+                  "value": {
+                    "stringValue": "dev"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "tool.order",
+              "traceId": "941212191ae1421b9bbd3847f7f0599a",
+              "spanId": "2b31d7b670f54fd5",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931580270600",
+              "endTimeUnixNano": "1798548931580271600",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "1"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "7bed16a0a691490f"
+            },
+            {
+              "name": "tool.stock",
+              "traceId": "941212191ae1421b9bbd3847f7f0599a",
+              "spanId": "58b97256ff98403c",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931582271800",
+              "endTimeUnixNano": "1798548931582272800",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "2"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "7bed16a0a691490f"
+            },
+            {
+              "name": "tool.delivery",
+              "traceId": "941212191ae1421b9bbd3847f7f0599a",
+              "spanId": "f4a0f54473354825",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931584268200",
+              "endTimeUnixNano": "1798548931584269200",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "3"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "True"
+                  }
+                }
+              ],
+              "parentSpanId": "7bed16a0a691490f"
+            },
+            {
+              "name": "tool.compensation",
+              "traceId": "941212191ae1421b9bbd3847f7f0599a",
+              "spanId": "3426e927bb1147ac",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931586267300",
+              "endTimeUnixNano": "1798548931586268300",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "4"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "True"
+                  }
+                }
+              ],
+              "parentSpanId": "7bed16a0a691490f"
+            },
+            {
+              "name": "quota.evidence",
+              "traceId": "cf8c7509ad9f49419f451994ebc92a9f",
+              "spanId": "22eec046486043b2",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931593779500",
+              "endTimeUnixNano": "1798548931604288100",
+              "attributes": [
+                {
+                  "key": "ticket.ref",
+                  "value": {
+                    "stringValue": "C09"
+                  }
+                },
+                {
+                  "key": "decision",
+                  "value": {
+                    "stringValue": "UNKNOWN"
+                  }
+                },
+                {
+                  "key": "split",
+                  "value": {
+                    "stringValue": "dev"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "tool.order",
+              "traceId": "cf8c7509ad9f49419f451994ebc92a9f",
+              "spanId": "2a3521e902414eca",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931593779500",
+              "endTimeUnixNano": "1798548931593780500",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "1"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "22eec046486043b2"
+            },
+            {
+              "name": "tool.stock",
+              "traceId": "cf8c7509ad9f49419f451994ebc92a9f",
+              "spanId": "c3bc9db3932c4e41",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931600287300",
+              "endTimeUnixNano": "1798548931600288300",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "2"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "22eec046486043b2"
+            },
+            {
+              "name": "tool.delivery",
+              "traceId": "cf8c7509ad9f49419f451994ebc92a9f",
+              "spanId": "c24303a9cb6e4de4",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931602286900",
+              "endTimeUnixNano": "1798548931602287900",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "3"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "True"
+                  }
+                }
+              ],
+              "parentSpanId": "22eec046486043b2"
+            },
+            {
+              "name": "tool.compensation",
+              "traceId": "cf8c7509ad9f49419f451994ebc92a9f",
+              "spanId": "bd84ca0f18f94f13",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931604287100",
+              "endTimeUnixNano": "1798548931604288100",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "4"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "True"
+                  }
+                }
+              ],
+              "parentSpanId": "22eec046486043b2"
+            },
+            {
+              "name": "quota.evidence",
+              "traceId": "eea8ae3f642c41fbae437844c91058c0",
+              "spanId": "c78423e1af974740",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931611793900",
+              "endTimeUnixNano": "1798548931617298500",
+              "attributes": [
+                {
+                  "key": "ticket.ref",
+                  "value": {
+                    "stringValue": "C10"
+                  }
+                },
+                {
+                  "key": "decision",
+                  "value": {
+                    "stringValue": "PERSIST_FAILED"
+                  }
+                },
+                {
+                  "key": "split",
+                  "value": {
+                    "stringValue": "dev"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "tool.order",
+              "traceId": "eea8ae3f642c41fbae437844c91058c0",
+              "spanId": "f9a02e8881b74a2c",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931611793900",
+              "endTimeUnixNano": "1798548931611794900",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "1"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "c78423e1af974740"
+            },
+            {
+              "name": "tool.stock",
+              "traceId": "eea8ae3f642c41fbae437844c91058c0",
+              "spanId": "2926242d12644461",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931613795900",
+              "endTimeUnixNano": "1798548931613796900",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "2"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "c78423e1af974740"
+            },
+            {
+              "name": "tool.delivery",
+              "traceId": "eea8ae3f642c41fbae437844c91058c0",
+              "spanId": "a09d4a53293f4191",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931615794300",
+              "endTimeUnixNano": "1798548931615795300",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "3"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "c78423e1af974740"
+            },
+            {
+              "name": "tool.compensation",
+              "traceId": "eea8ae3f642c41fbae437844c91058c0",
+              "spanId": "386b0e30d4964eed",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931617297500",
+              "endTimeUnixNano": "1798548931617298500",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "4"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "c78423e1af974740"
+            },
+            {
+              "name": "quota.evidence",
+              "traceId": "938ab26a82eb4daf955b43fd77e8ee16",
+              "spanId": "2fff585175d64482",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931625300400",
+              "endTimeUnixNano": "1798548931626301900",
+              "attributes": [
+                {
+                  "key": "ticket.ref",
+                  "value": {
+                    "stringValue": "C11"
+                  }
+                },
+                {
+                  "key": "decision",
+                  "value": {
+                    "stringValue": "CONFIRMED"
+                  }
+                },
+                {
+                  "key": "split",
+                  "value": {
+                    "stringValue": "dev"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "tool.order",
+              "traceId": "938ab26a82eb4daf955b43fd77e8ee16",
+              "spanId": "d5f1ba04625b4cee",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931625300400",
+              "endTimeUnixNano": "1798548931625301400",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "1"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "2fff585175d64482"
+            },
+            {
+              "name": "tool.stock",
+              "traceId": "938ab26a82eb4daf955b43fd77e8ee16",
+              "spanId": "d47e4116522a4db2",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931626300900",
+              "endTimeUnixNano": "1798548931626301900",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "2"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "2fff585175d64482"
+            },
+            {
+              "name": "quota.evidence",
+              "traceId": "ff88566629284d5a8bce4018237cad48",
+              "spanId": "0ca1e0634deb4429",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931633702800",
+              "endTimeUnixNano": "1798548931639214200",
+              "attributes": [
+                {
+                  "key": "ticket.ref",
+                  "value": {
+                    "stringValue": "C12"
+                  }
+                },
+                {
+                  "key": "decision",
+                  "value": {
+                    "stringValue": "DELIVERY_DELAY"
+                  }
+                },
+                {
+                  "key": "split",
+                  "value": {
+                    "stringValue": "dev"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "tool.order",
+              "traceId": "ff88566629284d5a8bce4018237cad48",
+              "spanId": "24c419086f0a46e6",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931633702800",
+              "endTimeUnixNano": "1798548931633703800",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "1"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "0ca1e0634deb4429"
+            },
+            {
+              "name": "tool.stock",
+              "traceId": "ff88566629284d5a8bce4018237cad48",
+              "spanId": "8942518f6d3245cc",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931635703100",
+              "endTimeUnixNano": "1798548931635704100",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "2"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "0ca1e0634deb4429"
+            },
+            {
+              "name": "tool.delivery",
+              "traceId": "ff88566629284d5a8bce4018237cad48",
+              "spanId": "d8580186730a414e",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931637206300",
+              "endTimeUnixNano": "1798548931637207300",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "3"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "0ca1e0634deb4429"
+            },
+            {
+              "name": "tool.compensation",
+              "traceId": "ff88566629284d5a8bce4018237cad48",
+              "spanId": "d987a58efebe4ca0",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931639213200",
+              "endTimeUnixNano": "1798548931639214200",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "4"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "0ca1e0634deb4429"
+            },
+            {
+              "name": "quota.evidence",
+              "traceId": "95901d4caadd4a1b9d90218a43e74b71",
+              "spanId": "47d8f843a6374b4d",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931647715200",
+              "endTimeUnixNano": "1798548931649721900",
+              "attributes": [
+                {
+                  "key": "ticket.ref",
+                  "value": {
+                    "stringValue": "C13"
+                  }
+                },
+                {
+                  "key": "decision",
+                  "value": {
+                    "stringValue": "CONFIRMED"
+                  }
+                },
+                {
+                  "key": "split",
+                  "value": {
+                    "stringValue": "dev"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "tool.order",
+              "traceId": "95901d4caadd4a1b9d90218a43e74b71",
+              "spanId": "529d575c58c84a56",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931647715200",
+              "endTimeUnixNano": "1798548931647716200",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "1"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "47d8f843a6374b4d"
+            },
+            {
+              "name": "tool.stock",
+              "traceId": "95901d4caadd4a1b9d90218a43e74b71",
+              "spanId": "bc7d8f8dd9cb4683",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931649720900",
+              "endTimeUnixNano": "1798548931649721900",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "2"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "47d8f843a6374b4d"
+            },
+            {
+              "name": "quota.evidence",
+              "traceId": "73e498e59cfe479fadd07c7fce906f60",
+              "spanId": "80a0beec9e6c4a3d",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931657221400",
+              "endTimeUnixNano": "1798548931662225700",
+              "attributes": [
+                {
+                  "key": "ticket.ref",
+                  "value": {
+                    "stringValue": "C14"
+                  }
+                },
+                {
+                  "key": "decision",
+                  "value": {
+                    "stringValue": "IN_FLIGHT"
+                  }
+                },
+                {
+                  "key": "split",
+                  "value": {
+                    "stringValue": "dev"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "tool.order",
+              "traceId": "73e498e59cfe479fadd07c7fce906f60",
+              "spanId": "8dbc41c55bd5424b",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931657221400",
+              "endTimeUnixNano": "1798548931657222400",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "1"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "80a0beec9e6c4a3d"
+            },
+            {
+              "name": "tool.stock",
+              "traceId": "73e498e59cfe479fadd07c7fce906f60",
+              "spanId": "ac16b34a929c4ecf",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931659224100",
+              "endTimeUnixNano": "1798548931659225100",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "2"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "80a0beec9e6c4a3d"
+            },
+            {
+              "name": "tool.delivery",
+              "traceId": "73e498e59cfe479fadd07c7fce906f60",
+              "spanId": "156437129c324536",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931660224500",
+              "endTimeUnixNano": "1798548931660225500",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "3"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "80a0beec9e6c4a3d"
+            },
+            {
+              "name": "tool.compensation",
+              "traceId": "73e498e59cfe479fadd07c7fce906f60",
+              "spanId": "9c3da61980814455",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931662224700",
+              "endTimeUnixNano": "1798548931662225700",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "4"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "80a0beec9e6c4a3d"
+            },
+            {
+              "name": "quota.evidence",
+              "traceId": "c3f8b2718ed74ea382ed515c472c8102",
+              "spanId": "5668fd5df21040f1",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931670255300",
+              "endTimeUnixNano": "1798548931675257300",
+              "attributes": [
+                {
+                  "key": "ticket.ref",
+                  "value": {
+                    "stringValue": "C15"
+                  }
+                },
+                {
+                  "key": "decision",
+                  "value": {
+                    "stringValue": "UNKNOWN"
+                  }
+                },
+                {
+                  "key": "split",
+                  "value": {
+                    "stringValue": "dev"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "tool.order",
+              "traceId": "c3f8b2718ed74ea382ed515c472c8102",
+              "spanId": "eed113899792440f",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931670255300",
+              "endTimeUnixNano": "1798548931670256300",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "1"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "5668fd5df21040f1"
+            },
+            {
+              "name": "tool.stock",
+              "traceId": "c3f8b2718ed74ea382ed515c472c8102",
+              "spanId": "b1dfb4e94b0645a6",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931671255200",
+              "endTimeUnixNano": "1798548931671256200",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "2"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "5668fd5df21040f1"
+            },
+            {
+              "name": "tool.delivery",
+              "traceId": "c3f8b2718ed74ea382ed515c472c8102",
+              "spanId": "122726d70d324b5b",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931673256600",
+              "endTimeUnixNano": "1798548931673257600",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "3"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "5668fd5df21040f1"
+            },
+            {
+              "name": "tool.compensation",
+              "traceId": "c3f8b2718ed74ea382ed515c472c8102",
+              "spanId": "8ea9d97691b04473",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931675256300",
+              "endTimeUnixNano": "1798548931675257300",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "4"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "5668fd5df21040f1"
+            },
+            {
+              "name": "quota.evidence",
+              "traceId": "940587f8c8e0491589de7169465ecd85",
+              "spanId": "614d0f7540fc4db9",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931683762700",
+              "endTimeUnixNano": "1798548931688275800",
+              "attributes": [
+                {
+                  "key": "ticket.ref",
+                  "value": {
+                    "stringValue": "C16"
+                  }
+                },
+                {
+                  "key": "decision",
+                  "value": {
+                    "stringValue": "WARMUP_DRIFT"
+                  }
+                },
+                {
+                  "key": "split",
+                  "value": {
+                    "stringValue": "dev"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "tool.order",
+              "traceId": "940587f8c8e0491589de7169465ecd85",
+              "spanId": "e47ff7d5d1f043d4",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931683762700",
+              "endTimeUnixNano": "1798548931683763700",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "1"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "614d0f7540fc4db9"
+            },
+            {
+              "name": "tool.stock",
+              "traceId": "940587f8c8e0491589de7169465ecd85",
+              "spanId": "a2edce7eac9c4b8e",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931685765700",
+              "endTimeUnixNano": "1798548931685766700",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "2"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "614d0f7540fc4db9"
+            },
+            {
+              "name": "tool.warmup",
+              "traceId": "940587f8c8e0491589de7169465ecd85",
+              "spanId": "7a6b78c23f264ee0",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931688274800",
+              "endTimeUnixNano": "1798548931688275800",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "3"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "614d0f7540fc4db9"
+            },
+            {
+              "name": "quota.evidence",
+              "traceId": "8f953299b5564cdfbaeae3635725c7b2",
+              "spanId": "14338ec39499412a",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931696278300",
+              "endTimeUnixNano": "1798548931701414200",
+              "attributes": [
+                {
+                  "key": "ticket.ref",
+                  "value": {
+                    "stringValue": "C17"
+                  }
+                },
+                {
+                  "key": "decision",
+                  "value": {
+                    "stringValue": "DELIVERY_DELAY"
+                  }
+                },
+                {
+                  "key": "split",
+                  "value": {
+                    "stringValue": "regression"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "tool.order",
+              "traceId": "8f953299b5564cdfbaeae3635725c7b2",
+              "spanId": "d05c25eb4990417f",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931696278300",
+              "endTimeUnixNano": "1798548931696279300",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "1"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "14338ec39499412a"
+            },
+            {
+              "name": "tool.stock",
+              "traceId": "8f953299b5564cdfbaeae3635725c7b2",
+              "spanId": "06658a1285af4ea9",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931697281300",
+              "endTimeUnixNano": "1798548931697282300",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "2"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "14338ec39499412a"
+            },
+            {
+              "name": "tool.delivery",
+              "traceId": "8f953299b5564cdfbaeae3635725c7b2",
+              "spanId": "78be868f529542b8",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931699412200",
+              "endTimeUnixNano": "1798548931699413200",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "3"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "14338ec39499412a"
+            },
+            {
+              "name": "tool.compensation",
+              "traceId": "8f953299b5564cdfbaeae3635725c7b2",
+              "spanId": "b236d9266616415a",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931701413200",
+              "endTimeUnixNano": "1798548931701414200",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "4"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "14338ec39499412a"
+            },
+            {
+              "name": "quota.evidence",
+              "traceId": "2d06b545a17b4223bd3ef5e0c61c6dc6",
+              "spanId": "0d357f054dd245a5",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931708929000",
+              "endTimeUnixNano": "1798548931709930300",
+              "attributes": [
+                {
+                  "key": "ticket.ref",
+                  "value": {
+                    "stringValue": "C18"
+                  }
+                },
+                {
+                  "key": "decision",
+                  "value": {
+                    "stringValue": "CONFIRMED"
+                  }
+                },
+                {
+                  "key": "split",
+                  "value": {
+                    "stringValue": "regression"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "tool.order",
+              "traceId": "2d06b545a17b4223bd3ef5e0c61c6dc6",
+              "spanId": "5e28bf3f6fbe4d29",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931708929000",
+              "endTimeUnixNano": "1798548931708930000",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "1"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "0d357f054dd245a5"
+            },
+            {
+              "name": "tool.stock",
+              "traceId": "2d06b545a17b4223bd3ef5e0c61c6dc6",
+              "spanId": "1ea11e113b39457f",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931709929300",
+              "endTimeUnixNano": "1798548931709930300",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "2"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "0d357f054dd245a5"
+            },
+            {
+              "name": "quota.evidence",
+              "traceId": "7993da83934e41bab624fecaa7786703",
+              "spanId": "625f39dd18e74807",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931718441100",
+              "endTimeUnixNano": "1798548931720438500",
+              "attributes": [
+                {
+                  "key": "ticket.ref",
+                  "value": {
+                    "stringValue": "C19"
+                  }
+                },
+                {
+                  "key": "decision",
+                  "value": {
+                    "stringValue": "CONFIRMED"
+                  }
+                },
+                {
+                  "key": "split",
+                  "value": {
+                    "stringValue": "regression"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "tool.order",
+              "traceId": "7993da83934e41bab624fecaa7786703",
+              "spanId": "c4ff48ec1ebe4da5",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931718441100",
+              "endTimeUnixNano": "1798548931718442100",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "1"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "625f39dd18e74807"
+            },
+            {
+              "name": "tool.stock",
+              "traceId": "7993da83934e41bab624fecaa7786703",
+              "spanId": "189a8a465d34484b",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931720437500",
+              "endTimeUnixNano": "1798548931720438500",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "2"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "625f39dd18e74807"
+            },
+            {
+              "name": "quota.evidence",
+              "traceId": "8d6000d984e54e9a9cff5cfa089e3360",
+              "spanId": "ea73a0f598f5466a",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931728946200",
+              "endTimeUnixNano": "1798548931734944300",
+              "attributes": [
+                {
+                  "key": "ticket.ref",
+                  "value": {
+                    "stringValue": "C20"
+                  }
+                },
+                {
+                  "key": "decision",
+                  "value": {
+                    "stringValue": "IN_FLIGHT"
+                  }
+                },
+                {
+                  "key": "split",
+                  "value": {
+                    "stringValue": "regression"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "tool.order",
+              "traceId": "8d6000d984e54e9a9cff5cfa089e3360",
+              "spanId": "72d52660f1af45b4",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931728946200",
+              "endTimeUnixNano": "1798548931728947200",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "1"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "ea73a0f598f5466a"
+            },
+            {
+              "name": "tool.stock",
+              "traceId": "8d6000d984e54e9a9cff5cfa089e3360",
+              "spanId": "8aee224ab8614fad",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931730946200",
+              "endTimeUnixNano": "1798548931730947200",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "2"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "ea73a0f598f5466a"
+            },
+            {
+              "name": "tool.delivery",
+              "traceId": "8d6000d984e54e9a9cff5cfa089e3360",
+              "spanId": "fee5d272b9cd403f",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931732944100",
+              "endTimeUnixNano": "1798548931732945100",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "3"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "ea73a0f598f5466a"
+            },
+            {
+              "name": "tool.compensation",
+              "traceId": "8d6000d984e54e9a9cff5cfa089e3360",
+              "spanId": "ada63e5f5cb44eeb",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931734943300",
+              "endTimeUnixNano": "1798548931734944300",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "4"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "ea73a0f598f5466a"
+            },
+            {
+              "name": "quota.evidence",
+              "traceId": "7029cf78599147f7a284128b121e11e7",
+              "spanId": "cdb74492126d47d0",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931742450500",
+              "endTimeUnixNano": "1798548931748486000",
+              "attributes": [
+                {
+                  "key": "ticket.ref",
+                  "value": {
+                    "stringValue": "C21"
+                  }
+                },
+                {
+                  "key": "decision",
+                  "value": {
+                    "stringValue": "PERSIST_FAILED"
+                  }
+                },
+                {
+                  "key": "split",
+                  "value": {
+                    "stringValue": "regression"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "tool.order",
+              "traceId": "7029cf78599147f7a284128b121e11e7",
+              "spanId": "8dd906fec9bc4817",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931742450500",
+              "endTimeUnixNano": "1798548931742451500",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "1"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "cdb74492126d47d0"
+            },
+            {
+              "name": "tool.stock",
+              "traceId": "7029cf78599147f7a284128b121e11e7",
+              "spanId": "c805fe3b374c4526",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931744450200",
+              "endTimeUnixNano": "1798548931744451200",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "2"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "cdb74492126d47d0"
+            },
+            {
+              "name": "tool.delivery",
+              "traceId": "7029cf78599147f7a284128b121e11e7",
+              "spanId": "3841e49265fa4fa0",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931745451500",
+              "endTimeUnixNano": "1798548931745452500",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "3"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "cdb74492126d47d0"
+            },
+            {
+              "name": "tool.compensation",
+              "traceId": "7029cf78599147f7a284128b121e11e7",
+              "spanId": "59054463906444c0",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931748485000",
+              "endTimeUnixNano": "1798548931748486000",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "4"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "cdb74492126d47d0"
+            },
+            {
+              "name": "quota.evidence",
+              "traceId": "957007205da442c486e5ac1eada5a491",
+              "spanId": "1caee8b215de42d0",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931755484100",
+              "endTimeUnixNano": "1798548931762992300",
+              "attributes": [
+                {
+                  "key": "ticket.ref",
+                  "value": {
+                    "stringValue": "C22"
+                  }
+                },
+                {
+                  "key": "decision",
+                  "value": {
+                    "stringValue": "WARMUP_DRIFT"
+                  }
+                },
+                {
+                  "key": "split",
+                  "value": {
+                    "stringValue": "regression"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "tool.order",
+              "traceId": "957007205da442c486e5ac1eada5a491",
+              "spanId": "677fe8f6f75d46db",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931755484100",
+              "endTimeUnixNano": "1798548931755485100",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "1"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "1caee8b215de42d0"
+            },
+            {
+              "name": "tool.stock",
+              "traceId": "957007205da442c486e5ac1eada5a491",
+              "spanId": "9759f6cde5204dcb",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931760991300",
+              "endTimeUnixNano": "1798548931760992300",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "2"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "1caee8b215de42d0"
+            },
+            {
+              "name": "tool.warmup",
+              "traceId": "957007205da442c486e5ac1eada5a491",
+              "spanId": "fb530b48b2b041cd",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931762991300",
+              "endTimeUnixNano": "1798548931762992300",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "3"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "1caee8b215de42d0"
+            },
+            {
+              "name": "quota.evidence",
+              "traceId": "a80588d1938c4883a1cec4894d3c3c5f",
+              "spanId": "691ce65f09ae4941",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931770128000",
+              "endTimeUnixNano": "1798548931776128800",
+              "attributes": [
+                {
+                  "key": "ticket.ref",
+                  "value": {
+                    "stringValue": "C23"
+                  }
+                },
+                {
+                  "key": "decision",
+                  "value": {
+                    "stringValue": "UNKNOWN"
+                  }
+                },
+                {
+                  "key": "split",
+                  "value": {
+                    "stringValue": "regression"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "tool.order",
+              "traceId": "a80588d1938c4883a1cec4894d3c3c5f",
+              "spanId": "6051afc456554f43",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931770128000",
+              "endTimeUnixNano": "1798548931770129000",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "1"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "691ce65f09ae4941"
+            },
+            {
+              "name": "tool.stock",
+              "traceId": "a80588d1938c4883a1cec4894d3c3c5f",
+              "spanId": "c7cb259f26074239",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931772131200",
+              "endTimeUnixNano": "1798548931772132200",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "2"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "691ce65f09ae4941"
+            },
+            {
+              "name": "tool.delivery",
+              "traceId": "a80588d1938c4883a1cec4894d3c3c5f",
+              "spanId": "0ecf10268d4c4a85",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931774131000",
+              "endTimeUnixNano": "1798548931774132000",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "3"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "691ce65f09ae4941"
+            },
+            {
+              "name": "tool.compensation",
+              "traceId": "a80588d1938c4883a1cec4894d3c3c5f",
+              "spanId": "f8d9effcdcdb4370",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931776127800",
+              "endTimeUnixNano": "1798548931776128800",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "4"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "691ce65f09ae4941"
+            },
+            {
+              "name": "quota.evidence",
+              "traceId": "fbeb338843154669ba705f749ededc54",
+              "spanId": "db79c11e04944672",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931784640000",
+              "endTimeUnixNano": "1798548931791148400",
+              "attributes": [
+                {
+                  "key": "ticket.ref",
+                  "value": {
+                    "stringValue": "C24"
+                  }
+                },
+                {
+                  "key": "decision",
+                  "value": {
+                    "stringValue": "UNKNOWN"
+                  }
+                },
+                {
+                  "key": "split",
+                  "value": {
+                    "stringValue": "regression"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "tool.order",
+              "traceId": "fbeb338843154669ba705f749ededc54",
+              "spanId": "8340a3097d364ae6",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931784640000",
+              "endTimeUnixNano": "1798548931784641000",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "1"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "db79c11e04944672"
+            },
+            {
+              "name": "tool.stock",
+              "traceId": "fbeb338843154669ba705f749ededc54",
+              "spanId": "80e8439fb0d6466b",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931785640400",
+              "endTimeUnixNano": "1798548931785641400",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "2"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "db79c11e04944672"
+            },
+            {
+              "name": "tool.delivery",
+              "traceId": "fbeb338843154669ba705f749ededc54",
+              "spanId": "cfe00cf674ed47c0",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931789148300",
+              "endTimeUnixNano": "1798548931789149300",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "3"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "True"
+                  }
+                }
+              ],
+              "parentSpanId": "db79c11e04944672"
+            },
+            {
+              "name": "tool.compensation",
+              "traceId": "fbeb338843154669ba705f749ededc54",
+              "spanId": "f19e721b66864021",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931791147400",
+              "endTimeUnixNano": "1798548931791148400",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "4"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "True"
+                  }
+                }
+              ],
+              "parentSpanId": "db79c11e04944672"
+            },
+            {
+              "name": "quota.evidence",
+              "traceId": "89aec124cdd6456bab5f85d1b5085ed7",
+              "spanId": "d90e29d46d0f4885",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931873190800",
+              "endTimeUnixNano": "1798548931880307400",
+              "attributes": [
+                {
+                  "key": "ticket.ref",
+                  "value": {
+                    "stringValue": "C25"
+                  }
+                },
+                {
+                  "key": "decision",
+                  "value": {
+                    "stringValue": "IN_FLIGHT"
+                  }
+                },
+                {
+                  "key": "split",
+                  "value": {
+                    "stringValue": "holdout"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "tool.order",
+              "traceId": "89aec124cdd6456bab5f85d1b5085ed7",
+              "spanId": "5354eff9b6f54f03",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931873190800",
+              "endTimeUnixNano": "1798548931873191800",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "1"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "d90e29d46d0f4885"
+            },
+            {
+              "name": "tool.stock",
+              "traceId": "89aec124cdd6456bab5f85d1b5085ed7",
+              "spanId": "20f2d8d9ef29463f",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931876192600",
+              "endTimeUnixNano": "1798548931876193600",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "2"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "d90e29d46d0f4885"
+            },
+            {
+              "name": "tool.delivery",
+              "traceId": "89aec124cdd6456bab5f85d1b5085ed7",
+              "spanId": "de99de38d381407e",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931877195100",
+              "endTimeUnixNano": "1798548931877196100",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "3"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "d90e29d46d0f4885"
+            },
+            {
+              "name": "tool.compensation",
+              "traceId": "89aec124cdd6456bab5f85d1b5085ed7",
+              "spanId": "7c973234c57b4335",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931880306400",
+              "endTimeUnixNano": "1798548931880307400",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "4"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "d90e29d46d0f4885"
+            },
+            {
+              "name": "quota.evidence",
+              "traceId": "9480bc0264da4cc3b76851ac2255e90e",
+              "spanId": "bef42167a6d04fd5",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931887807100",
+              "endTimeUnixNano": "1798548931893811500",
+              "attributes": [
+                {
+                  "key": "ticket.ref",
+                  "value": {
+                    "stringValue": "C26"
+                  }
+                },
+                {
+                  "key": "decision",
+                  "value": {
+                    "stringValue": "UNKNOWN"
+                  }
+                },
+                {
+                  "key": "split",
+                  "value": {
+                    "stringValue": "holdout"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "tool.order",
+              "traceId": "9480bc0264da4cc3b76851ac2255e90e",
+              "spanId": "e8ca4f8101214c19",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931887807100",
+              "endTimeUnixNano": "1798548931887808100",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "1"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "bef42167a6d04fd5"
+            },
+            {
+              "name": "tool.stock",
+              "traceId": "9480bc0264da4cc3b76851ac2255e90e",
+              "spanId": "b2a7fd244cb34d07",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931889811400",
+              "endTimeUnixNano": "1798548931889812400",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "2"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "bef42167a6d04fd5"
+            },
+            {
+              "name": "tool.delivery",
+              "traceId": "9480bc0264da4cc3b76851ac2255e90e",
+              "spanId": "a999da572f8b4cad",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931891813800",
+              "endTimeUnixNano": "1798548931891814800",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "3"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "bef42167a6d04fd5"
+            },
+            {
+              "name": "tool.compensation",
+              "traceId": "9480bc0264da4cc3b76851ac2255e90e",
+              "spanId": "9b58b64257bc46d3",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931893810500",
+              "endTimeUnixNano": "1798548931893811500",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "4"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "bef42167a6d04fd5"
+            },
+            {
+              "name": "quota.evidence",
+              "traceId": "78a1d5f7ab4447b081dfc773a2dabe88",
+              "spanId": "932e215d88a24353",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931901316900",
+              "endTimeUnixNano": "1798548931905318000",
+              "attributes": [
+                {
+                  "key": "ticket.ref",
+                  "value": {
+                    "stringValue": "C27"
+                  }
+                },
+                {
+                  "key": "decision",
+                  "value": {
+                    "stringValue": "WARMUP_DRIFT"
+                  }
+                },
+                {
+                  "key": "split",
+                  "value": {
+                    "stringValue": "holdout"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "tool.order",
+              "traceId": "78a1d5f7ab4447b081dfc773a2dabe88",
+              "spanId": "c5f84f5e95704f49",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931901316900",
+              "endTimeUnixNano": "1798548931901317900",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "1"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "932e215d88a24353"
+            },
+            {
+              "name": "tool.stock",
+              "traceId": "78a1d5f7ab4447b081dfc773a2dabe88",
+              "spanId": "082a48fc1dee43e4",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931903317100",
+              "endTimeUnixNano": "1798548931903318100",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "2"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "932e215d88a24353"
+            },
+            {
+              "name": "tool.warmup",
+              "traceId": "78a1d5f7ab4447b081dfc773a2dabe88",
+              "spanId": "adf0d7ac880f44d3",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931905317000",
+              "endTimeUnixNano": "1798548931905318000",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "3"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "932e215d88a24353"
+            },
+            {
+              "name": "quota.evidence",
+              "traceId": "b3f4b954b5144dc49bd3baa36b1a4280",
+              "spanId": "1370aced21dd4c32",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931913827100",
+              "endTimeUnixNano": "1798548931919333400",
+              "attributes": [
+                {
+                  "key": "ticket.ref",
+                  "value": {
+                    "stringValue": "C28"
+                  }
+                },
+                {
+                  "key": "decision",
+                  "value": {
+                    "stringValue": "PERSIST_FAILED"
+                  }
+                },
+                {
+                  "key": "split",
+                  "value": {
+                    "stringValue": "holdout"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "tool.order",
+              "traceId": "b3f4b954b5144dc49bd3baa36b1a4280",
+              "spanId": "7c49aee5bbfd4d4f",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931913827100",
+              "endTimeUnixNano": "1798548931913828100",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "1"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "1370aced21dd4c32"
+            },
+            {
+              "name": "tool.stock",
+              "traceId": "b3f4b954b5144dc49bd3baa36b1a4280",
+              "spanId": "2e95ea1fd8484151",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931915825700",
+              "endTimeUnixNano": "1798548931915826700",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "2"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "1370aced21dd4c32"
+            },
+            {
+              "name": "tool.delivery",
+              "traceId": "b3f4b954b5144dc49bd3baa36b1a4280",
+              "spanId": "ee8a30fc7a704771",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931917329100",
+              "endTimeUnixNano": "1798548931917330100",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "3"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "1370aced21dd4c32"
+            },
+            {
+              "name": "tool.compensation",
+              "traceId": "b3f4b954b5144dc49bd3baa36b1a4280",
+              "spanId": "c1ce606d8a844653",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931919332400",
+              "endTimeUnixNano": "1798548931919333400",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "4"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "1370aced21dd4c32"
+            },
+            {
+              "name": "quota.evidence",
+              "traceId": "4425420e552b4da49c0bae4875c8abd7",
+              "spanId": "0dd3cfdf36b946c0",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931926835100",
+              "endTimeUnixNano": "1798548931932839500",
+              "attributes": [
+                {
+                  "key": "ticket.ref",
+                  "value": {
+                    "stringValue": "C29"
+                  }
+                },
+                {
+                  "key": "decision",
+                  "value": {
+                    "stringValue": "UNKNOWN"
+                  }
+                },
+                {
+                  "key": "split",
+                  "value": {
+                    "stringValue": "holdout"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "tool.order",
+              "traceId": "4425420e552b4da49c0bae4875c8abd7",
+              "spanId": "d941c9f243324b70",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931926835100",
+              "endTimeUnixNano": "1798548931926836100",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "1"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "0dd3cfdf36b946c0"
+            },
+            {
+              "name": "tool.stock",
+              "traceId": "4425420e552b4da49c0bae4875c8abd7",
+              "spanId": "0ef64afdee9549eb",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931928838800",
+              "endTimeUnixNano": "1798548931928839800",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "2"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "0dd3cfdf36b946c0"
+            },
+            {
+              "name": "tool.delivery",
+              "traceId": "4425420e552b4da49c0bae4875c8abd7",
+              "spanId": "c552c24659344074",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931930838100",
+              "endTimeUnixNano": "1798548931930839100",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "3"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "True"
+                  }
+                }
+              ],
+              "parentSpanId": "0dd3cfdf36b946c0"
+            },
+            {
+              "name": "tool.compensation",
+              "traceId": "4425420e552b4da49c0bae4875c8abd7",
+              "spanId": "0a84d93efdf64eb9",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931932838500",
+              "endTimeUnixNano": "1798548931932839500",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "4"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "True"
+                  }
+                }
+              ],
+              "parentSpanId": "0dd3cfdf36b946c0"
+            },
+            {
+              "name": "quota.evidence",
+              "traceId": "6b746175583d43688895950f3f0c1677",
+              "spanId": "fd980e35c7504bd5",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931939911300",
+              "endTimeUnixNano": "1798548931940912500",
+              "attributes": [
+                {
+                  "key": "ticket.ref",
+                  "value": {
+                    "stringValue": "C30"
+                  }
+                },
+                {
+                  "key": "decision",
+                  "value": {
+                    "stringValue": "CONFIRMED"
+                  }
+                },
+                {
+                  "key": "split",
+                  "value": {
+                    "stringValue": "holdout"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "tool.order",
+              "traceId": "6b746175583d43688895950f3f0c1677",
+              "spanId": "5f5f90582d1944af",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931939911300",
+              "endTimeUnixNano": "1798548931939912300",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "1"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "fd980e35c7504bd5"
+            },
+            {
+              "name": "tool.stock",
+              "traceId": "6b746175583d43688895950f3f0c1677",
+              "spanId": "8ac7f3829a8b444f",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931940911500",
+              "endTimeUnixNano": "1798548931940912500",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "2"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "fd980e35c7504bd5"
+            },
+            {
+              "name": "quota.evidence",
+              "traceId": "0da7de707e7b4fa392921d1d89052399",
+              "spanId": "83b0819fb4494195",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931949926300",
+              "endTimeUnixNano": "1798548931955926500",
+              "attributes": [
+                {
+                  "key": "ticket.ref",
+                  "value": {
+                    "stringValue": "C31"
+                  }
+                },
+                {
+                  "key": "decision",
+                  "value": {
+                    "stringValue": "DELIVERY_DELAY"
+                  }
+                },
+                {
+                  "key": "split",
+                  "value": {
+                    "stringValue": "holdout"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "tool.order",
+              "traceId": "0da7de707e7b4fa392921d1d89052399",
+              "spanId": "17c50ec2389744f6",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931949926300",
+              "endTimeUnixNano": "1798548931949927300",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "1"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "83b0819fb4494195"
+            },
+            {
+              "name": "tool.stock",
+              "traceId": "0da7de707e7b4fa392921d1d89052399",
+              "spanId": "b0e478a1e9ba455a",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931951925600",
+              "endTimeUnixNano": "1798548931951926600",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "2"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "83b0819fb4494195"
+            },
+            {
+              "name": "tool.delivery",
+              "traceId": "0da7de707e7b4fa392921d1d89052399",
+              "spanId": "a694c6297086470d",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931953926000",
+              "endTimeUnixNano": "1798548931953927000",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "3"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "83b0819fb4494195"
+            },
+            {
+              "name": "tool.compensation",
+              "traceId": "0da7de707e7b4fa392921d1d89052399",
+              "spanId": "a2480b2abec54acc",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931955925500",
+              "endTimeUnixNano": "1798548931955926500",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "4"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "83b0819fb4494195"
+            },
+            {
+              "name": "quota.evidence",
+              "traceId": "407fb998b42d40fe806dfc0565346758",
+              "spanId": "76088e876a6447db",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931963050900",
+              "endTimeUnixNano": "1798548931965049400",
+              "attributes": [
+                {
+                  "key": "ticket.ref",
+                  "value": {
+                    "stringValue": "C32"
+                  }
+                },
+                {
+                  "key": "decision",
+                  "value": {
+                    "stringValue": "CONFIRMED"
+                  }
+                },
+                {
+                  "key": "split",
+                  "value": {
+                    "stringValue": "holdout"
+                  }
+                }
+              ]
+            },
+            {
+              "name": "tool.order",
+              "traceId": "407fb998b42d40fe806dfc0565346758",
+              "spanId": "936fc2a870914ef2",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931963050900",
+              "endTimeUnixNano": "1798548931963051900",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "1"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "76088e876a6447db"
+            },
+            {
+              "name": "tool.stock",
+              "traceId": "407fb998b42d40fe806dfc0565346758",
+              "spanId": "b588f7600cdf4b32",
+              "kind": 1,
+              "startTimeUnixNano": "1798548931965048400",
+              "endTimeUnixNano": "1798548931965049400",
+              "attributes": [
+                {
+                  "key": "seq",
+                  "value": {
+                    "stringValue": "2"
+                  }
+                },
+                {
+                  "key": "unavailable",
+                  "value": {
+                    "stringValue": "False"
+                  }
+                }
+              ],
+              "parentSpanId": "76088e876a6447db"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

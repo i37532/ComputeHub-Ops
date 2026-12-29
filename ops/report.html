@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ComputeHub-Ops · 配额工单调查</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f9;color:#162738;font:14px/1.6 "Segoe UI","Microsoft YaHei",sans-serif}
+header{background:#11293b;color:white}header section{display:flex;align-items:center;padding:18px 0;gap:14px}header strong{font:650 20px "Segoe UI",sans-serif;letter-spacing:-.4px}
+header i{border-left:1px solid #557081;height:20px}header span{color:#c8dae4}header small{margin-left:auto;color:#91e6d3}
+main,header section{width:min(1152px,93%);margin:auto}h1{margin:24px 0 0;font-size:26px;letter-spacing:-.5px}
+p{margin:6px 0;color:#526778}b{font-weight:650}#stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px 0}
+article,aside,#detail,details{background:#fff;border:1px solid #dbe4eb;border-radius:12px}
+article{padding:16px 20px}article strong{display:block;font-size:28px;color:#09685f;font-variant-numeric:tabular-nums}
+small{color:#627688;font-size:12px}.panel{display:grid;grid-template-columns:300px minmax(0,1fr);gap:16px}
+aside{overflow:hidden;align-self:start}#group{display:flex;padding:14px 12px;background:#e8eff3;gap:4px}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}#group button{flex:1;padding:5px 0;border-radius:6px}
+#group button.sel{background:#fff;color:#115f5c;font-weight:bold;box-shadow:0 1px 4px #18384d23}
+#cases{max-height:540px;overflow:auto}#cases button{display:flex;align-items:center;text-align:left;gap:14px;width:100%;padding:13px 15px;border-top:1px solid #ecf0f4;border-left:4px solid transparent}
+#cases button:hover{background:#f5fafb}#cases button.sel{border-left-color:#0a8075;background:#e9f7f4}
+#cases small{margin-left:auto}code{font:13px Consolas,monospace;color:#4a647a}#detail{padding:20px 24px}h2{font-size:20px;margin:2px 0 6px}h3{font-size:14px;margin:20px 0 4px}
+.flag{color:#00695e;background:#e0f4ed;font-weight:600;border-radius:6px;padding:4px 9px;font-size:12px;float:right}.fail{background:#ffead0;color:#83451d}
+.row{display:grid;grid-template-columns:29px 1fr;gap:10px;padding:10px 0;border-top:1px solid #e6edf2}.dot{font:600 12px/25px Consolas;text-align:center;background:#e6eef8;color:#225578;border-radius:50%;width:25px;height:25px}
+.row p{margin:0;word-break:break-word}.advice{border-left:3px solid #198777;background:#f2f9f8;padding:10px 14px;margin-top:14px}
+details{margin-top:16px;padding:16px 22px}summary{font-weight:600;cursor:pointer}footer{padding:20px 0 36px;color:#5b7083}
+table{width:100%;border-collapse:collapse;text-align:left;margin-top:12px}td,th{padding:8px;border-bottom:1px solid #e3ebf2}
+@media(max-width:780px){#stats{grid-template-columns:repeat(2,1fr)}.panel{display:block}#cases{max-height:165px}#detail{margin-top:12px;padding:15px}header small,header i,header span{display:none}h1{font-size:22px}article{padding:10px}article strong{font-size:22px}table{font-size:12px}td,th{padding:4px}}
+</style></head>
+<body><header><section><svg width="30" height="30" viewBox="0 0 30 30" fill="none"><rect width="30" height="30" rx="8" fill="#137d77"/><path d="M4 15H10L13 8L17 22L20 15H26" stroke="white" stroke-width="2.3" stroke-linejoin="round"/></svg><strong>ComputeHub-Ops</strong><i></i><span>算力平台 · 工单调查</span><small>●　离线回放　/　只读</small></section></header>
+<main><h1>抢领已提交，订单落库了吗？</h1>
+<p>对照订单、库存和消息消费记录，区分正常排队、投递积压、写入失败与预热偏差。每份工单都来自隔离的 Java 内存实验。</p>
+<section id="stats"></section>
+<div class="panel"><aside><div id="group"></div><div id="cases"></div></aside><section id="detail" aria-live="polite"></section></div>
+<details open><summary>分组结果与判分口径</summary><div id="metrics"></div>
+<p>通过需要结论正确、引用的工具确实执行过、关键证据齐全。基础策略只查订单与库存。全量策略与按需策略共用同一组诊断规则，仅取证顺序和数量不同。</p>
+<p>开发集用于生成候选规则，回归集用于拦截退化。留出集更换资源包与背景订单，沿用同一组故障类型。这里衡量规则回放，不能推断线上大模型准确率。</p></details>
+<details><summary>已启用的诊断规则</summary><div id="rules"></div></details>
+<footer>GLM-Harness 执行只读工具　·　AgentHarbor 检查开发集与回归集　·　无外部请求</footer></main>
+<script>
+const d=/*DATA*/null;
+const props={matched:'已落库',missing:'查无订单',higher:'预扣库存高于数据库',lower:'预扣库存低于数据库',pending:'消息在途',recent:'等待未超时',old:'等待超时',clean:'无待处理补偿',compensating:'落库待补偿',ack:'已确认消费',load_gap:'预热数量不符'};
+const el=id=>document.getElementById(id), label={dev:'开发集',regression:'回归集',holdout:'留出集'};
+function node(parent,tag,text,cls=''){let n=document.createElement(tag);n.textContent=text;n.className=cls;parent.appendChild(n);return n}
+let current='holdout',selected=d.chosen.find(r=>r.split===current&&r.injection==='STORE_ERROR').task_id;
+const full=d.exhaustive.reduce((n,r)=>n+r.events.length,0), h=d.summary.holdout;
+for(const [name,val,tip] of [['工单总数',d.chosen.length,'按开发、回归、留出分组'],['规则审核',d.gate.accepted?'通过':'未通过',d.active.length+' 条规则生效'],['留出集通过',h.after+' / '+h.n,'结论与工具证据均需通过'],['留出集工具调用',full+' → '+h.tools_after,'全量取证 → 按需取证']]){
+ let box=node(el('stats'),'article','');node(box,'span',name);node(box,'strong',val);node(box,'small',tip)}
+const tools={order:'核对订单',stock:'核对库存',delivery:'查看投递进度',compensation:'查询落库补偿',warmup:'对照预热记录'};
+function explain(t,v){
+ if(v.unavailable)return '没有采集到本订单对应的观测数据。';
+ if(t==='stock')return '预扣库存 '+v.redisStock+'，数据库可用库存 '+v.dbAvailableStock+'，已落库 '+v.orderCount+' 单。包级库存包含其他租户的操作。';
+ if(t==='order')return v.status==='CONFIRMED'?'已查到目标订单，状态为 CONFIRMED。':'未查到目标订单。仅凭这个结果无法区分排队与失败。';
+ if(t==='warmup')return '预热时数据库有 '+v.dbAtLoad+' 份，实际加载 '+v.loaded+' 份。';
+ if(t==='compensation')return v.pendingForOrder?'发现对应订单的待处理补偿记录。':'未发现对应订单的落库补偿。';
+ return (v.acked?'已确认消费':'尚未确认消费')+'，包内待消费 '+v.pending+' 条，事件年龄 '+v.ageSec+' 秒。'+(v.sampleAgeSec>10?'采样已过期，不用于判断。':'采样有效。');
+}
+function refresh(){
+ el('group').replaceChildren();el('cases').replaceChildren();
+ for(let s of ['dev','regression','holdout']){
+ let b=node(el('group'),'button',label[s],current===s?'sel':'');b.onclick=()=>{current=s;selected=d.chosen.find(r=>r.split===s).task_id;el('cases').scrollTop=0;refresh()}}
+ for(let r of d.chosen.filter(r=>r.split===current)){
+ let b=node(el('cases'),'button','',r.task_id===selected?'sel':'');b.onclick=()=>{selected=r.task_id;refresh()};
+ node(b,'code',r.task_id);node(b,'b',d.titles[r.cause]);node(b,'small',r.events.length+' 次取证')}
+ const r=d.chosen.find(r=>r.task_id===selected),box=el('detail');box.replaceChildren();
+ node(box,'span',r.passed?'验收通过':'需复核','flag'+(r.passed?'':' fail'));
+ node(box,'h2',r.task_id+'　'+d.titles[r.cause]);node(box,'small',label[current]+'　/　资源包 '+r.packageId+'　/　'+r.policy);
+ node(box,'h3','执行轨迹');for(let e of r.events){let row=node(box,'div','','row');node(row,'span',e.n,'dot');let body=node(row,'div','');node(body,'b',tools[e.tool]+'　');node(body,'code',e.tool+'()');node(body,'p',explain(e.tool,e.data))}
+ let a=node(box,'div','','advice');node(a,'b','建议下一步');node(a,'p',d.advice[r.cause]);
+ node(box,'h3','独立验收');node(box,'p','实验预期为「'+d.titles[r.expected]+'」。基础策略结论为「'+d.titles[d.baseline.find(x=>x.task_id===selected).cause]+'」。');
+ if(r.related.length){
+ node(box,'h3','对照历史工单');node(box,'small','只检索开发集，在诊断完成后展示。点击编号查看原工单。');
+ for(let other of r.related){let p=node(box,'p','');let jump=node(p,'button',other.ref+' · '+d.titles[other.cause]);jump.style.color='#09685f';jump.style.textDecoration='underline';jump.onclick=()=>{current='dev';selected=other.ref;refresh();el('cases').querySelector('.sel').scrollIntoView({block:'nearest'})};
+ let common=other.intersection.map(k=>props[k]).join('、'),extra=other.other_only.map(k=>props[k]).join('、');
+ node(p,'span','共有证据为'+common+'。'+(extra?'该工单还记录了'+extra+'。':''))}
+ }
+}
+const table=node(el('metrics'),'table',''), keys=node(table,'tr','');
+for(let s of ['样本','基础通过','按需通过','按需调用'])node(keys,'th',s);
+for(let [s,v] of Object.entries(d.summary)){let tr=node(table,'tr','');for(let t of [label[s],v.before+'/'+v.n,v.after+'/'+v.n,v.tools_after])node(tr,'td',t)}
+let tr=node(table,'tr','');for(let t of ['留出集全量对照','—',d.exhaustive.filter(r=>r.passed).length+'/'+h.n+'（全量）',full+'（全量）'])node(tr,'td',t);
+for(let r of d.active){let p=node(el('rules'),'p','');node(p,'b',d.titles[r.then]+'　');node(p,'code',r.when.join(' + '));node(p,'span','　开发集支持 '+r.support+' 例')}
+refresh();
+</script></body></html>

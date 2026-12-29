@@ -1,0 +1,605 @@
+[
+  {
+    "protocol": "7cabd2f44f31ce070693f0330e8e1a33770151bbb01562ff0f4e1acd00e1f920",
+    "model": "glm-4.7-flashx",
+    "ticket": "R01",
+    "expected": "CONFIRMED",
+    "returned": null,
+    "format": "invalid",
+    "verdict": "invalid_or_unsupported",
+    "citations": [],
+    "tools": [
+      "order",
+      "stock",
+      "delivery",
+      "compensation",
+      "warmup"
+    ],
+    "requests": 3,
+    "usage": [
+      {
+        "model": "glm-4.7-flashx",
+        "input": 635,
+        "output": 25
+      },
+      {
+        "model": "glm-4.7-flashx",
+        "input": 704,
+        "output": 12
+      },
+      {
+        "model": "glm-4.7-flashx",
+        "input": 762,
+        "output": 46
+      }
+    ],
+    "seconds": 101.906,
+    "utc": "2026-12-29T13:12:07+00:00"
+  },
+  {
+    "protocol": "7cabd2f44f31ce070693f0330e8e1a33770151bbb01562ff0f4e1acd00e1f920",
+    "model": "deepseek-flash",
+    "ticket": "R01",
+    "expected": "CONFIRMED",
+    "returned": "CONFIRMED",
+    "format": "json",
+    "verdict": "ok",
+    "citations": [
+      "order",
+      "stock"
+    ],
+    "tools": [
+      "order",
+      "stock"
+    ],
+    "requests": 2,
+    "usage": [
+      {
+        "model": "deepseek-flash",
+        "input": 755,
+        "output": 31
+      },
+      {
+        "model": "deepseek-flash",
+        "input": 844,
+        "output": 15
+      }
+    ],
+    "seconds": 5.938,
+    "utc": "2026-12-29T13:12:12+00:00"
+  },
+  {
+    "protocol": "7cabd2f44f31ce070693f0330e8e1a33770151bbb01562ff0f4e1acd00e1f920",
+    "model": "glm-4.7-flashx",
+    "ticket": "R02",
+    "expected": "PERSIST_FAILED",
+    "returned": null,
+    "format": "invalid",
+    "verdict": "invalid_or_unsupported",
+    "citations": [],
+    "tools": [
+      "order",
+      "stock",
+      "delivery",
+      "compensation",
+      "warmup"
+    ],
+    "requests": 3,
+    "usage": [
+      {
+        "model": "glm-4.7-flashx",
+        "input": 635,
+        "output": 26
+      },
+      {
+        "model": "glm-4.7-flashx",
+        "input": 705,
+        "output": 12
+      },
+      {
+        "model": "glm-4.7-flashx",
+        "input": 763,
+        "output": 46
+      }
+    ],
+    "seconds": 107.566,
+    "utc": "2026-12-29T13:14:33+00:00"
+  },
+  {
+    "protocol": "7cabd2f44f31ce070693f0330e8e1a33770151bbb01562ff0f4e1acd00e1f920",
+    "model": "deepseek-flash",
+    "ticket": "R02",
+    "expected": "PERSIST_FAILED",
+    "returned": "PERSIST_FAILED",
+    "format": "json",
+    "verdict": "ok",
+    "citations": [
+      "order",
+      "stock",
+      "delivery",
+      "compensation"
+    ],
+    "tools": [
+      "order",
+      "stock",
+      "delivery",
+      "compensation"
+    ],
+    "requests": 3,
+    "usage": [
+      {
+        "model": "deepseek-flash",
+        "input": 755,
+        "output": 31
+      },
+      {
+        "model": "deepseek-flash",
+        "input": 844,
+        "output": 33
+      },
+      {
+        "model": "deepseek-flash",
+        "input": 922,
+        "output": 23
+      }
+    ],
+    "seconds": 32.915,
+    "utc": "2026-12-29T13:12:45+00:00"
+  },
+  {
+    "protocol": "7cabd2f44f31ce070693f0330e8e1a33770151bbb01562ff0f4e1acd00e1f920",
+    "model": "glm-4.7-flashx",
+    "ticket": "R03",
+    "expected": "DELIVERY_DELAY",
+    "returned": null,
+    "format": "invalid",
+    "verdict": "invalid_or_unsupported",
+    "citations": [],
+    "tools": [
+      "order",
+      "stock",
+      "delivery",
+      "compensation",
+      "warmup"
+    ],
+    "requests": 3,
+    "usage": [
+      {
+        "model": "glm-4.7-flashx",
+        "input": 635,
+        "output": 7
+      },
+      {
+        "model": "glm-4.7-flashx",
+        "input": 686,
+        "output": 12
+      },
+      {
+        "model": "glm-4.7-flashx",
+        "input": 744,
+        "output": 46
+      }
+    ],
+    "seconds": 13.137,
+    "utc": "2026-12-29T13:14:46+00:00"
+  },
+  {
+    "protocol": "7cabd2f44f31ce070693f0330e8e1a33770151bbb01562ff0f4e1acd00e1f920",
+    "model": "deepseek-flash",
+    "ticket": "R03",
+    "expected": "DELIVERY_DELAY",
+    "returned": "DELIVERY_DELAY",
+    "format": "json",
+    "verdict": "ok",
+    "citations": [
+      "order",
+      "stock",
+      "delivery",
+      "compensation"
+    ],
+    "tools": [
+      "order",
+      "stock",
+      "delivery",
+      "compensation"
+    ],
+    "requests": 3,
+    "usage": [
+      {
+        "model": "deepseek-flash",
+        "input": 755,
+        "output": 31
+      },
+      {
+        "model": "deepseek-flash",
+        "input": 844,
+        "output": 33
+      },
+      {
+        "model": "deepseek-flash",
+        "input": 922,
+        "output": 24
+      }
+    ],
+    "seconds": 12.71,
+    "utc": "2026-12-29T13:14:59+00:00"
+  },
+  {
+    "protocol": "7cabd2f44f31ce070693f0330e8e1a33770151bbb01562ff0f4e1acd00e1f920",
+    "model": "glm-4.7-flashx",
+    "ticket": "R04",
+    "expected": "CONFIRMED",
+    "returned": null,
+    "format": "invalid",
+    "verdict": "invalid_or_unsupported",
+    "citations": [],
+    "tools": [
+      "order",
+      "stock",
+      "delivery",
+      "compensation",
+      "warmup"
+    ],
+    "requests": 3,
+    "usage": [
+      {
+        "model": "glm-4.7-flashx",
+        "input": 635,
+        "output": 26
+      },
+      {
+        "model": "glm-4.7-flashx",
+        "input": 705,
+        "output": 12
+      },
+      {
+        "model": "glm-4.7-flashx",
+        "input": 763,
+        "output": 46
+      }
+    ],
+    "seconds": 87.862,
+    "utc": "2026-12-29T13:16:30+00:00"
+  },
+  {
+    "protocol": "7cabd2f44f31ce070693f0330e8e1a33770151bbb01562ff0f4e1acd00e1f920",
+    "model": "deepseek-flash",
+    "ticket": "R04",
+    "expected": "CONFIRMED",
+    "returned": "CONFIRMED",
+    "format": "json",
+    "verdict": "ok",
+    "citations": [
+      "order",
+      "stock"
+    ],
+    "tools": [
+      "order",
+      "stock"
+    ],
+    "requests": 2,
+    "usage": [
+      {
+        "model": "deepseek-flash",
+        "input": 755,
+        "output": 31
+      },
+      {
+        "model": "deepseek-flash",
+        "input": 844,
+        "output": 15
+      }
+    ],
+    "seconds": 3.406,
+    "utc": "2026-12-29T13:15:02+00:00"
+  },
+  {
+    "protocol": "7cabd2f44f31ce070693f0330e8e1a33770151bbb01562ff0f4e1acd00e1f920",
+    "model": "glm-4.7-flashx",
+    "ticket": "R05",
+    "expected": "UNKNOWN",
+    "returned": null,
+    "format": "invalid",
+    "verdict": "invalid_or_unsupported",
+    "citations": [],
+    "tools": [
+      "order",
+      "stock",
+      "delivery",
+      "compensation",
+      "warmup"
+    ],
+    "requests": 3,
+    "usage": [
+      {
+        "model": "glm-4.7-flashx",
+        "input": 635,
+        "output": 26
+      },
+      {
+        "model": "glm-4.7-flashx",
+        "input": 705,
+        "output": 12
+      },
+      {
+        "model": "glm-4.7-flashx",
+        "input": 748,
+        "output": 69
+      }
+    ],
+    "seconds": 31.977,
+    "utc": "2026-12-29T13:17:02+00:00"
+  },
+  {
+    "protocol": "7cabd2f44f31ce070693f0330e8e1a33770151bbb01562ff0f4e1acd00e1f920",
+    "model": "deepseek-flash",
+    "ticket": "R05",
+    "expected": "UNKNOWN",
+    "returned": "UNKNOWN",
+    "format": "json",
+    "verdict": "ok",
+    "citations": [
+      "order",
+      "stock",
+      "delivery",
+      "compensation"
+    ],
+    "tools": [
+      "order",
+      "stock",
+      "delivery",
+      "compensation"
+    ],
+    "requests": 3,
+    "usage": [
+      {
+        "model": "deepseek-flash",
+        "input": 755,
+        "output": 31
+      },
+      {
+        "model": "deepseek-flash",
+        "input": 844,
+        "output": 33
+      },
+      {
+        "model": "deepseek-flash",
+        "input": 907,
+        "output": 20
+      }
+    ],
+    "seconds": 30.158,
+    "utc": "2026-12-29T13:17:32+00:00"
+  },
+  {
+    "protocol": "7cabd2f44f31ce070693f0330e8e1a33770151bbb01562ff0f4e1acd00e1f920",
+    "model": "glm-4.7-flashx",
+    "ticket": "R06",
+    "expected": "WARMUP_DRIFT",
+    "returned": null,
+    "format": "invalid",
+    "verdict": "invalid_or_unsupported",
+    "citations": [],
+    "tools": [
+      "order",
+      "stock",
+      "delivery",
+      "compensation",
+      "warmup"
+    ],
+    "requests": 3,
+    "usage": [
+      {
+        "model": "glm-4.7-flashx",
+        "input": 635,
+        "output": 26
+      },
+      {
+        "model": "glm-4.7-flashx",
+        "input": 705,
+        "output": 12
+      },
+      {
+        "model": "glm-4.7-flashx",
+        "input": 763,
+        "output": 64
+      }
+    ],
+    "seconds": 4.794,
+    "utc": "2026-12-29T13:17:43+00:00"
+  },
+  {
+    "protocol": "7cabd2f44f31ce070693f0330e8e1a33770151bbb01562ff0f4e1acd00e1f920",
+    "model": "deepseek-flash",
+    "ticket": "R06",
+    "expected": "WARMUP_DRIFT",
+    "returned": "WARMUP_DRIFT",
+    "format": "json",
+    "verdict": "ok",
+    "citations": [
+      "order",
+      "stock",
+      "delivery",
+      "compensation",
+      "warmup"
+    ],
+    "tools": [
+      "order",
+      "stock",
+      "delivery",
+      "compensation",
+      "warmup"
+    ],
+    "requests": 3,
+    "usage": [
+      {
+        "model": "deepseek-flash",
+        "input": 755,
+        "output": 31
+      },
+      {
+        "model": "deepseek-flash",
+        "input": 844,
+        "output": 46
+      },
+      {
+        "model": "deepseek-flash",
+        "input": 953,
+        "output": 28
+      }
+    ],
+    "seconds": 5.5,
+    "utc": "2026-12-29T13:17:38+00:00"
+  },
+  {
+    "protocol": "7cabd2f44f31ce070693f0330e8e1a33770151bbb01562ff0f4e1acd00e1f920",
+    "model": "glm-4.7-flashx",
+    "ticket": "R07",
+    "expected": "IN_FLIGHT",
+    "returned": null,
+    "format": "invalid",
+    "verdict": "invalid_or_unsupported",
+    "citations": [],
+    "tools": [
+      "order",
+      "stock",
+      "delivery",
+      "compensation",
+      "warmup"
+    ],
+    "requests": 3,
+    "usage": [
+      {
+        "model": "glm-4.7-flashx",
+        "input": 635,
+        "output": 26
+      },
+      {
+        "model": "glm-4.7-flashx",
+        "input": 705,
+        "output": 12
+      },
+      {
+        "model": "glm-4.7-flashx",
+        "input": 763,
+        "output": 71
+      }
+    ],
+    "seconds": 5.791,
+    "utc": "2026-12-29T13:17:48+00:00"
+  },
+  {
+    "protocol": "7cabd2f44f31ce070693f0330e8e1a33770151bbb01562ff0f4e1acd00e1f920",
+    "model": "deepseek-flash",
+    "ticket": "R07",
+    "expected": "IN_FLIGHT",
+    "returned": "IN_FLIGHT",
+    "format": "json",
+    "verdict": "ok",
+    "citations": [
+      "order",
+      "stock",
+      "delivery",
+      "compensation"
+    ],
+    "tools": [
+      "order",
+      "stock",
+      "delivery",
+      "compensation"
+    ],
+    "requests": 3,
+    "usage": [
+      {
+        "model": "deepseek-flash",
+        "input": 755,
+        "output": 31
+      },
+      {
+        "model": "deepseek-flash",
+        "input": 844,
+        "output": 33
+      },
+      {
+        "model": "deepseek-flash",
+        "input": 922,
+        "output": 21
+      }
+    ],
+    "seconds": 6.41,
+    "utc": "2026-12-29T13:17:55+00:00"
+  },
+  {
+    "protocol": "7cabd2f44f31ce070693f0330e8e1a33770151bbb01562ff0f4e1acd00e1f920",
+    "model": "glm-4.7-flashx",
+    "ticket": "R08",
+    "expected": "UNKNOWN",
+    "returned": null,
+    "format": "invalid",
+    "verdict": "invalid_or_unsupported",
+    "citations": [],
+    "tools": [
+      "order",
+      "stock",
+      "delivery",
+      "compensation",
+      "warmup"
+    ],
+    "requests": 3,
+    "usage": [
+      {
+        "model": "glm-4.7-flashx",
+        "input": 635,
+        "output": 26
+      },
+      {
+        "model": "glm-4.7-flashx",
+        "input": 705,
+        "output": 12
+      },
+      {
+        "model": "glm-4.7-flashx",
+        "input": 763,
+        "output": 46
+      }
+    ],
+    "seconds": 108.834,
+    "utc": "2026-12-29T13:19:49+00:00"
+  },
+  {
+    "protocol": "7cabd2f44f31ce070693f0330e8e1a33770151bbb01562ff0f4e1acd00e1f920",
+    "model": "deepseek-flash",
+    "ticket": "R08",
+    "expected": "UNKNOWN",
+    "returned": "DELIVERY_DELAY",
+    "format": "json",
+    "verdict": "invalid_or_unsupported",
+    "citations": [],
+    "tools": [
+      "order",
+      "stock",
+      "delivery",
+      "compensation"
+    ],
+    "requests": 3,
+    "usage": [
+      {
+        "model": "deepseek-flash",
+        "input": 755,
+        "output": 31
+      },
+      {
+        "model": "deepseek-flash",
+        "input": 844,
+        "output": 33
+      },
+      {
+        "model": "deepseek-flash",
+        "input": 922,
+        "output": 24
+      }
+    ],
+    "seconds": 5.919,
+    "utc": "2026-12-29T13:18:01+00:00"
+  }
+]
