@@ -1,0 +1,64 @@
+{
+  "model": "glm-4.7-flashx",
+  "tickets": 8,
+  "same_observations": true,
+  "round1": {
+    "valid_cause": 0,
+    "matched": 0,
+    "passed": 0,
+    "reads": 40,
+    "attempts": 24,
+    "responses": 24,
+    "prompt_tokens": 16769,
+    "completion_tokens": 718
+  },
+  "round2": {
+    "valid_cause": 8,
+    "matched": 3,
+    "passed": 3,
+    "reads": 31,
+    "attempts": 18,
+    "responses": 18,
+    "prompt_tokens": 13898,
+    "completion_tokens": 273
+  },
+  "round3_initial": {
+    "valid_cause": 8,
+    "matched": 3,
+    "passed": 3,
+    "reads": 31,
+    "responses": 17
+  },
+  "round3": {
+    "valid_cause": 8,
+    "matched": 7,
+    "passed": 7,
+    "reads": 33,
+    "responses": 24,
+    "attempts": 24,
+    "prompt_tokens": 16667,
+    "completion_tokens": 523
+  },
+  "reviews": 7,
+  "reviewed": [
+    "R02",
+    "R05",
+    "R06",
+    "R07",
+    "R08"
+  ],
+  "recovered_vs_round2": [
+    "R02",
+    "R05",
+    "R06",
+    "R07"
+  ],
+  "regressed_vs_round2": [],
+  "fixed_within_round3": [
+    "R02",
+    "R05",
+    "R06",
+    "R07"
+  ],
+  "lost_within_round3": []
+}

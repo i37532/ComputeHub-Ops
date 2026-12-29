@@ -144,6 +144,9 @@ class OfficialClient:
         if {t["function"]["name"] for t in tools} != set(TOOLS):
             raise ValueError("Unexpected tool set")
         payload=dict(model=self.model,messages=outgoing,tools=tools,**PARAMS)
+        return await self._send(payload,step_idx)
+
+    async def _send(self, payload, step_idx):
         if step_idx>7 or len(self.usage)>=7:
             raise RuntimeError("Step limit")
         budget=self.folder/"calls.txt"
