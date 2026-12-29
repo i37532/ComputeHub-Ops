@@ -1,0 +1,123 @@
+{
+  "protocol": "2eae255585566db81f3e325cbeb9b0c7db03faec2ab8584f17ca44339736fef3",
+  "order": [
+    "R08",
+    "H04",
+    "R06",
+    "H08",
+    "R07",
+    "H03",
+    "H07",
+    "H02",
+    "R02",
+    "R01",
+    "H01",
+    "H12",
+    "R03",
+    "R05",
+    "H06",
+    "H10",
+    "H05",
+    "R04",
+    "H11",
+    "H09"
+  ],
+  "changes_vs_round4": {
+    "R06": [
+      "delivery"
+    ]
+  },
+  "models": {
+    "glm-4.7-flashx": {
+      "rounds_1_to_4": [
+        0,
+        3,
+        7,
+        6
+      ],
+      "round5": {
+        "regression": {
+          "tickets": 8,
+          "initial": 4,
+          "withheld_initial": 3,
+          "matched": 8,
+          "passed": 8,
+          "failures": [],
+          "reads": 30,
+          "reviews": 4,
+          "responses": 22,
+          "input_tokens": 16502,
+          "output_tokens": 347,
+          "harness_requests": 18,
+          "harness_replies_checked": 26
+        },
+        "holdout": {
+          "tickets": 12,
+          "initial": 3,
+          "withheld_initial": 3,
+          "matched": 11,
+          "passed": 11,
+          "failures": [
+            "H07"
+          ],
+          "reads": 50,
+          "reviews": 12,
+          "responses": 39,
+          "input_tokens": 27616,
+          "output_tokens": 802,
+          "harness_requests": 27,
+          "harness_replies_checked": 54
+        }
+      },
+      "attempts": 63,
+      "recovered": [
+        "R03",
+        "R06"
+      ],
+      "regressed": []
+    },
+    "deepseek-flash": {
+      "rounds_1_to_4": [
+        7,
+        null,
+        null,
+        8
+      ],
+      "round5": {
+        "regression": {
+          "tickets": 8,
+          "initial": 8,
+          "withheld_initial": 0,
+          "matched": 8,
+          "passed": 8,
+          "failures": [],
+          "reads": 29,
+          "reviews": 0,
+          "responses": 22,
+          "input_tokens": 21499,
+          "output_tokens": 625,
+          "harness_requests": 22,
+          "harness_replies_checked": 41
+        },
+        "holdout": {
+          "tickets": 12,
+          "initial": 9,
+          "withheld_initial": 0,
+          "matched": 12,
+          "passed": 12,
+          "failures": [],
+          "reads": 48,
+          "reviews": 3,
+          "responses": 38,
+          "input_tokens": 35770,
+          "output_tokens": 1057,
+          "harness_requests": 35,
+          "harness_replies_checked": 68
+        }
+      },
+      "attempts": 60,
+      "recovered": [],
+      "regressed": []
+    }
+  }
+}

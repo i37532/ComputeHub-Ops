@@ -1,0 +1,24 @@
+{
+  "policy_commit": "26a0714616757e7d92dd3e6b396fb423fa7c2b6c",
+  "fixture_commit": "611321bf4fec2875a3123442c37cc29b62c22ca5",
+  "policy": {
+    "ops/fifth_policy.py": "224b150317514ac8105fce6ac0b9b9414584a83b45ff873c45f33d9478ae263b",
+    "ops/harness_probe.py": "513409423b114363b49114c82496b1b86223b0e656820a41916a1635f4d2f915",
+    "ops/agent.py": "0feb32a0ea26eea09e74300a2c9316643c2edfad7929acaacdf3ecea0d34c8f4",
+    "ops/runtime.py": "6331f4a30df5224dfdcf72a49ac03566d8e483c9341cc5e8cf4b6c680521977b",
+    "ops/skills.py": "a3867cfa10ca47745ca00f9b8164fdef5254dc4c5ca97857909e1446e521b4c4",
+    "ops/live.py": "d70912a475ee5fb6e7537f8c99d49486d5806001e0220aaba90e42d515f1e107",
+    "ops/feedback.py": "affda4bc612dd294882a04417280b2a05e1d53d635ef205b487aa508a9c54b4a",
+    "ops/answers.py": "a0babb0fba0463a30e5852325c61e714dc2b5abac1f35da9598436ffcdc01849",
+    "ops/freshness.py": "63e6c058aba5c7f8fcd4664919f56e140c123bc672913da4b61eecc2996c7baf",
+    "ops/fourth.py": "96d175083d1dbec8e45252c479c7e202e191a65ba5f8bdb92c5d794ca529f6a4",
+    "ops/recover.py": "41228efcc679541abdd1f02b90bdd33d733b039db6b6e447cb893325fcd6ac08",
+    "ops/recheck.py": "7838c64a1b01579da244b86109de1726100fb40dd038728c061e2276313968d6",
+    "reports/skills.json": "49584ab0957ecdf60c764e9b141af5a6088fc6b9a404a2fd504cd2e07037fb41"
+  },
+  "fixtures": {
+    "data/holdout-truth.json": "c7e8eb5b367181b33df8735bc5942b21eb33bb84a19bec7268e881328cd5f0ac",
+    "lab/src/test/resources/held-out.json": "722b238622ea057a788ade390457269dfc97cf92040dff504f4a0524ebb396f6",
+    "lab/src/test/java/com/computehub/quota/LiveQuotaIT.java": "87b83ebb15d33e03ba3eff1638dcecdd66b2a8a27cb619d48019f1fff7067b84"
+  }
+}

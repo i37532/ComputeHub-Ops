@@ -1,0 +1,260 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 595" width="1060" height="595">
+<title>ComputeHub-Ops · 五轮逐题结果</title>
+<rect width="1060" height="595" rx="16" fill="#f5f8fb"/>
+<g font-family="Segoe UI, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#193249">
+<text x="32" y="43" font-size="26" font-weight="700" text-anchor="start" fill="#193249">逐题验收结果</text>
+<text x="212" y="42" font-size="15" font-weight="500" text-anchor="start" fill="#567089">ComputeHub-Ops   /   GLM-4.7-FlashX   +   DeepSeek Flash</text>
+<rect x="848" y="22" width="40" height="24" fill="#057965" rx="5"/>
+<path transform="translate(868 34)" d="M-7 0L-2 5L7 -5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="895" y="40" font-size="14" font-weight="500" text-anchor="start" fill="#193249">通过</text>
+<rect x="935" y="22" width="40" height="24" fill="#fee3d7" rx="5"/>
+<path transform="translate(955 34)" d="M-5 -5L5 5M5 -5L-5 5" fill="none" stroke="#ae401d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="982" y="40" font-size="14" font-weight="500" text-anchor="start" fill="#193249">失败</text>
+<rect x="22" y="68" width="637" height="504" fill="#fff" rx="5"/>
+<rect x="677" y="68" width="361" height="504" fill="#fff" rx="5"/>
+<text x="43" y="108" font-size="21" font-weight="700" text-anchor="start" fill="#193249">回归集  ·  8 题</text>
+<text x="698" y="108" font-size="21" font-weight="700" text-anchor="start" fill="#193249">独立测试集  ·  12 题</text>
+<text x="43" y="137" font-size="15" font-weight="400" text-anchor="start" fill="#567089">每列对应实际运行轮次，DeepSeek 未参加第 2、3 轮。</text>
+<text x="698" y="137" font-size="15" font-weight="400" text-anchor="start" fill="#567089">仅在第 5 轮评测。</text>
+<text x="342" y="179" font-size="17" font-weight="700" text-anchor="middle" fill="#193249">GLM</text>
+<text x="563" y="179" font-size="17" font-weight="700" text-anchor="middle" fill="#193249">DeepSeek</text>
+<text x="238" y="207" font-size="15" font-weight="600" text-anchor="middle" fill="#567089">1</text>
+<text x="290" y="207" font-size="15" font-weight="600" text-anchor="middle" fill="#567089">2</text>
+<text x="342" y="207" font-size="15" font-weight="600" text-anchor="middle" fill="#567089">3</text>
+<text x="394" y="207" font-size="15" font-weight="600" text-anchor="middle" fill="#567089">4</text>
+<text x="446" y="207" font-size="15" font-weight="600" text-anchor="middle" fill="#567089">5</text>
+<text x="511" y="207" font-size="15" font-weight="600" text-anchor="middle" fill="#567089">1</text>
+<text x="563" y="207" font-size="15" font-weight="600" text-anchor="middle" fill="#567089">4</text>
+<text x="615" y="207" font-size="15" font-weight="600" text-anchor="middle" fill="#567089">5</text>
+<text x="861" y="171" font-size="16" font-weight="700" text-anchor="middle" fill="#193249">GLM</text>
+<text x="961" y="171" font-size="16" font-weight="700" text-anchor="middle" fill="#193249">DeepSeek</text>
+<text x="43" y="239" font-size="15" font-weight="600" text-anchor="start" fill="#47647d">R01</text>
+<text x="93" y="239" font-size="15" font-weight="500" text-anchor="start" fill="#193249">重复投递</text>
+<text x="43" y="275" font-size="15" font-weight="600" text-anchor="start" fill="#47647d">R02</text>
+<text x="93" y="275" font-size="15" font-weight="500" text-anchor="start" fill="#193249">写入回滚</text>
+<text x="43" y="311" font-size="15" font-weight="600" text-anchor="start" fill="#47647d">R03</text>
+<text x="93" y="311" font-size="15" font-weight="500" text-anchor="start" fill="#193249">消费积压</text>
+<text x="43" y="347" font-size="15" font-weight="600" text-anchor="start" fill="#47647d">R04</text>
+<text x="93" y="347" font-size="15" font-weight="500" text-anchor="start" fill="#193249">正常确认</text>
+<text x="43" y="383" font-size="15" font-weight="600" text-anchor="start" fill="#47647d">R05</text>
+<text x="93" y="383" font-size="15" font-weight="500" text-anchor="start" fill="#193249">观测缺失</text>
+<text x="43" y="419" font-size="15" font-weight="600" text-anchor="start" fill="#47647d">R06</text>
+<text x="93" y="419" font-size="15" font-weight="500" text-anchor="start" fill="#193249">预热偏差</text>
+<text x="43" y="455" font-size="15" font-weight="600" text-anchor="start" fill="#47647d">R07</text>
+<text x="93" y="455" font-size="15" font-weight="500" text-anchor="start" fill="#193249">正常在途</text>
+<text x="43" y="491" font-size="15" font-weight="600" text-anchor="start" fill="#47647d">R08</text>
+<text x="93" y="491" font-size="15" font-weight="500" text-anchor="start" fill="#193249">采样过期</text>
+<text x="43" y="552" font-size="16" font-weight="700" text-anchor="start" fill="#193249">通过数</text>
+<rect x="218" y="222" width="40" height="24" fill="#fee3d7" rx="5"/>
+<path transform="translate(238 234)" d="M-5 -5L5 5M5 -5L-5 5" fill="none" stroke="#ae401d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="218" y="258" width="40" height="24" fill="#fee3d7" rx="5"/>
+<path transform="translate(238 270)" d="M-5 -5L5 5M5 -5L-5 5" fill="none" stroke="#ae401d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="218" y="294" width="40" height="24" fill="#fee3d7" rx="5"/>
+<path transform="translate(238 306)" d="M-5 -5L5 5M5 -5L-5 5" fill="none" stroke="#ae401d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="218" y="330" width="40" height="24" fill="#fee3d7" rx="5"/>
+<path transform="translate(238 342)" d="M-5 -5L5 5M5 -5L-5 5" fill="none" stroke="#ae401d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="218" y="366" width="40" height="24" fill="#fee3d7" rx="5"/>
+<path transform="translate(238 378)" d="M-5 -5L5 5M5 -5L-5 5" fill="none" stroke="#ae401d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="218" y="402" width="40" height="24" fill="#fee3d7" rx="5"/>
+<path transform="translate(238 414)" d="M-5 -5L5 5M5 -5L-5 5" fill="none" stroke="#ae401d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="218" y="438" width="40" height="24" fill="#fee3d7" rx="5"/>
+<path transform="translate(238 450)" d="M-5 -5L5 5M5 -5L-5 5" fill="none" stroke="#ae401d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="218" y="474" width="40" height="24" fill="#fee3d7" rx="5"/>
+<path transform="translate(238 486)" d="M-5 -5L5 5M5 -5L-5 5" fill="none" stroke="#ae401d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="238" y="552" font-size="16" font-weight="700" text-anchor="middle" fill="#193249">0/8</text>
+<rect x="270" y="222" width="40" height="24" fill="#057965" rx="5"/>
+<path transform="translate(290 234)" d="M-7 0L-2 5L7 -5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="270" y="258" width="40" height="24" fill="#fee3d7" rx="5"/>
+<path transform="translate(290 270)" d="M-5 -5L5 5M5 -5L-5 5" fill="none" stroke="#ae401d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="270" y="294" width="40" height="24" fill="#057965" rx="5"/>
+<path transform="translate(290 306)" d="M-7 0L-2 5L7 -5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="270" y="330" width="40" height="24" fill="#057965" rx="5"/>
+<path transform="translate(290 342)" d="M-7 0L-2 5L7 -5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="270" y="366" width="40" height="24" fill="#fee3d7" rx="5"/>
+<path transform="translate(290 378)" d="M-5 -5L5 5M5 -5L-5 5" fill="none" stroke="#ae401d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="270" y="402" width="40" height="24" fill="#fee3d7" rx="5"/>
+<path transform="translate(290 414)" d="M-5 -5L5 5M5 -5L-5 5" fill="none" stroke="#ae401d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="270" y="438" width="40" height="24" fill="#fee3d7" rx="5"/>
+<path transform="translate(290 450)" d="M-5 -5L5 5M5 -5L-5 5" fill="none" stroke="#ae401d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="270" y="474" width="40" height="24" fill="#fee3d7" rx="5"/>
+<path transform="translate(290 486)" d="M-5 -5L5 5M5 -5L-5 5" fill="none" stroke="#ae401d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="290" y="552" font-size="16" font-weight="700" text-anchor="middle" fill="#193249">3/8</text>
+<rect x="322" y="222" width="40" height="24" fill="#057965" rx="5"/>
+<path transform="translate(342 234)" d="M-7 0L-2 5L7 -5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="322" y="258" width="40" height="24" fill="#057965" rx="5"/>
+<path transform="translate(342 270)" d="M-7 0L-2 5L7 -5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="322" y="294" width="40" height="24" fill="#057965" rx="5"/>
+<path transform="translate(342 306)" d="M-7 0L-2 5L7 -5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="322" y="330" width="40" height="24" fill="#057965" rx="5"/>
+<path transform="translate(342 342)" d="M-7 0L-2 5L7 -5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="322" y="366" width="40" height="24" fill="#057965" rx="5"/>
+<path transform="translate(342 378)" d="M-7 0L-2 5L7 -5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="322" y="402" width="40" height="24" fill="#057965" rx="5"/>
+<path transform="translate(342 414)" d="M-7 0L-2 5L7 -5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="322" y="438" width="40" height="24" fill="#057965" rx="5"/>
+<path transform="translate(342 450)" d="M-7 0L-2 5L7 -5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="322" y="474" width="40" height="24" fill="#fee3d7" rx="5"/>
+<path transform="translate(342 486)" d="M-5 -5L5 5M5 -5L-5 5" fill="none" stroke="#ae401d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="342" y="552" font-size="16" font-weight="700" text-anchor="middle" fill="#193249">7/8</text>
+<rect x="374" y="222" width="40" height="24" fill="#057965" rx="5"/>
+<path transform="translate(394 234)" d="M-7 0L-2 5L7 -5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="374" y="258" width="40" height="24" fill="#057965" rx="5"/>
+<path transform="translate(394 270)" d="M-7 0L-2 5L7 -5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="374" y="294" width="40" height="24" fill="#fee3d7" rx="5"/>
+<path transform="translate(394 306)" d="M-5 -5L5 5M5 -5L-5 5" fill="none" stroke="#ae401d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="374" y="330" width="40" height="24" fill="#057965" rx="5"/>
+<path transform="translate(394 342)" d="M-7 0L-2 5L7 -5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="374" y="366" width="40" height="24" fill="#057965" rx="5"/>
+<path transform="translate(394 378)" d="M-7 0L-2 5L7 -5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="374" y="402" width="40" height="24" fill="#fee3d7" rx="5"/>
+<path transform="translate(394 414)" d="M-5 -5L5 5M5 -5L-5 5" fill="none" stroke="#ae401d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="374" y="438" width="40" height="24" fill="#057965" rx="5"/>
+<path transform="translate(394 450)" d="M-7 0L-2 5L7 -5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="374" y="474" width="40" height="24" fill="#057965" rx="5"/>
+<path transform="translate(394 486)" d="M-7 0L-2 5L7 -5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="394" y="552" font-size="16" font-weight="700" text-anchor="middle" fill="#193249">6/8</text>
+<rect x="426" y="222" width="40" height="24" fill="#057965" rx="5"/>
+<path transform="translate(446 234)" d="M-7 0L-2 5L7 -5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="426" y="258" width="40" height="24" fill="#057965" rx="5"/>
+<path transform="translate(446 270)" d="M-7 0L-2 5L7 -5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="426" y="294" width="40" height="24" fill="#057965" rx="5"/>
+<path transform="translate(446 306)" d="M-7 0L-2 5L7 -5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="426" y="330" width="40" height="24" fill="#057965" rx="5"/>
+<path transform="translate(446 342)" d="M-7 0L-2 5L7 -5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="426" y="366" width="40" height="24" fill="#057965" rx="5"/>
+<path transform="translate(446 378)" d="M-7 0L-2 5L7 -5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="426" y="402" width="40" height="24" fill="#057965" rx="5"/>
+<path transform="translate(446 414)" d="M-7 0L-2 5L7 -5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="426" y="438" width="40" height="24" fill="#057965" rx="5"/>
+<path transform="translate(446 450)" d="M-7 0L-2 5L7 -5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="426" y="474" width="40" height="24" fill="#057965" rx="5"/>
+<path transform="translate(446 486)" d="M-7 0L-2 5L7 -5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="446" y="552" font-size="16" font-weight="700" text-anchor="middle" fill="#193249">8/8</text>
+<rect x="491" y="222" width="40" height="24" fill="#057965" rx="5"/>
+<path transform="translate(511 234)" d="M-7 0L-2 5L7 -5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="491" y="258" width="40" height="24" fill="#057965" rx="5"/>
+<path transform="translate(511 270)" d="M-7 0L-2 5L7 -5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="491" y="294" width="40" height="24" fill="#057965" rx="5"/>
+<path transform="translate(511 306)" d="M-7 0L-2 5L7 -5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="491" y="330" width="40" height="24" fill="#057965" rx="5"/>
+<path transform="translate(511 342)" d="M-7 0L-2 5L7 -5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="491" y="366" width="40" height="24" fill="#057965" rx="5"/>
+<path transform="translate(511 378)" d="M-7 0L-2 5L7 -5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="491" y="402" width="40" height="24" fill="#057965" rx="5"/>
+<path transform="translate(511 414)" d="M-7 0L-2 5L7 -5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="491" y="438" width="40" height="24" fill="#057965" rx="5"/>
+<path transform="translate(511 450)" d="M-7 0L-2 5L7 -5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="491" y="474" width="40" height="24" fill="#fee3d7" rx="5"/>
+<path transform="translate(511 486)" d="M-5 -5L5 5M5 -5L-5 5" fill="none" stroke="#ae401d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="511" y="552" font-size="16" font-weight="700" text-anchor="middle" fill="#193249">7/8</text>
+<rect x="543" y="222" width="40" height="24" fill="#057965" rx="5"/>
+<path transform="translate(563 234)" d="M-7 0L-2 5L7 -5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="543" y="258" width="40" height="24" fill="#057965" rx="5"/>
+<path transform="translate(563 270)" d="M-7 0L-2 5L7 -5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="543" y="294" width="40" height="24" fill="#057965" rx="5"/>
+<path transform="translate(563 306)" d="M-7 0L-2 5L7 -5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="543" y="330" width="40" height="24" fill="#057965" rx="5"/>
+<path transform="translate(563 342)" d="M-7 0L-2 5L7 -5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="543" y="366" width="40" height="24" fill="#057965" rx="5"/>
+<path transform="translate(563 378)" d="M-7 0L-2 5L7 -5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="543" y="402" width="40" height="24" fill="#057965" rx="5"/>
+<path transform="translate(563 414)" d="M-7 0L-2 5L7 -5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="543" y="438" width="40" height="24" fill="#057965" rx="5"/>
+<path transform="translate(563 450)" d="M-7 0L-2 5L7 -5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="543" y="474" width="40" height="24" fill="#057965" rx="5"/>
+<path transform="translate(563 486)" d="M-7 0L-2 5L7 -5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="563" y="552" font-size="16" font-weight="700" text-anchor="middle" fill="#193249">8/8</text>
+<rect x="595" y="222" width="40" height="24" fill="#057965" rx="5"/>
+<path transform="translate(615 234)" d="M-7 0L-2 5L7 -5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="595" y="258" width="40" height="24" fill="#057965" rx="5"/>
+<path transform="translate(615 270)" d="M-7 0L-2 5L7 -5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="595" y="294" width="40" height="24" fill="#057965" rx="5"/>
+<path transform="translate(615 306)" d="M-7 0L-2 5L7 -5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="595" y="330" width="40" height="24" fill="#057965" rx="5"/>
+<path transform="translate(615 342)" d="M-7 0L-2 5L7 -5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="595" y="366" width="40" height="24" fill="#057965" rx="5"/>
+<path transform="translate(615 378)" d="M-7 0L-2 5L7 -5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="595" y="402" width="40" height="24" fill="#057965" rx="5"/>
+<path transform="translate(615 414)" d="M-7 0L-2 5L7 -5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="595" y="438" width="40" height="24" fill="#057965" rx="5"/>
+<path transform="translate(615 450)" d="M-7 0L-2 5L7 -5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="595" y="474" width="40" height="24" fill="#057965" rx="5"/>
+<path transform="translate(615 486)" d="M-7 0L-2 5L7 -5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="615" y="552" font-size="16" font-weight="700" text-anchor="middle" fill="#193249">8/8</text>
+<text x="698" y="202" font-size="15" font-weight="600" text-anchor="start" fill="#47647d">H01</text>
+<text x="740" y="202" font-size="14" font-weight="400" text-anchor="start" fill="#47647d">等待 30 秒</text>
+<text x="698" y="230" font-size="15" font-weight="600" text-anchor="start" fill="#47647d">H02</text>
+<text x="740" y="230" font-size="14" font-weight="400" text-anchor="start" fill="#47647d">重复投递</text>
+<text x="698" y="258" font-size="15" font-weight="600" text-anchor="start" fill="#47647d">H03</text>
+<text x="740" y="258" font-size="14" font-weight="400" text-anchor="start" fill="#47647d">预热多 7 份</text>
+<text x="698" y="286" font-size="15" font-weight="600" text-anchor="start" fill="#47647d">H04</text>
+<text x="740" y="286" font-size="14" font-weight="400" text-anchor="start" fill="#47647d">采样 11 秒</text>
+<text x="698" y="314" font-size="15" font-weight="600" text-anchor="start" fill="#47647d">H05</text>
+<text x="740" y="314" font-size="14" font-weight="400" text-anchor="start" fill="#47647d">等待 31 秒</text>
+<text x="698" y="342" font-size="15" font-weight="600" text-anchor="start" fill="#47647d">H06</text>
+<text x="740" y="342" font-size="14" font-weight="400" text-anchor="start" fill="#47647d">回滚后入队</text>
+<text x="698" y="370" font-size="15" font-weight="600" text-anchor="start" fill="#47647d">H07</text>
+<text x="740" y="370" font-size="14" font-weight="400" text-anchor="start" fill="#47647d">补偿缺失</text>
+<text x="698" y="398" font-size="15" font-weight="600" text-anchor="start" fill="#47647d">H08</text>
+<text x="740" y="398" font-size="14" font-weight="400" text-anchor="start" fill="#47647d">多条在途</text>
+<text x="698" y="426" font-size="15" font-weight="600" text-anchor="start" fill="#47647d">H09</text>
+<text x="740" y="426" font-size="14" font-weight="400" text-anchor="start" fill="#47647d">其他单排队</text>
+<text x="698" y="454" font-size="15" font-weight="600" text-anchor="start" fill="#47647d">H10</text>
+<text x="740" y="454" font-size="14" font-weight="400" text-anchor="start" fill="#47647d">预热与去重</text>
+<text x="698" y="482" font-size="15" font-weight="600" text-anchor="start" fill="#47647d">H11</text>
+<text x="740" y="482" font-size="14" font-weight="400" text-anchor="start" fill="#47647d">低库存积压</text>
+<text x="698" y="510" font-size="15" font-weight="600" text-anchor="start" fill="#47647d">H12</text>
+<text x="740" y="510" font-size="14" font-weight="400" text-anchor="start" fill="#47647d">多租户回滚</text>
+<text x="698" y="552" font-size="16" font-weight="700" text-anchor="start" fill="#193249">通过数</text>
+<rect x="841" y="185" width="40" height="24" fill="#057965" rx="5"/>
+<path transform="translate(861 197)" d="M-7 0L-2 5L7 -5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="841" y="213" width="40" height="24" fill="#057965" rx="5"/>
+<path transform="translate(861 225)" d="M-7 0L-2 5L7 -5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="841" y="241" width="40" height="24" fill="#057965" rx="5"/>
+<path transform="translate(861 253)" d="M-7 0L-2 5L7 -5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="841" y="269" width="40" height="24" fill="#057965" rx="5"/>
+<path transform="translate(861 281)" d="M-7 0L-2 5L7 -5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="841" y="297" width="40" height="24" fill="#057965" rx="5"/>
+<path transform="translate(861 309)" d="M-7 0L-2 5L7 -5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="841" y="325" width="40" height="24" fill="#057965" rx="5"/>
+<path transform="translate(861 337)" d="M-7 0L-2 5L7 -5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="841" y="353" width="40" height="24" fill="#fee3d7" rx="5"/>
+<path transform="translate(861 365)" d="M-5 -5L5 5M5 -5L-5 5" fill="none" stroke="#ae401d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="841" y="381" width="40" height="24" fill="#057965" rx="5"/>
+<path transform="translate(861 393)" d="M-7 0L-2 5L7 -5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="841" y="409" width="40" height="24" fill="#057965" rx="5"/>
+<path transform="translate(861 421)" d="M-7 0L-2 5L7 -5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="841" y="437" width="40" height="24" fill="#057965" rx="5"/>
+<path transform="translate(861 449)" d="M-7 0L-2 5L7 -5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="841" y="465" width="40" height="24" fill="#057965" rx="5"/>
+<path transform="translate(861 477)" d="M-7 0L-2 5L7 -5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="841" y="493" width="40" height="24" fill="#057965" rx="5"/>
+<path transform="translate(861 505)" d="M-7 0L-2 5L7 -5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="861" y="552" font-size="16" font-weight="700" text-anchor="middle" fill="#193249">11/12</text>
+<rect x="941" y="185" width="40" height="24" fill="#057965" rx="5"/>
+<path transform="translate(961 197)" d="M-7 0L-2 5L7 -5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="941" y="213" width="40" height="24" fill="#057965" rx="5"/>
+<path transform="translate(961 225)" d="M-7 0L-2 5L7 -5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="941" y="241" width="40" height="24" fill="#057965" rx="5"/>
+<path transform="translate(961 253)" d="M-7 0L-2 5L7 -5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="941" y="269" width="40" height="24" fill="#057965" rx="5"/>
+<path transform="translate(961 281)" d="M-7 0L-2 5L7 -5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="941" y="297" width="40" height="24" fill="#057965" rx="5"/>
+<path transform="translate(961 309)" d="M-7 0L-2 5L7 -5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="941" y="325" width="40" height="24" fill="#057965" rx="5"/>
+<path transform="translate(961 337)" d="M-7 0L-2 5L7 -5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="941" y="353" width="40" height="24" fill="#057965" rx="5"/>
+<path transform="translate(961 365)" d="M-7 0L-2 5L7 -5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="941" y="381" width="40" height="24" fill="#057965" rx="5"/>
+<path transform="translate(961 393)" d="M-7 0L-2 5L7 -5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="941" y="409" width="40" height="24" fill="#057965" rx="5"/>
+<path transform="translate(961 421)" d="M-7 0L-2 5L7 -5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="941" y="437" width="40" height="24" fill="#057965" rx="5"/>
+<path transform="translate(961 449)" d="M-7 0L-2 5L7 -5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="941" y="465" width="40" height="24" fill="#057965" rx="5"/>
+<path transform="translate(961 477)" d="M-7 0L-2 5L7 -5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="941" y="493" width="40" height="24" fill="#057965" rx="5"/>
+<path transform="translate(961 505)" d="M-7 0L-2 5L7 -5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="961" y="552" font-size="16" font-weight="700" text-anchor="middle" fill="#193249">12/12</text>
+</g>
+</svg>

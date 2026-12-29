@@ -1,0 +1,984 @@
+[
+  {
+    "ticket": "R01",
+    "model": "glm-4.7-flashx",
+    "split": "regression",
+    "expected": "CONFIRMED",
+    "grades": [
+      {
+        "encoding": "json",
+        "cause": "CONFIRMED",
+        "error": null,
+        "citations": [
+          "order",
+          "stock"
+        ],
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "ticket": "R01",
+    "model": "deepseek-flash",
+    "split": "regression",
+    "expected": "CONFIRMED",
+    "grades": [
+      {
+        "encoding": "json",
+        "cause": "CONFIRMED",
+        "error": null,
+        "citations": [
+          "order",
+          "stock"
+        ],
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "ticket": "R02",
+    "model": "glm-4.7-flashx",
+    "split": "regression",
+    "expected": "PERSIST_FAILED",
+    "grades": [
+      {
+        "encoding": "withheld",
+        "cause": null,
+        "error": "format_text_not_retained",
+        "citations": [],
+        "verdict": "invalid_or_unsupported"
+      },
+      {
+        "encoding": "json",
+        "cause": "PERSIST_FAILED",
+        "error": null,
+        "citations": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation"
+        ],
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "ticket": "R02",
+    "model": "deepseek-flash",
+    "split": "regression",
+    "expected": "PERSIST_FAILED",
+    "grades": [
+      {
+        "encoding": "json",
+        "cause": "PERSIST_FAILED",
+        "error": null,
+        "citations": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation"
+        ],
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "ticket": "R03",
+    "model": "glm-4.7-flashx",
+    "split": "regression",
+    "expected": "DELIVERY_DELAY",
+    "grades": [
+      {
+        "encoding": "withheld",
+        "cause": null,
+        "error": "format_text_not_retained",
+        "citations": [],
+        "verdict": "invalid_or_unsupported"
+      },
+      {
+        "encoding": "json",
+        "cause": "DELIVERY_DELAY",
+        "error": null,
+        "citations": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation"
+        ],
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "ticket": "R03",
+    "model": "deepseek-flash",
+    "split": "regression",
+    "expected": "DELIVERY_DELAY",
+    "grades": [
+      {
+        "encoding": "json",
+        "cause": "DELIVERY_DELAY",
+        "error": null,
+        "citations": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation"
+        ],
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "ticket": "R04",
+    "model": "glm-4.7-flashx",
+    "split": "regression",
+    "expected": "CONFIRMED",
+    "grades": [
+      {
+        "encoding": "json",
+        "cause": "CONFIRMED",
+        "error": null,
+        "citations": [
+          "order",
+          "stock"
+        ],
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "ticket": "R04",
+    "model": "deepseek-flash",
+    "split": "regression",
+    "expected": "CONFIRMED",
+    "grades": [
+      {
+        "encoding": "json",
+        "cause": "CONFIRMED",
+        "error": null,
+        "citations": [
+          "order",
+          "stock"
+        ],
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "ticket": "R05",
+    "model": "glm-4.7-flashx",
+    "split": "regression",
+    "expected": "UNKNOWN",
+    "grades": [
+      {
+        "encoding": "withheld",
+        "cause": null,
+        "error": "format_text_not_retained",
+        "citations": [],
+        "verdict": "invalid_or_unsupported"
+      },
+      {
+        "encoding": "json",
+        "cause": "UNKNOWN",
+        "error": null,
+        "citations": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation"
+        ],
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "ticket": "R05",
+    "model": "deepseek-flash",
+    "split": "regression",
+    "expected": "UNKNOWN",
+    "grades": [
+      {
+        "encoding": "json",
+        "cause": "UNKNOWN",
+        "error": null,
+        "citations": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation"
+        ],
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "ticket": "R06",
+    "model": "glm-4.7-flashx",
+    "split": "regression",
+    "expected": "WARMUP_DRIFT",
+    "grades": [
+      {
+        "encoding": "json",
+        "cause": "WARMUP_DRIFT",
+        "error": null,
+        "citations": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation",
+          "warmup"
+        ],
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "ticket": "R06",
+    "model": "deepseek-flash",
+    "split": "regression",
+    "expected": "WARMUP_DRIFT",
+    "grades": [
+      {
+        "encoding": "json",
+        "cause": "WARMUP_DRIFT",
+        "error": null,
+        "citations": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation",
+          "warmup"
+        ],
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "ticket": "R07",
+    "model": "glm-4.7-flashx",
+    "split": "regression",
+    "expected": "IN_FLIGHT",
+    "grades": [
+      {
+        "encoding": "json",
+        "cause": "UNKNOWN",
+        "error": null,
+        "citations": [
+          "order",
+          "stock"
+        ],
+        "verdict": "wrong_cause"
+      },
+      {
+        "encoding": "json",
+        "cause": "IN_FLIGHT",
+        "error": null,
+        "citations": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation"
+        ],
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "ticket": "R07",
+    "model": "deepseek-flash",
+    "split": "regression",
+    "expected": "IN_FLIGHT",
+    "grades": [
+      {
+        "encoding": "json",
+        "cause": "IN_FLIGHT",
+        "error": null,
+        "citations": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation"
+        ],
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "ticket": "R08",
+    "model": "glm-4.7-flashx",
+    "split": "regression",
+    "expected": "UNKNOWN",
+    "grades": [
+      {
+        "encoding": "json",
+        "cause": "UNKNOWN",
+        "error": null,
+        "citations": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation",
+          "warmup"
+        ],
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "ticket": "R08",
+    "model": "deepseek-flash",
+    "split": "regression",
+    "expected": "UNKNOWN",
+    "grades": [
+      {
+        "encoding": "json",
+        "cause": "UNKNOWN",
+        "error": null,
+        "citations": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation"
+        ],
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "ticket": "H01",
+    "model": "glm-4.7-flashx",
+    "split": "holdout",
+    "expected": "IN_FLIGHT",
+    "grades": [
+      {
+        "encoding": "withheld",
+        "cause": null,
+        "error": "format_text_not_retained",
+        "citations": [],
+        "verdict": "invalid_or_unsupported"
+      },
+      {
+        "encoding": "json",
+        "cause": "DELIVERY_DELAY",
+        "error": null,
+        "citations": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation"
+        ],
+        "verdict": "invalid_or_unsupported"
+      },
+      {
+        "encoding": "json",
+        "cause": "IN_FLIGHT",
+        "error": null,
+        "citations": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation"
+        ],
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "ticket": "H01",
+    "model": "deepseek-flash",
+    "split": "holdout",
+    "expected": "IN_FLIGHT",
+    "grades": [
+      {
+        "encoding": "json",
+        "cause": "DELIVERY_DELAY",
+        "error": null,
+        "citations": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation"
+        ],
+        "verdict": "invalid_or_unsupported"
+      },
+      {
+        "encoding": "json",
+        "cause": "IN_FLIGHT",
+        "error": null,
+        "citations": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation"
+        ],
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "ticket": "H02",
+    "model": "glm-4.7-flashx",
+    "split": "holdout",
+    "expected": "CONFIRMED",
+    "grades": [
+      {
+        "encoding": "json",
+        "cause": "CONFIRMED",
+        "error": null,
+        "citations": [
+          "order",
+          "stock"
+        ],
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "ticket": "H02",
+    "model": "deepseek-flash",
+    "split": "holdout",
+    "expected": "CONFIRMED",
+    "grades": [
+      {
+        "encoding": "json",
+        "cause": "CONFIRMED",
+        "error": null,
+        "citations": [
+          "order",
+          "stock"
+        ],
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "ticket": "H03",
+    "model": "glm-4.7-flashx",
+    "split": "holdout",
+    "expected": "WARMUP_DRIFT",
+    "grades": [
+      {
+        "encoding": "json",
+        "cause": "CONFIRMED",
+        "error": null,
+        "citations": [
+          "order",
+          "stock"
+        ],
+        "verdict": "invalid_or_unsupported"
+      },
+      {
+        "encoding": "json",
+        "cause": "WARMUP_DRIFT",
+        "error": null,
+        "citations": [
+          "order",
+          "stock",
+          "warmup"
+        ],
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "ticket": "H03",
+    "model": "deepseek-flash",
+    "split": "holdout",
+    "expected": "WARMUP_DRIFT",
+    "grades": [
+      {
+        "encoding": "json",
+        "cause": "CONFIRMED",
+        "error": null,
+        "citations": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation"
+        ],
+        "verdict": "invalid_or_unsupported"
+      },
+      {
+        "encoding": "json",
+        "cause": "WARMUP_DRIFT",
+        "error": null,
+        "citations": [
+          "order",
+          "stock",
+          "warmup"
+        ],
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "ticket": "H04",
+    "model": "glm-4.7-flashx",
+    "split": "holdout",
+    "expected": "UNKNOWN",
+    "grades": [
+      {
+        "encoding": "json",
+        "cause": "UNKNOWN",
+        "error": null,
+        "citations": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation",
+          "warmup"
+        ],
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "ticket": "H04",
+    "model": "deepseek-flash",
+    "split": "holdout",
+    "expected": "UNKNOWN",
+    "grades": [
+      {
+        "encoding": "json",
+        "cause": "UNKNOWN",
+        "error": null,
+        "citations": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation"
+        ],
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "ticket": "H05",
+    "model": "glm-4.7-flashx",
+    "split": "holdout",
+    "expected": "DELIVERY_DELAY",
+    "grades": [
+      {
+        "encoding": "withheld",
+        "cause": null,
+        "error": "format_text_not_retained",
+        "citations": [],
+        "verdict": "invalid_or_unsupported"
+      },
+      {
+        "encoding": "json",
+        "cause": "DELIVERY_DELAY",
+        "error": null,
+        "citations": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation"
+        ],
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "ticket": "H05",
+    "model": "deepseek-flash",
+    "split": "holdout",
+    "expected": "DELIVERY_DELAY",
+    "grades": [
+      {
+        "encoding": "json",
+        "cause": "DELIVERY_DELAY",
+        "error": null,
+        "citations": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation"
+        ],
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "ticket": "H06",
+    "model": "glm-4.7-flashx",
+    "split": "holdout",
+    "expected": "PERSIST_FAILED",
+    "grades": [
+      {
+        "encoding": "json",
+        "cause": "DELIVERY_DELAY",
+        "error": null,
+        "citations": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation",
+          "warmup"
+        ],
+        "verdict": "invalid_or_unsupported"
+      },
+      {
+        "encoding": "json",
+        "cause": "IN_FLIGHT",
+        "error": null,
+        "citations": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation"
+        ],
+        "verdict": "invalid_or_unsupported"
+      },
+      {
+        "encoding": "json",
+        "cause": "PERSIST_FAILED",
+        "error": null,
+        "citations": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation"
+        ],
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "ticket": "H06",
+    "model": "deepseek-flash",
+    "split": "holdout",
+    "expected": "PERSIST_FAILED",
+    "grades": [
+      {
+        "encoding": "json",
+        "cause": "PERSIST_FAILED",
+        "error": null,
+        "citations": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation"
+        ],
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "ticket": "H07",
+    "model": "glm-4.7-flashx",
+    "split": "holdout",
+    "expected": "UNKNOWN",
+    "grades": [
+      {
+        "encoding": "json",
+        "cause": "DELIVERY_DELAY",
+        "error": null,
+        "citations": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation",
+          "warmup"
+        ],
+        "verdict": "invalid_or_unsupported"
+      },
+      {
+        "encoding": "json",
+        "cause": "DELIVERY_DELAY",
+        "error": null,
+        "citations": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation"
+        ],
+        "verdict": "invalid_or_unsupported"
+      },
+      {
+        "encoding": "json",
+        "cause": "DELIVERY_DELAY",
+        "error": null,
+        "citations": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation"
+        ],
+        "verdict": "invalid_or_unsupported"
+      }
+    ]
+  },
+  {
+    "ticket": "H07",
+    "model": "deepseek-flash",
+    "split": "holdout",
+    "expected": "UNKNOWN",
+    "grades": [
+      {
+        "encoding": "json",
+        "cause": "UNKNOWN",
+        "error": null,
+        "citations": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation"
+        ],
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "ticket": "H08",
+    "model": "glm-4.7-flashx",
+    "split": "holdout",
+    "expected": "IN_FLIGHT",
+    "grades": [
+      {
+        "encoding": "json",
+        "cause": "DELIVERY_DELAY",
+        "error": null,
+        "citations": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation",
+          "warmup"
+        ],
+        "verdict": "invalid_or_unsupported"
+      },
+      {
+        "encoding": "json",
+        "cause": "IN_FLIGHT",
+        "error": null,
+        "citations": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation"
+        ],
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "ticket": "H08",
+    "model": "deepseek-flash",
+    "split": "holdout",
+    "expected": "IN_FLIGHT",
+    "grades": [
+      {
+        "encoding": "json",
+        "cause": "IN_FLIGHT",
+        "error": null,
+        "citations": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation"
+        ],
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "ticket": "H09",
+    "model": "glm-4.7-flashx",
+    "split": "holdout",
+    "expected": "CONFIRMED",
+    "grades": [
+      {
+        "encoding": "json",
+        "cause": "CONFIRMED",
+        "error": null,
+        "citations": [
+          "order",
+          "stock"
+        ],
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "ticket": "H09",
+    "model": "deepseek-flash",
+    "split": "holdout",
+    "expected": "CONFIRMED",
+    "grades": [
+      {
+        "encoding": "json",
+        "cause": "CONFIRMED",
+        "error": null,
+        "citations": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation"
+        ],
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "ticket": "H10",
+    "model": "glm-4.7-flashx",
+    "split": "holdout",
+    "expected": "WARMUP_DRIFT",
+    "grades": [
+      {
+        "encoding": "json",
+        "cause": "CONFIRMED",
+        "error": null,
+        "citations": [
+          "order",
+          "stock"
+        ],
+        "verdict": "invalid_or_unsupported"
+      },
+      {
+        "encoding": "json",
+        "cause": "WARMUP_DRIFT",
+        "error": null,
+        "citations": [
+          "order",
+          "stock",
+          "warmup"
+        ],
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "ticket": "H10",
+    "model": "deepseek-flash",
+    "split": "holdout",
+    "expected": "WARMUP_DRIFT",
+    "grades": [
+      {
+        "encoding": "json",
+        "cause": "CONFIRMED",
+        "error": null,
+        "citations": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation"
+        ],
+        "verdict": "invalid_or_unsupported"
+      },
+      {
+        "encoding": "json",
+        "cause": "WARMUP_DRIFT",
+        "error": null,
+        "citations": [
+          "order",
+          "stock",
+          "warmup"
+        ],
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "ticket": "H11",
+    "model": "glm-4.7-flashx",
+    "split": "holdout",
+    "expected": "DELIVERY_DELAY",
+    "grades": [
+      {
+        "encoding": "withheld",
+        "cause": null,
+        "error": "format_text_not_retained",
+        "citations": [],
+        "verdict": "invalid_or_unsupported"
+      },
+      {
+        "encoding": "json",
+        "cause": "DELIVERY_DELAY",
+        "error": null,
+        "citations": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation"
+        ],
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "ticket": "H11",
+    "model": "deepseek-flash",
+    "split": "holdout",
+    "expected": "DELIVERY_DELAY",
+    "grades": [
+      {
+        "encoding": "json",
+        "cause": "DELIVERY_DELAY",
+        "error": null,
+        "citations": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation"
+        ],
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "ticket": "H12",
+    "model": "glm-4.7-flashx",
+    "split": "holdout",
+    "expected": "PERSIST_FAILED",
+    "grades": [
+      {
+        "encoding": "json",
+        "cause": "DELIVERY_DELAY",
+        "error": null,
+        "citations": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation",
+          "warmup"
+        ],
+        "verdict": "invalid_or_unsupported"
+      },
+      {
+        "encoding": "json",
+        "cause": "PERSIST_FAILED",
+        "error": null,
+        "citations": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation"
+        ],
+        "verdict": "ok"
+      }
+    ]
+  },
+  {
+    "ticket": "H12",
+    "model": "deepseek-flash",
+    "split": "holdout",
+    "expected": "PERSIST_FAILED",
+    "grades": [
+      {
+        "encoding": "json",
+        "cause": "PERSIST_FAILED",
+        "error": null,
+        "citations": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation"
+        ],
+        "verdict": "ok"
+      }
+    ]
+  }
+]

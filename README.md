@@ -2,15 +2,30 @@
 
 **用户明明收到了“抢领已提交”，为什么却查不到订单？**
 
-[双模型四轮实测](reports/paired-freshness/README.md) · [四轮逐题对照](reports/paired-freshness/comparison.csv) · [第四轮逐次记录](reports/paired-freshness/trials.json) · [首轮双模型实测](reports/live/README.md) · [离线调查报告](reports/index.html)
+[五轮实测与独立测试](reports/fifth/README.md) · [逐题对照表](reports/fifth/comparison.csv) · [调用记录](reports/fifth/trials.json) · [判分明细](reports/fifth/grades.json) · [离线调查报告](reports/index.html)
 
 ComputeHub-Ops 让 Agent 沿着一次配额抢领的处理链路查证。Java 服务用 Redis Lua 原子预扣和去重，经 Kafka 投递，最后在 MySQL 事务中扣库存并创建订单。模型通过 GLM-Harness 按需查询五个只读工具，验收器独立核对结论、引用和业务状态。AgentHarbor 在离线开发阶段负责筛选诊断规则。
 
 ## 真实中间件和模型 API 实验
 
-在隔离的 Docker 环境中构造 8 笔合成工单，GLM 参与四轮实验，DeepSeek 参与第一轮和第四轮。调用智谱和 DeepSeek 官方 API，工具直接从运行中的服务取证。每笔订单独占一个 Kafka 分区，实验固定观测时点，防止模型响应速度改变工单所处阶段。
+在隔离的 Docker 环境中构造 8 笔回归工单，第五轮另加 12 笔未参与调优的独立合成工单。GLM 参与五轮实验，DeepSeek 参与第一、四、五轮。调用智谱和 DeepSeek 官方 API，工具直接从运行中的服务取证。每笔目标订单独占一个 Kafka 分区，同一工单的背景和后续消息也写入该分区。实验固定观测时点，防止模型响应速度改变工单所处阶段。
 
 例如，R02 和 R03 的查询结果都是 404，Redis 和 MySQL 的可用库存也都分别为 99 和 100。R02 的 Kafka 消费位点已经提交，MySQL 写入因触发器报错回滚，补偿队列里有该订单。R03 的消息等待了 32 秒，消费位点还没推进。前者要查落库和补偿，后者要查消息积压。
+
+### 第五轮回归与独立测试
+
+| 模型 | 8 题回归集，首答 → 最终 | 12 题独立集，首答 → 最终 | 复核请求总数 |
+| --- | ---: | ---: | ---: |
+| GLM-4.7-FlashX | 4/8 → **8/8** | 3/12 → **11/12** | 16 |
+| DeepSeek Flash | 8/8 → **8/8** | 9/12 → **12/12** | 3 |
+
+回放第四轮的 R03 发现，运行时接受了证据充分情况下的弃答。第五轮增加了证据充分性判断，复核时只呈现当前分支需要的记录和数值比较。R03 在补查后恢复，R06 首答通过。对完成会话逐项核对了发送前的 189 条工具结果，未发现 Harness 丢失或改写工具内容。后续请求重复携带的结果计入此数。
+
+独立集在策略冻结后构建，覆盖六种既有诊断类别的新组合。唯一失败是 GLM 将补偿记录缺失的 H07 误判为积压。每题每个模型只计一次完整运行，样本量有限。详见[失败轨迹、统计口径与复核步骤](reports/fifth/README.md)。
+
+![五轮回归与独立测试逐题通过情况](reports/fifth/matrix.svg)
+
+### 前四轮回顾
 
 | 官方 API | 完整验收 | 观测结果 |
 | --- | ---: | --- |
@@ -42,10 +57,12 @@ python -B -m ops.compare
 python -B -m ops.three_rounds
 python -B -m ops.four_rounds
 python -B -m ops.four_rounds --explain R08
+python -B -m ops.harness_probe
+python -B -m ops.five_rounds
 python -B -m unittest discover -s tests
 ```
 
-复核已发布的证据和统计无需密钥、Docker 或模型调用。重跑双模型的最新策略请看[第四轮取证时效实验](reports/paired-freshness/README.md#实验边界与复核方法)。仅重跑 GLM 可选[第三轮补查和复核](reports/glm-recovery/README.md#复核与运行)或[第二轮输出约束](reports/glm-recheck/README.md#复核与重跑)。下方为基础实验，不启用复核和过期过滤。[首轮代码](https://github.com/i37532/ComputeHub-Ops/tree/8d72a8d85b2c496b8c5a3d4296f7e0182f74b142)与原始数据保留在 Git 历史中。
+复核已发布的证据和统计无需密钥、Docker 或模型调用。重跑双模型最新策略请看[第五轮复核与重跑](reports/fifth/README.md#复核与重跑)。之前的步骤分别见[第四轮过期过滤](reports/paired-freshness/README.md#实验边界与复核方法)、[第三轮补查和复核](reports/glm-recovery/README.md#复核与运行)和[第二轮输出约束](reports/glm-recheck/README.md#复核与重跑)。下方为基础实验，不启用复核和过期过滤。[首轮代码](https://github.com/i37532/ComputeHub-Ops/tree/8d72a8d85b2c496b8c5a3d4296f7e0182f74b142)与原始数据保留在 Git 历史中。
 
 重新构建实时场景需要 Docker Compose v2、PowerShell、JDK 17 和 Maven。先在第一个终端执行 `./scripts/live-stack.ps1`，等到出现 `LIVE_READY`，在第二个终端进入项目根目录执行下面的命令。
 

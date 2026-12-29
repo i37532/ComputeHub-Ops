@@ -1,0 +1,2602 @@
+[
+  {
+    "protocol": "2eae255585566db81f3e325cbeb9b0c7db03faec2ab8584f17ca44339736fef3",
+    "model": "glm-4.7-flashx",
+    "ticket": "R01",
+    "attempts": [
+      {
+        "answer": "{\"cause\":\"CONFIRMED\",\"evidence\":[\"order\",\"stock\"]}",
+        "tools": [
+          "order",
+          "stock"
+        ],
+        "status": "COMPLETED",
+        "requests": 2,
+        "errors": [],
+        "feedback_sha256": null
+      }
+    ],
+    "forwarded": [
+      {
+        "tools": [],
+        "values": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "tools": [
+          "order",
+          "stock"
+        ],
+        "values": "ff52b7fce788bca11ce253c758a286d950ac1167c6a251086eb06de032bb46b5"
+      }
+    ],
+    "usage": [
+      {
+        "model": "glm-4.7-flashx",
+        "input": 773,
+        "output": 7
+      },
+      {
+        "model": "glm-4.7-flashx",
+        "input": 824,
+        "output": 15
+      }
+    ],
+    "seconds": 1.306,
+    "utc": "2026-12-29T14:28:19+00:00"
+  },
+  {
+    "protocol": "2eae255585566db81f3e325cbeb9b0c7db03faec2ab8584f17ca44339736fef3",
+    "model": "deepseek-flash",
+    "ticket": "R01",
+    "attempts": [
+      {
+        "answer": "{\"cause\":\"CONFIRMED\",\"evidence\":[\"order\",\"stock\"]}",
+        "tools": [
+          "order",
+          "stock"
+        ],
+        "status": "COMPLETED",
+        "requests": 2,
+        "errors": [],
+        "feedback_sha256": null
+      }
+    ],
+    "forwarded": [
+      {
+        "tools": [],
+        "values": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "tools": [
+          "order",
+          "stock"
+        ],
+        "values": "ff52b7fce788bca11ce253c758a286d950ac1167c6a251086eb06de032bb46b5"
+      }
+    ],
+    "usage": [
+      {
+        "model": "deepseek-flash",
+        "input": 899,
+        "output": 31
+      },
+      {
+        "model": "deepseek-flash",
+        "input": 988,
+        "output": 15
+      }
+    ],
+    "seconds": 1.108,
+    "utc": "2026-12-29T14:20:00+00:00"
+  },
+  {
+    "protocol": "2eae255585566db81f3e325cbeb9b0c7db03faec2ab8584f17ca44339736fef3",
+    "model": "glm-4.7-flashx",
+    "ticket": "R02",
+    "attempts": [
+      {
+        "answer": null,
+        "tools": [
+          "order",
+          "stock"
+        ],
+        "status": "COMPLETED",
+        "requests": 2,
+        "errors": [
+          "format",
+          "missing_read",
+          "citation"
+        ],
+        "feedback_sha256": null
+      },
+      {
+        "answer": "{\"cause\": \"PERSIST_FAILED\", \"evidence\": [\"order\", \"stock\", \"delivery\", \"compensation\"]}",
+        "tools": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation"
+        ],
+        "status": "COMPLETED",
+        "requests": 3,
+        "errors": [],
+        "feedback_sha256": "3ea40de3d9c4213df44bfc818cb620486661a37bc9714f54443d1ff6cd685eaa"
+      }
+    ],
+    "forwarded": [
+      {
+        "tools": [],
+        "values": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "tools": [
+          "order",
+          "stock"
+        ],
+        "values": "29d8d484b81859bfdc3a5b2a790ffe6dd93c2faf9d0e1d2915f913b9cec9231c"
+      }
+    ],
+    "usage": [
+      {
+        "model": "glm-4.7-flashx",
+        "input": 773,
+        "output": 7
+      },
+      {
+        "model": "glm-4.7-flashx",
+        "input": 824,
+        "output": 18
+      },
+      {
+        "model": "glm-4.7-flashx",
+        "input": 503,
+        "output": 26
+      }
+    ],
+    "seconds": 3.337,
+    "utc": "2026-12-29T14:28:17+00:00"
+  },
+  {
+    "protocol": "2eae255585566db81f3e325cbeb9b0c7db03faec2ab8584f17ca44339736fef3",
+    "model": "deepseek-flash",
+    "ticket": "R02",
+    "attempts": [
+      {
+        "answer": "{\"cause\":\"PERSIST_FAILED\",\"evidence\":[\"order\",\"stock\",\"delivery\",\"compensation\"]}",
+        "tools": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation"
+        ],
+        "status": "COMPLETED",
+        "requests": 3,
+        "errors": [],
+        "feedback_sha256": null
+      }
+    ],
+    "forwarded": [
+      {
+        "tools": [],
+        "values": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "tools": [
+          "order",
+          "stock"
+        ],
+        "values": "29d8d484b81859bfdc3a5b2a790ffe6dd93c2faf9d0e1d2915f913b9cec9231c"
+      },
+      {
+        "tools": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation"
+        ],
+        "values": "2b17ac63a1f2bd574e585b0a0dcc61a6d98ee99af6869795ad9c9553f99a50ab"
+      }
+    ],
+    "usage": [
+      {
+        "model": "deepseek-flash",
+        "input": 899,
+        "output": 31
+      },
+      {
+        "model": "deepseek-flash",
+        "input": 988,
+        "output": 33
+      },
+      {
+        "model": "deepseek-flash",
+        "input": 1066,
+        "output": 23
+      }
+    ],
+    "seconds": 1.789,
+    "utc": "2026-12-29T14:19:59+00:00"
+  },
+  {
+    "protocol": "2eae255585566db81f3e325cbeb9b0c7db03faec2ab8584f17ca44339736fef3",
+    "model": "glm-4.7-flashx",
+    "ticket": "R03",
+    "attempts": [
+      {
+        "answer": null,
+        "tools": [
+          "order",
+          "stock"
+        ],
+        "status": "COMPLETED",
+        "requests": 2,
+        "errors": [
+          "format",
+          "missing_read",
+          "citation"
+        ],
+        "feedback_sha256": null
+      },
+      {
+        "answer": "{\n  \"cause\": \"DELIVERY_DELAY\",\n  \"evidence\": [\n    \"order\",\n    \"stock\",\n    \"delivery\",\n    \"compensation\"\n  ]\n}",
+        "tools": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation"
+        ],
+        "status": "COMPLETED",
+        "requests": 3,
+        "errors": [],
+        "feedback_sha256": "7c399610a14f9a0263a240694fbb954a8f990ae71abb92446826cf040176f1d8"
+      }
+    ],
+    "forwarded": [
+      {
+        "tools": [],
+        "values": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "tools": [
+          "order",
+          "stock"
+        ],
+        "values": "29d8d484b81859bfdc3a5b2a790ffe6dd93c2faf9d0e1d2915f913b9cec9231c"
+      }
+    ],
+    "usage": [
+      {
+        "model": "glm-4.7-flashx",
+        "input": 773,
+        "output": 7
+      },
+      {
+        "model": "glm-4.7-flashx",
+        "input": 824,
+        "output": 18
+      },
+      {
+        "model": "glm-4.7-flashx",
+        "input": 503,
+        "output": 37
+      }
+    ],
+    "seconds": 2.036,
+    "utc": "2026-12-29T14:28:48+00:00"
+  },
+  {
+    "protocol": "2eae255585566db81f3e325cbeb9b0c7db03faec2ab8584f17ca44339736fef3",
+    "model": "deepseek-flash",
+    "ticket": "R03",
+    "attempts": [
+      {
+        "answer": "{\"cause\":\"DELIVERY_DELAY\",\"evidence\":[\"order\",\"stock\",\"delivery\",\"compensation\"]}",
+        "tools": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation"
+        ],
+        "status": "COMPLETED",
+        "requests": 3,
+        "errors": [],
+        "feedback_sha256": null
+      }
+    ],
+    "forwarded": [
+      {
+        "tools": [],
+        "values": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "tools": [
+          "order",
+          "stock"
+        ],
+        "values": "29d8d484b81859bfdc3a5b2a790ffe6dd93c2faf9d0e1d2915f913b9cec9231c"
+      },
+      {
+        "tools": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation"
+        ],
+        "values": "d9c154297ad34ae6fd348e4a810ffac7668d17fc68dff84f5dbc3abfecf8ee7a"
+      }
+    ],
+    "usage": [
+      {
+        "model": "deepseek-flash",
+        "input": 899,
+        "output": 31
+      },
+      {
+        "model": "deepseek-flash",
+        "input": 988,
+        "output": 33
+      },
+      {
+        "model": "deepseek-flash",
+        "input": 1066,
+        "output": 24
+      }
+    ],
+    "seconds": 1.875,
+    "utc": "2026-12-29T14:20:06+00:00"
+  },
+  {
+    "protocol": "2eae255585566db81f3e325cbeb9b0c7db03faec2ab8584f17ca44339736fef3",
+    "model": "glm-4.7-flashx",
+    "ticket": "R04",
+    "attempts": [
+      {
+        "answer": "{\"cause\":\"CONFIRMED\",\"evidence\":[\"order\",\"stock\"]}",
+        "tools": [
+          "order",
+          "stock"
+        ],
+        "status": "COMPLETED",
+        "requests": 2,
+        "errors": [],
+        "feedback_sha256": null
+      }
+    ],
+    "forwarded": [
+      {
+        "tools": [],
+        "values": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "tools": [
+          "order",
+          "stock"
+        ],
+        "values": "ff52b7fce788bca11ce253c758a286d950ac1167c6a251086eb06de032bb46b5"
+      }
+    ],
+    "usage": [
+      {
+        "model": "glm-4.7-flashx",
+        "input": 773,
+        "output": 7
+      },
+      {
+        "model": "glm-4.7-flashx",
+        "input": 824,
+        "output": 15
+      }
+    ],
+    "seconds": 1.272,
+    "utc": "2026-12-29T14:29:00+00:00"
+  },
+  {
+    "protocol": "2eae255585566db81f3e325cbeb9b0c7db03faec2ab8584f17ca44339736fef3",
+    "model": "deepseek-flash",
+    "ticket": "R04",
+    "attempts": [
+      {
+        "answer": "{\"cause\":\"CONFIRMED\",\"evidence\":[\"order\",\"stock\"]}",
+        "tools": [
+          "order",
+          "stock"
+        ],
+        "status": "COMPLETED",
+        "requests": 2,
+        "errors": [],
+        "feedback_sha256": null
+      }
+    ],
+    "forwarded": [
+      {
+        "tools": [],
+        "values": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "tools": [
+          "order",
+          "stock"
+        ],
+        "values": "ff52b7fce788bca11ce253c758a286d950ac1167c6a251086eb06de032bb46b5"
+      }
+    ],
+    "usage": [
+      {
+        "model": "deepseek-flash",
+        "input": 899,
+        "output": 31
+      },
+      {
+        "model": "deepseek-flash",
+        "input": 988,
+        "output": 15
+      }
+    ],
+    "seconds": 2.342,
+    "utc": "2026-12-29T14:20:17+00:00"
+  },
+  {
+    "protocol": "2eae255585566db81f3e325cbeb9b0c7db03faec2ab8584f17ca44339736fef3",
+    "model": "glm-4.7-flashx",
+    "ticket": "R05",
+    "attempts": [
+      {
+        "answer": null,
+        "tools": [
+          "order",
+          "stock"
+        ],
+        "status": "COMPLETED",
+        "requests": 2,
+        "errors": [
+          "format",
+          "missing_read",
+          "citation"
+        ],
+        "feedback_sha256": null
+      },
+      {
+        "answer": "{\n  \"cause\": \"UNKNOWN\",\n  \"evidence\": [\n    \"order\",\n    \"stock\",\n    \"delivery\",\n    \"compensation\"\n  ]\n}",
+        "tools": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation"
+        ],
+        "status": "COMPLETED",
+        "requests": 3,
+        "errors": [],
+        "feedback_sha256": "13d7377b73ea711e96cc468c7eacd804ba37596ffe2bbad2a03c47a688fd9ecd"
+      }
+    ],
+    "forwarded": [
+      {
+        "tools": [],
+        "values": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "tools": [
+          "order",
+          "stock"
+        ],
+        "values": "29d8d484b81859bfdc3a5b2a790ffe6dd93c2faf9d0e1d2915f913b9cec9231c"
+      }
+    ],
+    "usage": [
+      {
+        "model": "glm-4.7-flashx",
+        "input": 773,
+        "output": 7
+      },
+      {
+        "model": "glm-4.7-flashx",
+        "input": 824,
+        "output": 18
+      },
+      {
+        "model": "glm-4.7-flashx",
+        "input": 463,
+        "output": 35
+      }
+    ],
+    "seconds": 2.395,
+    "utc": "2026-12-29T14:28:51+00:00"
+  },
+  {
+    "protocol": "2eae255585566db81f3e325cbeb9b0c7db03faec2ab8584f17ca44339736fef3",
+    "model": "deepseek-flash",
+    "ticket": "R05",
+    "attempts": [
+      {
+        "answer": "{\"cause\":\"UNKNOWN\",\"evidence\":[\"order\",\"stock\",\"delivery\",\"compensation\"]}",
+        "tools": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation"
+        ],
+        "status": "COMPLETED",
+        "requests": 3,
+        "errors": [],
+        "feedback_sha256": null
+      }
+    ],
+    "forwarded": [
+      {
+        "tools": [],
+        "values": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "tools": [
+          "order",
+          "stock"
+        ],
+        "values": "29d8d484b81859bfdc3a5b2a790ffe6dd93c2faf9d0e1d2915f913b9cec9231c"
+      },
+      {
+        "tools": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation"
+        ],
+        "values": "7f82dc4b81a613c7e2abe2beee98aad6c49a95531fd9b6d62e958dbd3812ed20"
+      }
+    ],
+    "usage": [
+      {
+        "model": "deepseek-flash",
+        "input": 899,
+        "output": 31
+      },
+      {
+        "model": "deepseek-flash",
+        "input": 988,
+        "output": 33
+      },
+      {
+        "model": "deepseek-flash",
+        "input": 1051,
+        "output": 20
+      }
+    ],
+    "seconds": 1.71,
+    "utc": "2026-12-29T14:20:07+00:00"
+  },
+  {
+    "protocol": "2eae255585566db81f3e325cbeb9b0c7db03faec2ab8584f17ca44339736fef3",
+    "model": "glm-4.7-flashx",
+    "ticket": "R06",
+    "attempts": [
+      {
+        "answer": "{\"cause\":\"WARMUP_DRIFT\",\"evidence\":[\"order\",\"stock\",\"delivery\",\"compensation\",\"warmup\"]}",
+        "tools": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation",
+          "warmup"
+        ],
+        "status": "COMPLETED",
+        "requests": 3,
+        "errors": [],
+        "feedback_sha256": null
+      }
+    ],
+    "forwarded": [
+      {
+        "tools": [],
+        "values": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "tools": [
+          "order",
+          "stock"
+        ],
+        "values": "60a211e92c544117fdf6db61833469f4f83da272c9543b96404ad8a8d4124da8"
+      },
+      {
+        "tools": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation",
+          "warmup"
+        ],
+        "values": "e65de8e1ed833054db2657309abb2af8008f1e6958902231db75d16487638188"
+      }
+    ],
+    "usage": [
+      {
+        "model": "glm-4.7-flashx",
+        "input": 773,
+        "output": 7
+      },
+      {
+        "model": "glm-4.7-flashx",
+        "input": 824,
+        "output": 12
+      },
+      {
+        "model": "glm-4.7-flashx",
+        "input": 882,
+        "output": 25
+      }
+    ],
+    "seconds": 43.704,
+    "utc": "2026-12-29T14:21:30+00:00"
+  },
+  {
+    "protocol": "2eae255585566db81f3e325cbeb9b0c7db03faec2ab8584f17ca44339736fef3",
+    "model": "deepseek-flash",
+    "ticket": "R06",
+    "attempts": [
+      {
+        "answer": "{\"cause\":\"WARMUP_DRIFT\",\"evidence\":[\"order\",\"stock\",\"delivery\",\"compensation\",\"warmup\"]}",
+        "tools": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation",
+          "warmup"
+        ],
+        "status": "COMPLETED",
+        "requests": 3,
+        "errors": [],
+        "feedback_sha256": null
+      }
+    ],
+    "forwarded": [
+      {
+        "tools": [],
+        "values": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "tools": [
+          "order",
+          "stock"
+        ],
+        "values": "60a211e92c544117fdf6db61833469f4f83da272c9543b96404ad8a8d4124da8"
+      },
+      {
+        "tools": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation",
+          "warmup"
+        ],
+        "values": "e65de8e1ed833054db2657309abb2af8008f1e6958902231db75d16487638188"
+      }
+    ],
+    "usage": [
+      {
+        "model": "deepseek-flash",
+        "input": 899,
+        "output": 31
+      },
+      {
+        "model": "deepseek-flash",
+        "input": 988,
+        "output": 46
+      },
+      {
+        "model": "deepseek-flash",
+        "input": 1097,
+        "output": 28
+      }
+    ],
+    "seconds": 1.466,
+    "utc": "2026-12-29T14:19:47+00:00"
+  },
+  {
+    "protocol": "2eae255585566db81f3e325cbeb9b0c7db03faec2ab8584f17ca44339736fef3",
+    "model": "glm-4.7-flashx",
+    "ticket": "R07",
+    "attempts": [
+      {
+        "answer": "{\"cause\":\"UNKNOWN\",\"evidence\":[\"order\",\"stock\"]}",
+        "tools": [
+          "order",
+          "stock"
+        ],
+        "status": "COMPLETED",
+        "requests": 2,
+        "errors": [
+          "missing_read",
+          "citation"
+        ],
+        "feedback_sha256": null
+      },
+      {
+        "answer": "{\"cause\": \"IN_FLIGHT\", \"evidence\": [\"order\", \"stock\", \"delivery\", \"compensation\"]}",
+        "tools": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation"
+        ],
+        "status": "COMPLETED",
+        "requests": 3,
+        "errors": [],
+        "feedback_sha256": "ea17435a038f92bf4c65421da696fa9b071e5c77867e2d921ff59cb73d65838c"
+      }
+    ],
+    "forwarded": [
+      {
+        "tools": [],
+        "values": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "tools": [
+          "order",
+          "stock"
+        ],
+        "values": "29d8d484b81859bfdc3a5b2a790ffe6dd93c2faf9d0e1d2915f913b9cec9231c"
+      }
+    ],
+    "usage": [
+      {
+        "model": "glm-4.7-flashx",
+        "input": 773,
+        "output": 7
+      },
+      {
+        "model": "glm-4.7-flashx",
+        "input": 824,
+        "output": 13
+      },
+      {
+        "model": "glm-4.7-flashx",
+        "input": 503,
+        "output": 26
+      }
+    ],
+    "seconds": 36.151,
+    "utc": "2026-12-29T14:23:11+00:00"
+  },
+  {
+    "protocol": "2eae255585566db81f3e325cbeb9b0c7db03faec2ab8584f17ca44339736fef3",
+    "model": "deepseek-flash",
+    "ticket": "R07",
+    "attempts": [
+      {
+        "answer": "{\"cause\":\"IN_FLIGHT\",\"evidence\":[\"order\",\"stock\",\"delivery\",\"compensation\"]}",
+        "tools": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation"
+        ],
+        "status": "COMPLETED",
+        "requests": 3,
+        "errors": [],
+        "feedback_sha256": null
+      }
+    ],
+    "forwarded": [
+      {
+        "tools": [],
+        "values": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "tools": [
+          "order",
+          "stock"
+        ],
+        "values": "29d8d484b81859bfdc3a5b2a790ffe6dd93c2faf9d0e1d2915f913b9cec9231c"
+      },
+      {
+        "tools": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation"
+        ],
+        "values": "1d7ba090fb0fb001b3291176cfda91dc457d204578117b1bfd8d5991028e4379"
+      }
+    ],
+    "usage": [
+      {
+        "model": "deepseek-flash",
+        "input": 899,
+        "output": 31
+      },
+      {
+        "model": "deepseek-flash",
+        "input": 988,
+        "output": 33
+      },
+      {
+        "model": "deepseek-flash",
+        "input": 1066,
+        "output": 21
+      }
+    ],
+    "seconds": 2.147,
+    "utc": "2026-12-29T14:19:51+00:00"
+  },
+  {
+    "protocol": "2eae255585566db81f3e325cbeb9b0c7db03faec2ab8584f17ca44339736fef3",
+    "model": "glm-4.7-flashx",
+    "ticket": "R08",
+    "attempts": [
+      {
+        "answer": "{\"cause\":\"UNKNOWN\",\"evidence\":[\"order\",\"stock\",\"delivery\",\"compensation\",\"warmup\"]}",
+        "tools": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation",
+          "warmup"
+        ],
+        "status": "COMPLETED",
+        "requests": 3,
+        "errors": [],
+        "feedback_sha256": null
+      }
+    ],
+    "forwarded": [
+      {
+        "tools": [],
+        "values": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "tools": [
+          "order",
+          "stock"
+        ],
+        "values": "29d8d484b81859bfdc3a5b2a790ffe6dd93c2faf9d0e1d2915f913b9cec9231c"
+      },
+      {
+        "tools": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation",
+          "warmup"
+        ],
+        "values": "0212e5c2d21f5c04e5311f9b78b3129f15971fc2d7b6160a55e19f3bd6d0831f"
+      }
+    ],
+    "usage": [
+      {
+        "model": "glm-4.7-flashx",
+        "input": 773,
+        "output": 7
+      },
+      {
+        "model": "glm-4.7-flashx",
+        "input": 824,
+        "output": 12
+      },
+      {
+        "model": "glm-4.7-flashx",
+        "input": 872,
+        "output": 21
+      }
+    ],
+    "seconds": 111.576,
+    "utc": "2026-12-29T14:20:31+00:00"
+  },
+  {
+    "protocol": "2eae255585566db81f3e325cbeb9b0c7db03faec2ab8584f17ca44339736fef3",
+    "model": "deepseek-flash",
+    "ticket": "R08",
+    "attempts": [
+      {
+        "answer": "{\"cause\":\"UNKNOWN\",\"evidence\":[\"order\",\"stock\",\"delivery\",\"compensation\"]}",
+        "tools": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation"
+        ],
+        "status": "COMPLETED",
+        "requests": 3,
+        "errors": [],
+        "feedback_sha256": null
+      }
+    ],
+    "forwarded": [
+      {
+        "tools": [],
+        "values": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "tools": [
+          "order",
+          "stock"
+        ],
+        "values": "29d8d484b81859bfdc3a5b2a790ffe6dd93c2faf9d0e1d2915f913b9cec9231c"
+      },
+      {
+        "tools": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation"
+        ],
+        "values": "72907a65d65dbb5e7469d3d21ac345aaf0ba2600e8aa35bab3be789d827cbb74"
+      }
+    ],
+    "usage": [
+      {
+        "model": "deepseek-flash",
+        "input": 899,
+        "output": 31
+      },
+      {
+        "model": "deepseek-flash",
+        "input": 988,
+        "output": 33
+      },
+      {
+        "model": "deepseek-flash",
+        "input": 1057,
+        "output": 20
+      }
+    ],
+    "seconds": 65.159,
+    "utc": "2026-12-29T14:19:44+00:00"
+  },
+  {
+    "protocol": "2eae255585566db81f3e325cbeb9b0c7db03faec2ab8584f17ca44339736fef3",
+    "model": "glm-4.7-flashx",
+    "ticket": "H01",
+    "attempts": [
+      {
+        "answer": null,
+        "tools": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation",
+          "warmup"
+        ],
+        "status": "COMPLETED",
+        "requests": 2,
+        "errors": [
+          "format",
+          "citation"
+        ],
+        "feedback_sha256": null
+      },
+      {
+        "answer": "{\n  \"cause\": \"DELIVERY_DELAY\",\n  \"evidence\": [\n    \"order\",\n    \"stock\",\n    \"delivery\",\n    \"compensation\"\n  ]\n}",
+        "tools": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation",
+          "warmup"
+        ],
+        "status": "COMPLETED",
+        "requests": 3,
+        "errors": [
+          "clock"
+        ],
+        "feedback_sha256": "0b4f2918a535f5bf2456c7f3962fdbb729891ac2a32c86d965fe074f51b3105c"
+      },
+      {
+        "answer": "{\"cause\": \"IN_FLIGHT\", \"evidence\": [\"order\", \"stock\", \"delivery\", \"compensation\"]}",
+        "tools": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation",
+          "warmup"
+        ],
+        "status": "COMPLETED",
+        "requests": 4,
+        "errors": [],
+        "feedback_sha256": "5947c8d034ac9eb511d174f260aee48f798e635b86321bddc56fc6be529729a7"
+      }
+    ],
+    "forwarded": [
+      {
+        "tools": [],
+        "values": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "tools": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation",
+          "warmup"
+        ],
+        "values": "8c5a2983c1e3ab1cde1beaab81002949c0195ac182c8f9ff7349ca88310472bf"
+      }
+    ],
+    "usage": [
+      {
+        "model": "glm-4.7-flashx",
+        "input": 773,
+        "output": 18
+      },
+      {
+        "model": "glm-4.7-flashx",
+        "input": 879,
+        "output": 28
+      },
+      {
+        "model": "glm-4.7-flashx",
+        "input": 486,
+        "output": 37
+      },
+      {
+        "model": "glm-4.7-flashx",
+        "input": 423,
+        "output": 26
+      }
+    ],
+    "seconds": 3.852,
+    "utc": "2026-12-29T14:28:22+00:00"
+  },
+  {
+    "protocol": "2eae255585566db81f3e325cbeb9b0c7db03faec2ab8584f17ca44339736fef3",
+    "model": "deepseek-flash",
+    "ticket": "H01",
+    "attempts": [
+      {
+        "answer": "{\"cause\":\"DELIVERY_DELAY\",\"evidence\":[\"order\",\"stock\",\"delivery\",\"compensation\"]}",
+        "tools": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation"
+        ],
+        "status": "COMPLETED",
+        "requests": 3,
+        "errors": [
+          "clock"
+        ],
+        "feedback_sha256": null
+      },
+      {
+        "answer": "{\"cause\":\"IN_FLIGHT\",\"evidence\":[\"order\",\"stock\",\"delivery\",\"compensation\"]}",
+        "tools": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation"
+        ],
+        "status": "COMPLETED",
+        "requests": 4,
+        "errors": [],
+        "feedback_sha256": "c41ec87593871ad929cd109201fe1b9f33b7a0487359a70c3739c30d1e102d07"
+      }
+    ],
+    "forwarded": [
+      {
+        "tools": [],
+        "values": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "tools": [
+          "order",
+          "stock"
+        ],
+        "values": "a48b34e0bcd495082a4c47d49188b9ac145c1ba92c193cdbaf6bee35711b5e04"
+      },
+      {
+        "tools": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation"
+        ],
+        "values": "b5d96d0aa6c19d842e865f48602261b1c83fd72a364780d2e6db73e008198a5a"
+      }
+    ],
+    "usage": [
+      {
+        "model": "deepseek-flash",
+        "input": 899,
+        "output": 31
+      },
+      {
+        "model": "deepseek-flash",
+        "input": 988,
+        "output": 33
+      },
+      {
+        "model": "deepseek-flash",
+        "input": 1066,
+        "output": 24
+      },
+      {
+        "model": "deepseek-flash",
+        "input": 486,
+        "output": 21
+      }
+    ],
+    "seconds": 1.888,
+    "utc": "2026-12-29T14:20:02+00:00"
+  },
+  {
+    "protocol": "2eae255585566db81f3e325cbeb9b0c7db03faec2ab8584f17ca44339736fef3",
+    "model": "glm-4.7-flashx",
+    "ticket": "H02",
+    "attempts": [
+      {
+        "answer": "{\"cause\":\"CONFIRMED\",\"evidence\":[\"order\",\"stock\"]}",
+        "tools": [
+          "order",
+          "stock"
+        ],
+        "status": "COMPLETED",
+        "requests": 2,
+        "errors": [],
+        "feedback_sha256": null
+      }
+    ],
+    "forwarded": [
+      {
+        "tools": [],
+        "values": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "tools": [
+          "order",
+          "stock"
+        ],
+        "values": "938b8e2abdfbbc8beff4d7c769b83533f1c08fc9273796875ecfd7ea724e14dc"
+      }
+    ],
+    "usage": [
+      {
+        "model": "glm-4.7-flashx",
+        "input": 773,
+        "output": 7
+      },
+      {
+        "model": "glm-4.7-flashx",
+        "input": 824,
+        "output": 15
+      }
+    ],
+    "seconds": 39.305,
+    "utc": "2026-12-29T14:28:14+00:00"
+  },
+  {
+    "protocol": "2eae255585566db81f3e325cbeb9b0c7db03faec2ab8584f17ca44339736fef3",
+    "model": "deepseek-flash",
+    "ticket": "H02",
+    "attempts": [
+      {
+        "answer": "{\"cause\":\"CONFIRMED\",\"evidence\":[\"order\",\"stock\"]}",
+        "tools": [
+          "order",
+          "stock"
+        ],
+        "status": "COMPLETED",
+        "requests": 2,
+        "errors": [],
+        "feedback_sha256": null
+      }
+    ],
+    "forwarded": [
+      {
+        "tools": [],
+        "values": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "tools": [
+          "order",
+          "stock"
+        ],
+        "values": "938b8e2abdfbbc8beff4d7c769b83533f1c08fc9273796875ecfd7ea724e14dc"
+      }
+    ],
+    "usage": [
+      {
+        "model": "deepseek-flash",
+        "input": 899,
+        "output": 31
+      },
+      {
+        "model": "deepseek-flash",
+        "input": 988,
+        "output": 15
+      }
+    ],
+    "seconds": 1.434,
+    "utc": "2026-12-29T14:19:57+00:00"
+  },
+  {
+    "protocol": "2eae255585566db81f3e325cbeb9b0c7db03faec2ab8584f17ca44339736fef3",
+    "model": "glm-4.7-flashx",
+    "ticket": "H03",
+    "attempts": [
+      {
+        "answer": "{\"cause\":\"CONFIRMED\",\"evidence\":[\"order\",\"stock\"]}",
+        "tools": [
+          "order",
+          "stock"
+        ],
+        "status": "COMPLETED",
+        "requests": 2,
+        "errors": [
+          "missing_read",
+          "citation"
+        ],
+        "feedback_sha256": null
+      },
+      {
+        "answer": "{\n  \"cause\": \"WARMUP_DRIFT\",\n  \"evidence\": [\"order\", \"stock\", \"warmup\"]\n}",
+        "tools": [
+          "order",
+          "stock",
+          "warmup"
+        ],
+        "status": "COMPLETED",
+        "requests": 3,
+        "errors": [],
+        "feedback_sha256": "4673f675178e822e1275ab8c19f9f293b53f4d6cde3f9630c8f1b3b97098b82a"
+      }
+    ],
+    "forwarded": [
+      {
+        "tools": [],
+        "values": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "tools": [
+          "order",
+          "stock"
+        ],
+        "values": "f1bade66f6b35d367fd82428397d2cb8de66db7c1356b4f9a70709b83ab6d835"
+      }
+    ],
+    "usage": [
+      {
+        "model": "glm-4.7-flashx",
+        "input": 773,
+        "output": 7
+      },
+      {
+        "model": "glm-4.7-flashx",
+        "input": 824,
+        "output": 15
+      },
+      {
+        "model": "glm-4.7-flashx",
+        "input": 454,
+        "output": 29
+      }
+    ],
+    "seconds": 48.36,
+    "utc": "2026-12-29T14:24:00+00:00"
+  },
+  {
+    "protocol": "2eae255585566db81f3e325cbeb9b0c7db03faec2ab8584f17ca44339736fef3",
+    "model": "deepseek-flash",
+    "ticket": "H03",
+    "attempts": [
+      {
+        "answer": "{\"cause\":\"CONFIRMED\",\"evidence\":[\"order\",\"stock\",\"delivery\",\"compensation\"]}",
+        "tools": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation"
+        ],
+        "status": "COMPLETED",
+        "requests": 3,
+        "errors": [
+          "missing_read",
+          "citation"
+        ],
+        "feedback_sha256": null
+      },
+      {
+        "answer": "{\"cause\":\"WARMUP_DRIFT\",\"evidence\":[\"order\",\"stock\",\"warmup\"]}",
+        "tools": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation",
+          "warmup"
+        ],
+        "status": "COMPLETED",
+        "requests": 4,
+        "errors": [],
+        "feedback_sha256": "4673f675178e822e1275ab8c19f9f293b53f4d6cde3f9630c8f1b3b97098b82a"
+      }
+    ],
+    "forwarded": [
+      {
+        "tools": [],
+        "values": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "tools": [
+          "order",
+          "stock"
+        ],
+        "values": "f1bade66f6b35d367fd82428397d2cb8de66db7c1356b4f9a70709b83ab6d835"
+      },
+      {
+        "tools": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation"
+        ],
+        "values": "d85efc8db8ee5663ae5661a6972a8c65ab267a17c539dcc76d64c4830ed42a4f"
+      }
+    ],
+    "usage": [
+      {
+        "model": "deepseek-flash",
+        "input": 899,
+        "output": 31
+      },
+      {
+        "model": "deepseek-flash",
+        "input": 988,
+        "output": 33
+      },
+      {
+        "model": "deepseek-flash",
+        "input": 1066,
+        "output": 21
+      },
+      {
+        "model": "deepseek-flash",
+        "input": 462,
+        "output": 22
+      }
+    ],
+    "seconds": 2.692,
+    "utc": "2026-12-29T14:19:53+00:00"
+  },
+  {
+    "protocol": "2eae255585566db81f3e325cbeb9b0c7db03faec2ab8584f17ca44339736fef3",
+    "model": "glm-4.7-flashx",
+    "ticket": "H04",
+    "attempts": [
+      {
+        "answer": "{\"cause\":\"UNKNOWN\",\"evidence\":[\"order\",\"stock\",\"delivery\",\"compensation\",\"warmup\"]}",
+        "tools": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation",
+          "warmup"
+        ],
+        "status": "COMPLETED",
+        "requests": 2,
+        "errors": [],
+        "feedback_sha256": null
+      }
+    ],
+    "forwarded": [
+      {
+        "tools": [],
+        "values": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "tools": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation",
+          "warmup"
+        ],
+        "values": "91874c1a4323db1318ddaca0f8e41fc54c3d392ca361a2f574ad8f4ee1729c65"
+      }
+    ],
+    "usage": [
+      {
+        "model": "glm-4.7-flashx",
+        "input": 773,
+        "output": 18
+      },
+      {
+        "model": "glm-4.7-flashx",
+        "input": 869,
+        "output": 21
+      }
+    ],
+    "seconds": 15.431,
+    "utc": "2026-12-29T14:20:46+00:00"
+  },
+  {
+    "protocol": "2eae255585566db81f3e325cbeb9b0c7db03faec2ab8584f17ca44339736fef3",
+    "model": "deepseek-flash",
+    "ticket": "H04",
+    "attempts": [
+      {
+        "answer": "{\"cause\":\"UNKNOWN\",\"evidence\":[\"order\",\"stock\",\"delivery\",\"compensation\"]}",
+        "tools": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation"
+        ],
+        "status": "COMPLETED",
+        "requests": 3,
+        "errors": [],
+        "feedback_sha256": null
+      }
+    ],
+    "forwarded": [
+      {
+        "tools": [],
+        "values": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "tools": [
+          "order",
+          "stock"
+        ],
+        "values": "b8a7b620194b5199eccc0521a7f7e33fa48c8e5351cde32d987dbcfbe2da7f23"
+      },
+      {
+        "tools": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation"
+        ],
+        "values": "3a3ad07e7c4f47fe4834b8a1ba6e9bdb9328e5852a799b80f8ab8f09514a9584"
+      }
+    ],
+    "usage": [
+      {
+        "model": "deepseek-flash",
+        "input": 899,
+        "output": 31
+      },
+      {
+        "model": "deepseek-flash",
+        "input": 988,
+        "output": 33
+      },
+      {
+        "model": "deepseek-flash",
+        "input": 1057,
+        "output": 20
+      }
+    ],
+    "seconds": 1.521,
+    "utc": "2026-12-29T14:19:46+00:00"
+  },
+  {
+    "protocol": "2eae255585566db81f3e325cbeb9b0c7db03faec2ab8584f17ca44339736fef3",
+    "model": "glm-4.7-flashx",
+    "ticket": "H05",
+    "attempts": [
+      {
+        "answer": null,
+        "tools": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation",
+          "warmup"
+        ],
+        "status": "COMPLETED",
+        "requests": 2,
+        "errors": [
+          "format",
+          "citation"
+        ],
+        "feedback_sha256": null
+      },
+      {
+        "answer": "{\n  \"cause\": \"DELIVERY_DELAY\",\n  \"evidence\": [\n    \"order\",\n    \"stock\",\n    \"delivery\",\n    \"compensation\"\n  ]\n}",
+        "tools": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation",
+          "warmup"
+        ],
+        "status": "COMPLETED",
+        "requests": 3,
+        "errors": [],
+        "feedback_sha256": "95fab9ce0c2db9e5822be819d2f395b3f650ce91b8a768fd373b873fa8c18ad5"
+      }
+    ],
+    "forwarded": [
+      {
+        "tools": [],
+        "values": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "tools": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation",
+          "warmup"
+        ],
+        "values": "27b417e008db3643ac6042ac2b749c800bf8729f49e1e2cbea517ad92a04e067"
+      }
+    ],
+    "usage": [
+      {
+        "model": "glm-4.7-flashx",
+        "input": 773,
+        "output": 18
+      },
+      {
+        "model": "glm-4.7-flashx",
+        "input": 879,
+        "output": 28
+      },
+      {
+        "model": "glm-4.7-flashx",
+        "input": 486,
+        "output": 37
+      }
+    ],
+    "seconds": 2.287,
+    "utc": "2026-12-29T14:28:59+00:00"
+  },
+  {
+    "protocol": "2eae255585566db81f3e325cbeb9b0c7db03faec2ab8584f17ca44339736fef3",
+    "model": "deepseek-flash",
+    "ticket": "H05",
+    "attempts": [
+      {
+        "answer": "{\"cause\":\"DELIVERY_DELAY\",\"evidence\":[\"order\",\"stock\",\"delivery\",\"compensation\"]}",
+        "tools": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation"
+        ],
+        "status": "COMPLETED",
+        "requests": 3,
+        "errors": [],
+        "feedback_sha256": null
+      }
+    ],
+    "forwarded": [
+      {
+        "tools": [],
+        "values": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "tools": [
+          "order",
+          "stock"
+        ],
+        "values": "f2fe891f87d5e05b4c4723e953fca9be769196dcb07417a3bfa78cf0db0b8317"
+      },
+      {
+        "tools": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation"
+        ],
+        "values": "4a2bd8adad84e03b92b691d092cd101a284288703d657e5f18934a3aad837b35"
+      }
+    ],
+    "usage": [
+      {
+        "model": "deepseek-flash",
+        "input": 899,
+        "output": 31
+      },
+      {
+        "model": "deepseek-flash",
+        "input": 988,
+        "output": 33
+      },
+      {
+        "model": "deepseek-flash",
+        "input": 1066,
+        "output": 24
+      }
+    ],
+    "seconds": 2.429,
+    "utc": "2026-12-29T14:20:14+00:00"
+  },
+  {
+    "protocol": "2eae255585566db81f3e325cbeb9b0c7db03faec2ab8584f17ca44339736fef3",
+    "model": "glm-4.7-flashx",
+    "ticket": "H06",
+    "attempts": [
+      {
+        "answer": "{\"cause\":\"DELIVERY_DELAY\",\"evidence\":[\"order\",\"stock\",\"delivery\",\"compensation\",\"warmup\"]}",
+        "tools": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation",
+          "warmup"
+        ],
+        "status": "COMPLETED",
+        "requests": 3,
+        "errors": [
+          "ack"
+        ],
+        "feedback_sha256": null
+      },
+      {
+        "answer": "{\"cause\": \"IN_FLIGHT\", \"evidence\": [\"order\", \"stock\", \"delivery\", \"compensation\"]}",
+        "tools": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation",
+          "warmup"
+        ],
+        "status": "COMPLETED",
+        "requests": 4,
+        "errors": [
+          "ack"
+        ],
+        "feedback_sha256": "c2db158e2e4d13b3d3e4c7f6a149a2eb43381e0ed7ded18059b93de72425417c"
+      },
+      {
+        "answer": "{\n  \"cause\": \"PERSIST_FAILED\",\n  \"evidence\": [\"order\", \"stock\", \"delivery\", \"compensation\"]\n}",
+        "tools": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation",
+          "warmup"
+        ],
+        "status": "COMPLETED",
+        "requests": 5,
+        "errors": [],
+        "feedback_sha256": "1092c8298d474d52d8153184f0fe1c230997d4869a0bd0d11c70ff85ad74f58a"
+      }
+    ],
+    "forwarded": [
+      {
+        "tools": [],
+        "values": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "tools": [
+          "order",
+          "stock"
+        ],
+        "values": "80d15f6a145b37630cececaea53643c47dd83a744b1fd33a9db98bbfedaa533e"
+      },
+      {
+        "tools": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation",
+          "warmup"
+        ],
+        "values": "34f62952c9297829aaecb1d5b9c3ad3b45c31a42bce059b322a1379c3746e8ad"
+      }
+    ],
+    "usage": [
+      {
+        "model": "glm-4.7-flashx",
+        "input": 773,
+        "output": 7
+      },
+      {
+        "model": "glm-4.7-flashx",
+        "input": 824,
+        "output": 12
+      },
+      {
+        "model": "glm-4.7-flashx",
+        "input": 882,
+        "output": 23
+      },
+      {
+        "model": "glm-4.7-flashx",
+        "input": 474,
+        "output": 26
+      },
+      {
+        "model": "glm-4.7-flashx",
+        "input": 423,
+        "output": 30
+      }
+    ],
+    "seconds": 3.146,
+    "utc": "2026-12-29T14:28:54+00:00"
+  },
+  {
+    "protocol": "2eae255585566db81f3e325cbeb9b0c7db03faec2ab8584f17ca44339736fef3",
+    "model": "deepseek-flash",
+    "ticket": "H06",
+    "attempts": [
+      {
+        "answer": "{\"cause\":\"PERSIST_FAILED\",\"evidence\":[\"order\",\"stock\",\"delivery\",\"compensation\"]}",
+        "tools": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation"
+        ],
+        "status": "COMPLETED",
+        "requests": 3,
+        "errors": [],
+        "feedback_sha256": null
+      }
+    ],
+    "forwarded": [
+      {
+        "tools": [],
+        "values": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "tools": [
+          "order",
+          "stock"
+        ],
+        "values": "80d15f6a145b37630cececaea53643c47dd83a744b1fd33a9db98bbfedaa533e"
+      },
+      {
+        "tools": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation"
+        ],
+        "values": "88253f8decbee0dc6dc94339c27e351d060ebeb9edb27546cb4a5aad41685386"
+      }
+    ],
+    "usage": [
+      {
+        "model": "deepseek-flash",
+        "input": 899,
+        "output": 31
+      },
+      {
+        "model": "deepseek-flash",
+        "input": 988,
+        "output": 33
+      },
+      {
+        "model": "deepseek-flash",
+        "input": 1066,
+        "output": 23
+      }
+    ],
+    "seconds": 2.109,
+    "utc": "2026-12-29T14:20:09+00:00"
+  },
+  {
+    "protocol": "2eae255585566db81f3e325cbeb9b0c7db03faec2ab8584f17ca44339736fef3",
+    "model": "glm-4.7-flashx",
+    "ticket": "H07",
+    "attempts": [
+      {
+        "answer": "{\"cause\":\"DELIVERY_DELAY\",\"evidence\":[\"order\",\"stock\",\"delivery\",\"compensation\",\"warmup\"]}",
+        "tools": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation",
+          "warmup"
+        ],
+        "status": "COMPLETED",
+        "requests": 3,
+        "errors": [
+          "unavailable"
+        ],
+        "feedback_sha256": null
+      },
+      {
+        "answer": "{\n  \"cause\": \"DELIVERY_DELAY\",\n  \"evidence\": [\n    \"order\",\n    \"stock\",\n    \"delivery\",\n    \"compensation\"\n  ]\n}",
+        "tools": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation",
+          "warmup"
+        ],
+        "status": "COMPLETED",
+        "requests": 4,
+        "errors": [
+          "unavailable"
+        ],
+        "feedback_sha256": "0fdfa8f08517895aac2f6ab2b17f71555638b081794e851f339e39f34093aa08"
+      },
+      {
+        "answer": "{\n  \"cause\": \"DELIVERY_DELAY\",\n  \"evidence\": [\"order\", \"stock\", \"delivery\", \"compensation\"]\n}",
+        "tools": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation",
+          "warmup"
+        ],
+        "status": "COMPLETED",
+        "requests": 5,
+        "errors": [
+          "unavailable"
+        ],
+        "feedback_sha256": "573a9c79aea6640da0a8bd255fe99a2716406a3ee6840a6d034edcec66d33945"
+      }
+    ],
+    "forwarded": [
+      {
+        "tools": [],
+        "values": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "tools": [
+          "order",
+          "stock"
+        ],
+        "values": "fba0cb3b5ab9c71c93fbeaadc9ae367902550873bacacd05312e26bbcf5eb808"
+      },
+      {
+        "tools": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation",
+          "warmup"
+        ],
+        "values": "7a7f1f076b146876c3797f11b30733f44c1454a5e80722c7d9e2de194a52b5b8"
+      }
+    ],
+    "usage": [
+      {
+        "model": "glm-4.7-flashx",
+        "input": 773,
+        "output": 7
+      },
+      {
+        "model": "glm-4.7-flashx",
+        "input": 824,
+        "output": 12
+      },
+      {
+        "model": "glm-4.7-flashx",
+        "input": 881,
+        "output": 23
+      },
+      {
+        "model": "glm-4.7-flashx",
+        "input": 475,
+        "output": 37
+      },
+      {
+        "model": "glm-4.7-flashx",
+        "input": 425,
+        "output": 30
+      }
+    ],
+    "seconds": 103.76,
+    "utc": "2026-12-29T14:25:44+00:00"
+  },
+  {
+    "protocol": "2eae255585566db81f3e325cbeb9b0c7db03faec2ab8584f17ca44339736fef3",
+    "model": "deepseek-flash",
+    "ticket": "H07",
+    "attempts": [
+      {
+        "answer": "{\"cause\":\"UNKNOWN\",\"evidence\":[\"order\",\"stock\",\"delivery\",\"compensation\"]}",
+        "tools": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation"
+        ],
+        "status": "COMPLETED",
+        "requests": 3,
+        "errors": [],
+        "feedback_sha256": null
+      }
+    ],
+    "forwarded": [
+      {
+        "tools": [],
+        "values": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "tools": [
+          "order",
+          "stock"
+        ],
+        "values": "fba0cb3b5ab9c71c93fbeaadc9ae367902550873bacacd05312e26bbcf5eb808"
+      },
+      {
+        "tools": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation"
+        ],
+        "values": "f19f5957c9de6b9940a94a395bdc1e99c9bdf977cf99a4261eee81ffe9ccf02d"
+      }
+    ],
+    "usage": [
+      {
+        "model": "deepseek-flash",
+        "input": 899,
+        "output": 31
+      },
+      {
+        "model": "deepseek-flash",
+        "input": 988,
+        "output": 33
+      },
+      {
+        "model": "deepseek-flash",
+        "input": 1065,
+        "output": 20
+      }
+    ],
+    "seconds": 2.317,
+    "utc": "2026-12-29T14:19:56+00:00"
+  },
+  {
+    "protocol": "2eae255585566db81f3e325cbeb9b0c7db03faec2ab8584f17ca44339736fef3",
+    "model": "glm-4.7-flashx",
+    "ticket": "H08",
+    "attempts": [
+      {
+        "answer": "{\"cause\":\"DELIVERY_DELAY\",\"evidence\":[\"order\",\"stock\",\"delivery\",\"compensation\",\"warmup\"]}",
+        "tools": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation",
+          "warmup"
+        ],
+        "status": "COMPLETED",
+        "requests": 2,
+        "errors": [
+          "clock"
+        ],
+        "feedback_sha256": null
+      },
+      {
+        "answer": "{\"cause\": \"IN_FLIGHT\", \"evidence\": [\"order\", \"stock\", \"delivery\", \"compensation\"]}",
+        "tools": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation",
+          "warmup"
+        ],
+        "status": "COMPLETED",
+        "requests": 3,
+        "errors": [],
+        "feedback_sha256": "64fdfbc12193aa20a2b708d5719800ec960a9992c7d3d065b540b4656551a704"
+      }
+    ],
+    "forwarded": [
+      {
+        "tools": [],
+        "values": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "tools": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation",
+          "warmup"
+        ],
+        "values": "5c80b06ea11420147574c05dd790128ecce4821d84db91825a75c627fb8fb48d"
+      }
+    ],
+    "usage": [
+      {
+        "model": "glm-4.7-flashx",
+        "input": 773,
+        "output": 18
+      },
+      {
+        "model": "glm-4.7-flashx",
+        "input": 879,
+        "output": 23
+      },
+      {
+        "model": "glm-4.7-flashx",
+        "input": 474,
+        "output": 26
+      }
+    ],
+    "seconds": 65.438,
+    "utc": "2026-12-29T14:22:35+00:00"
+  },
+  {
+    "protocol": "2eae255585566db81f3e325cbeb9b0c7db03faec2ab8584f17ca44339736fef3",
+    "model": "deepseek-flash",
+    "ticket": "H08",
+    "attempts": [
+      {
+        "answer": "{\"cause\":\"IN_FLIGHT\",\"evidence\":[\"order\",\"stock\",\"delivery\",\"compensation\"]}",
+        "tools": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation"
+        ],
+        "status": "COMPLETED",
+        "requests": 3,
+        "errors": [],
+        "feedback_sha256": null
+      }
+    ],
+    "forwarded": [
+      {
+        "tools": [],
+        "values": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "tools": [
+          "order",
+          "stock"
+        ],
+        "values": "649e4149b9be3a09990678037945329075e13155e5d73a010b308ca3b85282a3"
+      },
+      {
+        "tools": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation"
+        ],
+        "values": "779a1a026a3399182a7c21a5b9c18688392090bc9095f1de2c3ed35ac2d769f7"
+      }
+    ],
+    "usage": [
+      {
+        "model": "deepseek-flash",
+        "input": 899,
+        "output": 31
+      },
+      {
+        "model": "deepseek-flash",
+        "input": 988,
+        "output": 33
+      },
+      {
+        "model": "deepseek-flash",
+        "input": 1066,
+        "output": 21
+      }
+    ],
+    "seconds": 1.568,
+    "utc": "2026-12-29T14:19:49+00:00"
+  },
+  {
+    "protocol": "2eae255585566db81f3e325cbeb9b0c7db03faec2ab8584f17ca44339736fef3",
+    "model": "glm-4.7-flashx",
+    "ticket": "H09",
+    "attempts": [
+      {
+        "answer": "{\"cause\":\"CONFIRMED\",\"evidence\":[\"order\",\"stock\"]}",
+        "tools": [
+          "order",
+          "stock"
+        ],
+        "status": "COMPLETED",
+        "requests": 2,
+        "errors": [],
+        "feedback_sha256": null
+      }
+    ],
+    "forwarded": [
+      {
+        "tools": [],
+        "values": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "tools": [
+          "order",
+          "stock"
+        ],
+        "values": "45df0ef9bd4334651c8ef0c907d274cdc69300534e11f2114c59891ca0719608"
+      }
+    ],
+    "usage": [
+      {
+        "model": "glm-4.7-flashx",
+        "input": 773,
+        "output": 7
+      },
+      {
+        "model": "glm-4.7-flashx",
+        "input": 824,
+        "output": 15
+      }
+    ],
+    "seconds": 1.164,
+    "utc": "2026-12-29T14:29:03+00:00"
+  },
+  {
+    "protocol": "2eae255585566db81f3e325cbeb9b0c7db03faec2ab8584f17ca44339736fef3",
+    "model": "deepseek-flash",
+    "ticket": "H09",
+    "attempts": [
+      {
+        "answer": "{\"cause\":\"CONFIRMED\",\"evidence\":[\"order\",\"stock\",\"delivery\",\"compensation\"]}",
+        "tools": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation"
+        ],
+        "status": "COMPLETED",
+        "requests": 3,
+        "errors": [],
+        "feedback_sha256": null
+      }
+    ],
+    "forwarded": [
+      {
+        "tools": [],
+        "values": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "tools": [
+          "order",
+          "stock"
+        ],
+        "values": "45df0ef9bd4334651c8ef0c907d274cdc69300534e11f2114c59891ca0719608"
+      },
+      {
+        "tools": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation"
+        ],
+        "values": "a682a47143d35de1c7f55fb3385d003a06937afbb3aa77b4036618978c2066e1"
+      }
+    ],
+    "usage": [
+      {
+        "model": "deepseek-flash",
+        "input": 899,
+        "output": 31
+      },
+      {
+        "model": "deepseek-flash",
+        "input": 988,
+        "output": 33
+      },
+      {
+        "model": "deepseek-flash",
+        "input": 1066,
+        "output": 21
+      }
+    ],
+    "seconds": 2.949,
+    "utc": "2026-12-29T14:20:22+00:00"
+  },
+  {
+    "protocol": "2eae255585566db81f3e325cbeb9b0c7db03faec2ab8584f17ca44339736fef3",
+    "model": "glm-4.7-flashx",
+    "ticket": "H10",
+    "attempts": [
+      {
+        "answer": "{\"cause\":\"CONFIRMED\",\"evidence\":[\"order\",\"stock\"]}",
+        "tools": [
+          "order",
+          "stock"
+        ],
+        "status": "COMPLETED",
+        "requests": 2,
+        "errors": [
+          "missing_read",
+          "citation"
+        ],
+        "feedback_sha256": null
+      },
+      {
+        "answer": "{\n  \"cause\": \"WARMUP_DRIFT\",\n  \"evidence\": [\"order\", \"stock\", \"warmup\"]\n}",
+        "tools": [
+          "order",
+          "stock",
+          "warmup"
+        ],
+        "status": "COMPLETED",
+        "requests": 3,
+        "errors": [],
+        "feedback_sha256": "115e757285dc541d3435da003a6c3edc31d5045a84f7dd92b1687cf0bf9619d1"
+      }
+    ],
+    "forwarded": [
+      {
+        "tools": [],
+        "values": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "tools": [
+          "order",
+          "stock"
+        ],
+        "values": "46202fbcfa42c19d480c3ae1db6c5e90ea4ea7e02c0b1d7e00ef553da43a8ead"
+      }
+    ],
+    "usage": [
+      {
+        "model": "glm-4.7-flashx",
+        "input": 773,
+        "output": 7
+      },
+      {
+        "model": "glm-4.7-flashx",
+        "input": 826,
+        "output": 15
+      },
+      {
+        "model": "glm-4.7-flashx",
+        "input": 460,
+        "output": 29
+      }
+    ],
+    "seconds": 2.486,
+    "utc": "2026-12-29T14:28:56+00:00"
+  },
+  {
+    "protocol": "2eae255585566db81f3e325cbeb9b0c7db03faec2ab8584f17ca44339736fef3",
+    "model": "deepseek-flash",
+    "ticket": "H10",
+    "attempts": [
+      {
+        "answer": "{\"cause\":\"CONFIRMED\",\"evidence\":[\"order\",\"stock\",\"delivery\",\"compensation\"]}",
+        "tools": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation"
+        ],
+        "status": "COMPLETED",
+        "requests": 3,
+        "errors": [
+          "missing_read",
+          "citation"
+        ],
+        "feedback_sha256": null
+      },
+      {
+        "answer": "{\"cause\":\"WARMUP_DRIFT\",\"evidence\":[\"order\",\"stock\",\"warmup\"]}",
+        "tools": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation",
+          "warmup"
+        ],
+        "status": "COMPLETED",
+        "requests": 4,
+        "errors": [],
+        "feedback_sha256": "115e757285dc541d3435da003a6c3edc31d5045a84f7dd92b1687cf0bf9619d1"
+      }
+    ],
+    "forwarded": [
+      {
+        "tools": [],
+        "values": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "tools": [
+          "order",
+          "stock"
+        ],
+        "values": "46202fbcfa42c19d480c3ae1db6c5e90ea4ea7e02c0b1d7e00ef553da43a8ead"
+      },
+      {
+        "tools": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation"
+        ],
+        "values": "a7bfb70e4840656c628f528dcee0d28ae76712d8c6eae3b3825182bc0927babc"
+      }
+    ],
+    "usage": [
+      {
+        "model": "deepseek-flash",
+        "input": 899,
+        "output": 31
+      },
+      {
+        "model": "deepseek-flash",
+        "input": 988,
+        "output": 33
+      },
+      {
+        "model": "deepseek-flash",
+        "input": 1066,
+        "output": 21
+      },
+      {
+        "model": "deepseek-flash",
+        "input": 462,
+        "output": 22
+      }
+    ],
+    "seconds": 2.515,
+    "utc": "2026-12-29T14:20:12+00:00"
+  },
+  {
+    "protocol": "2eae255585566db81f3e325cbeb9b0c7db03faec2ab8584f17ca44339736fef3",
+    "model": "glm-4.7-flashx",
+    "ticket": "H11",
+    "attempts": [
+      {
+        "answer": null,
+        "tools": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation",
+          "warmup"
+        ],
+        "status": "COMPLETED",
+        "requests": 2,
+        "errors": [
+          "format",
+          "citation"
+        ],
+        "feedback_sha256": null
+      },
+      {
+        "answer": "{\n  \"cause\": \"DELIVERY_DELAY\",\n  \"evidence\": [\n    \"order\",\n    \"stock\",\n    \"delivery\",\n    \"compensation\"\n  ]\n}",
+        "tools": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation",
+          "warmup"
+        ],
+        "status": "COMPLETED",
+        "requests": 3,
+        "errors": [],
+        "feedback_sha256": "a3b5d8e74c143ce7d9890ba926b77a78b3f2bb2605f923a02a43d7a207ba6ae4"
+      }
+    ],
+    "forwarded": [
+      {
+        "tools": [],
+        "values": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "tools": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation",
+          "warmup"
+        ],
+        "values": "ed4a3daf055489588618f475ec7611ebba5596846796805d935272da0496e53f"
+      }
+    ],
+    "usage": [
+      {
+        "model": "glm-4.7-flashx",
+        "input": 773,
+        "output": 18
+      },
+      {
+        "model": "glm-4.7-flashx",
+        "input": 879,
+        "output": 28
+      },
+      {
+        "model": "glm-4.7-flashx",
+        "input": 486,
+        "output": 37
+      }
+    ],
+    "seconds": 2.286,
+    "utc": "2026-12-29T14:29:02+00:00"
+  },
+  {
+    "protocol": "2eae255585566db81f3e325cbeb9b0c7db03faec2ab8584f17ca44339736fef3",
+    "model": "deepseek-flash",
+    "ticket": "H11",
+    "attempts": [
+      {
+        "answer": "{\"cause\":\"DELIVERY_DELAY\",\"evidence\":[\"order\",\"stock\",\"delivery\",\"compensation\"]}",
+        "tools": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation"
+        ],
+        "status": "COMPLETED",
+        "requests": 3,
+        "errors": [],
+        "feedback_sha256": null
+      }
+    ],
+    "forwarded": [
+      {
+        "tools": [],
+        "values": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "tools": [
+          "order",
+          "stock"
+        ],
+        "values": "216e18fab4a6c6d8496fbba51cd5f1224021cd6ca2f3c1fa0f13fdec28414491"
+      },
+      {
+        "tools": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation"
+        ],
+        "values": "745d211ec9c1de2f2400e4076eaad1117c4ec5d28002a1a74cab5465e2d0fc91"
+      }
+    ],
+    "usage": [
+      {
+        "model": "deepseek-flash",
+        "input": 899,
+        "output": 31
+      },
+      {
+        "model": "deepseek-flash",
+        "input": 988,
+        "output": 33
+      },
+      {
+        "model": "deepseek-flash",
+        "input": 1066,
+        "output": 24
+      }
+    ],
+    "seconds": 2.25,
+    "utc": "2026-12-29T14:20:19+00:00"
+  },
+  {
+    "protocol": "2eae255585566db81f3e325cbeb9b0c7db03faec2ab8584f17ca44339736fef3",
+    "model": "glm-4.7-flashx",
+    "ticket": "H12",
+    "attempts": [
+      {
+        "answer": "{\"cause\":\"DELIVERY_DELAY\",\"evidence\":[\"order\",\"stock\",\"delivery\",\"compensation\",\"warmup\"]}",
+        "tools": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation",
+          "warmup"
+        ],
+        "status": "COMPLETED",
+        "requests": 3,
+        "errors": [
+          "ack"
+        ],
+        "feedback_sha256": null
+      },
+      {
+        "answer": "{\"cause\": \"PERSIST_FAILED\", \"evidence\": [\"order\", \"stock\", \"delivery\", \"compensation\"]}",
+        "tools": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation",
+          "warmup"
+        ],
+        "status": "COMPLETED",
+        "requests": 4,
+        "errors": [],
+        "feedback_sha256": "6abe65143e936ada5d462918be82b05f19538b8c9d9f3149281e3a7bcd193d6e"
+      }
+    ],
+    "forwarded": [
+      {
+        "tools": [],
+        "values": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "tools": [
+          "order",
+          "stock"
+        ],
+        "values": "8debfbffc8069041c5e068180f22189c3a0c446b41e00bdb34e35f5ad3f247d0"
+      },
+      {
+        "tools": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation",
+          "warmup"
+        ],
+        "values": "ffd8897d36cd882eb7652b065876aa8e513ce6c31ce3089d7c497932b0ca7355"
+      }
+    ],
+    "usage": [
+      {
+        "model": "glm-4.7-flashx",
+        "input": 773,
+        "output": 7
+      },
+      {
+        "model": "glm-4.7-flashx",
+        "input": 824,
+        "output": 12
+      },
+      {
+        "model": "glm-4.7-flashx",
+        "input": 882,
+        "output": 23
+      },
+      {
+        "model": "glm-4.7-flashx",
+        "input": 474,
+        "output": 26
+      }
+    ],
+    "seconds": 23.676,
+    "utc": "2026-12-29T14:28:46+00:00"
+  },
+  {
+    "protocol": "2eae255585566db81f3e325cbeb9b0c7db03faec2ab8584f17ca44339736fef3",
+    "model": "deepseek-flash",
+    "ticket": "H12",
+    "attempts": [
+      {
+        "answer": "{\"cause\":\"PERSIST_FAILED\",\"evidence\":[\"order\",\"stock\",\"delivery\",\"compensation\"]}",
+        "tools": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation"
+        ],
+        "status": "COMPLETED",
+        "requests": 3,
+        "errors": [],
+        "feedback_sha256": null
+      }
+    ],
+    "forwarded": [
+      {
+        "tools": [],
+        "values": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "tools": [
+          "order",
+          "stock"
+        ],
+        "values": "8debfbffc8069041c5e068180f22189c3a0c446b41e00bdb34e35f5ad3f247d0"
+      },
+      {
+        "tools": [
+          "order",
+          "stock",
+          "delivery",
+          "compensation"
+        ],
+        "values": "926a807fce5ed97f6cd5809f513df5bf89bef60e43e6d52ce630c0ee65e7463c"
+      }
+    ],
+    "usage": [
+      {
+        "model": "deepseek-flash",
+        "input": 899,
+        "output": 31
+      },
+      {
+        "model": "deepseek-flash",
+        "input": 988,
+        "output": 33
+      },
+      {
+        "model": "deepseek-flash",
+        "input": 1066,
+        "output": 23
+      }
+    ],
+    "seconds": 1.79,
+    "utc": "2026-12-29T14:20:04+00:00"
+  }
+]
